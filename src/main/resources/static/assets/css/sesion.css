@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+/* --- ESTILOS DEL BOTÓN DE INICIO --- */
+/* Contenedor del botón para posicionamiento */
+.back-home {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+/* Estilo del botón */
+.back-button {
+    background-color: transparent;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 32px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/colegio.png') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.main-container {
+    position: relative;
+    width: 1000px;
+    height: 600px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgb(255, 255, 255);
+    display: flex;
+    overflow: hidden;
+}
+
+/* Imagen a la izquierda */
+.image-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out, clip-path 0.6s ease-in-out;
+    filter: brightness(0.7);
+    clip-path: polygon(0% 0, 100% 0, 100% 100%, 0% 100%);
+    transform: translateX(0);
+    z-index: 1;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* -> Reglas que activan la transición de imagen/form */
+.main-container.active .image-section,
+.main-container:has(.form-container .wrapper.active),
+.main-container:has(.form-container .wrapper.active) .image-section,
+.main-container:has(.form-container .wrapper.active-register) .image-section,
+.main-container:has(.form-container .wrapper.active-forgot) .image-section {
+    transform: translateX(100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Formularios */
+.form-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s ease-in-out;
+    backdrop-filter: blur(20px);
+    transform: translateX(0);
+    z-index: 2;
+}
+
+/* Login */
+.login-container {
+    backdrop-filter: none;
+    background: #000;
+    width: 55%;
+}
+
+/* Ajuste diagonal en login */
+.login-container~.image-section {
+    width: 45%;
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
+}
+
+/* Registro */
+.register-container {
+    backdrop-filter: blur(20px);
+    background: transparent;
+}
+
+/* Movimiento formularios */
+.main-container.active .form-container,
+.main-container:has(.form-container .wrapper.active) .form-container,
+.main-container:has(.form-container .wrapper.active-register) .form-container,
+.main-container:has(.form-container .wrapper.active-forgot) .form-container {
+    transform: translateX(-100%);
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.wrapper .form-box {
+    width: 100%;
+    padding: 40px;
+    position: absolute;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* LOGIN */
+.wrapper .form-box.login {
+    transform: translateX(0);
+}
+
+.wrapper.active-register .form-box.login,
+.wrapper.active-forgot .form-box.login {
+    transform: translateX(-100%);
+}
+
+/* REGISTRO */
+.wrapper .form-box.register {
+    transform: translateX(100%);
+}
+
+.wrapper.active-register .form-box.register {
+    transform: translateX(0);
+}
+
+.wrapper.active-forgot .form-box.register {
+    transform: translateX(100%);
+}
+
+/* RECUPERAR CONTRASEÑA */
+.wrapper .form-box.forgot {
+    transform: translateX(100%);
+}
+
+.wrapper.active-forgot .form-box.forgot {
+    transform: translateX(0);
+}
+
+.wrapper h2 {
+    font-size: 2em;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* -------- Estilos generales para input-box -------- */
+.input-box {
+    position: relative;
+    margin: 20px 0;
+    border-bottom: 2px solid #fff;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #ccc;
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* Efecto flotante solo para inputs de texto, email, password, tel */
+.input-box input:focus~label,
+.input-box input:valid~label {
+    top: -5px;
+    font-size: 12px;
+    color: #fcfcfc;
+}
+
+/* --------- Corrección para campos especiales --------- */
+.input-box.light-field {
+    border-bottom: none;
+    /* evitar doble línea */
+}
+
+.input-box.light-field label.static-label {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-box.light-field select,
+.input-box.light-field input[type="date"],
+.input-box.light-field input[type="file"] {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background:transparent;
+    color: #faf9f9;
+    font-size: 14px;
+    width: 100%;
+}
+
+
+/* Scroll en formularios largos */
+.scroll-form {
+    max-height: 420px;
+    /* ajusta el alto visible */
+    overflow-y: auto;
+    /* scroll vertical */
+    padding-right: 8px;
+    /* espacio para no tapar con scroll */
+}
+/* Opciones dentro del select */
+.input-box select option {
+  background: rgba(0, 0, 0, 0.6);  /* Fondo negro translúcido */
+  color: #fff;                     /* Texto blanco */
+}
+
+/* Hover en opciones (cuando se pasa el mouse por encima) */
+.input-box select option:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Inputs especiales */
+.input-box select,
+.input-box input[type="file"],
+.input-box input[type="date"] {
+    width: 100%;
+    height: 45px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* Labels para selects, file y date (fijos arriba) */
+.input-box select~label,
+.input-box input[type="file"]~label,
+.input-box input[type="date"]~label {
+    position: absolute;
+    top: -15px;
+    /* siempre arriba */
+    left: 5px;
+    font-size: 0.85em;
+    background: transparent;
+    color: #fff;
+    pointer-events: none;
+}
+
+/* Mejor estética del input file */
+.input-box input[type="file"] {
+    padding: 5px;
+    background: transparent;
+    border-radius: 6px;
+}
+
+/* ----------- FIN CAMBIOS ----------- */
+
+.remember-forgot {
+    font-size: 0.9em;
+    color: #fff;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.remember-forgot label input {
+    accent-color: #fff;
+    margin-right: 3px;
+}
+
+.remember-forgot a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #000;
+    font-weight: 600;
+}
+
+.login-register {
+    font-size: 0.9em;
+    color: #fff;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 25px;
+}
+
+.login-register p a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-register p a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .main-container {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        flex-direction: column;
+        border-radius: 10px;
+    }
+
+    .image-section {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        transform: none !important;
+        clip-path: none;
+    }
+
+    .form-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+    }
+
+    .main-container.active .image-section,
+    .main-container.active .form-container {
+        transform: none !important;
+    }
+}

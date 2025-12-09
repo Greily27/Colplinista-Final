@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>ColPlinio Mendoza Neira</title>
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon" />
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect" />
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet" />
+
+	<!-- Vendor CSS Files -->
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet" />
+
+	<!-- Main CSS File -->
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+
+	<!-- =======================================================
+  * Template Name: MySchool
+  * Template URL: https://bootstrapmade.com/myschool-bootstrap-school-template/
+  * Updated: Jul 28 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a href="@{/}" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a href="@{/}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/usuario/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/usuario/artes}">Artes</a></li>
+					<li><a th:href="@{/usuario/blog}">Blog</a></li>
+					<li><a th:href="@{/usuario/contacto}">Contáctenos</a></li>
+
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/perfil}">Perfil</a>
+					</li>
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/usuario/logout}">Cerrar Sesión</a>
+					</li>
+
+					<!-- Si NO hay usuario logueado -->
+					<li th:if="${session.usuarioLogueado == null}">
+						<a th:href="@{/usuario/sesion}">Iniciar Sesión</a>
+					</li>
+				</ul>
+				<!-- Línea de neón -->
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+	<!-- End Header -->
+	<main class="main">
+		<!-- Hero Section -->
+		<section id="hero" class="hero section">
+			<div class="hero-slider">
+
+				<!-- Primera imagen -->
+				<div class="slider-item slider-active"
+					th:style="'background-image: url(' + @{/assets/img/colegio.png} + ')'">
+					<div class="hero-container">
+						<div class="hero-content">
+							<h1>Institución Educativa Técnica</h1>
+							<h1>PLINIO MENDOZA NEIRA</h1>
+							<div class="cta-buttons">
+								<a href="#" class="btn-tour">Ver más</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Segunda imagen -->
+				<div class="slider-item"
+					th:style="'background-image: url(' + @{/assets/img/mision_colplinista.png} + ')'">
+					<div class="hero-container">
+						<div class="hero-content">
+							<h1>Nuestra Misión</h1>
+							<h1>Formando líderes del mañana</h1>
+							<div class="cta-buttons">
+								<a href="#" class="btn-tour">Descubre más</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Indicadores -->
+			<div class="slider-indicators">
+				<div class="slider-indicator active" data-slide="0"></div>
+				<div class="slider-indicator" data-slide="1"></div>
+			</div>
+
+			<!-- Contador -->
+			<div class="slide-counter">1 / 2</div>
+		</section>
+		<!-- End Hero Section -->
+
+		<!-- Featured Programs Section -->
+		<section id="featured-programs" class="featured-programs section">
+			<!-- Section Title -->
+			<div class="container section-title">
+				<h2>Nuestros Programas</h2>
+				<p>En nuestra vinculacion del sena</p>
+			</div>
+			<!-- End Section Title -->
+
+			<div class="container">
+				<div class="featured-programs-wrapper">
+					<div class="programs-overview">
+						<div class="overview-content">
+							<h2>Discover Excellence in Education</h2>
+							<p>
+								Ut enim ad minim veniam, quis nostrud exercitation ullamco
+								laboris nisi ut aliquip ex ea commodo consequat. Duis aute
+								irure dolor in reprehenderit in voluptate velit esse cillum
+								dolore.
+							</p>
+							<div class="overview-stats">
+								<div class="stat-item">
+									<span class="stat-number">2,500+</span>
+									<span class="stat-label">Active Students</span>
+								</div>
+								<div class="stat-item">
+									<span class="stat-number">98%</span>
+									<span class="stat-label">Graduate Rate</span>
+								</div>
+								<div class="stat-item">
+									<span class="stat-number">50+</span>
+									<span class="stat-label">Programs Offered</span>
+								</div>
+							</div>
+						</div>
+						<div class="overview-image">
+							<img th:src="@{/assets/img/education/showcase-7.webp}" alt="Education" class="img-fluid" />
+						</div>
+					</div>
+
+					<div class="programs-showcase">
+						<div class="program-card featured-program">
+							<div class="card-image">
+								<img th:src="@{/assets/img/education/courses-8.webp}" alt="Program" class="img-fluid" />
+								<div class="program-badge">
+									<i class="bi bi-star-fill"></i>
+									<span>Top Rated</span>
+								</div>
+							</div>
+							<div class="card-content">
+								<div class="program-category">Engineering</div>
+								<h3>Computer Science &amp; AI</h3>
+								<p>
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+									do eiusmod tempor incididunt ut labore et dolore magna
+									aliqua.
+								</p>
+								<div class="program-meta">
+									<div class="meta-item">
+										<i class="bi bi-clock"></i>
+										<span>4 Years</span>
+									</div>
+									<div class="meta-item">
+										<i class="bi bi-award"></i>
+										<span>Bachelor's</span>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="@{/}" class="learn-more">Learn More</a>
+									<div class="enrollment">
+										<i class="bi bi-people"></i>
+										<span>320 enrolled</span>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="programs-list">
+							<div class="program-item">
+								<div class="item-visual">
+									<img th:src="@{/assets/img/education/courses-12.webp}" alt="Program"
+										class="img-fluid" />
+								</div>
+								<div class="item-details">
+									<div class="item-category">Business</div>
+									<h4>International Business</h4>
+									<p>
+										Sed ut perspiciatis unde omnis iste natus error sit
+										voluptatem accusantium doloremque.
+									</p>
+									<div class="item-info">
+										<span>3 Years</span>
+										<span>Master's</span>
+									</div>
+								</div>
+								<div class="item-action">
+									<i class="bi bi-arrow-right-circle"></i>
+								</div>
+							</div>
+
+							<div class="program-item">
+								<div class="item-visual">
+									<img th:src="@{/assets/img/education/courses-5.webp}" alt="Program"
+										class="img-fluid" />
+								</div>
+								<div class="item-details">
+									<div class="item-category">Health Sciences</div>
+									<h4>Medical Technology</h4>
+									<p>
+										At vero eos et accusamus et iusto odio dignissimos ducimus
+										qui blanditiis praesentium.
+									</p>
+									<div class="item-info">
+										<span>5 Years</span>
+										<span>Bachelor's</span>
+									</div>
+								</div>
+								<div class="item-action">
+									<i class="bi bi-arrow-right-circle"></i>
+								</div>
+							</div>
+
+							<div class="program-item">
+								<div class="item-visual">
+									<img th:src="@{/assets/img/education/courses-15.webp}" alt="Program"
+										class="img-fluid" />
+								</div>
+								<div class="item-details">
+									<div class="item-category">Creative Arts</div>
+									<h4>Digital Media &amp; Design</h4>
+									<p>
+										Temporibus autem quibusdam et aut officiis debitis aut
+										rerum necessitatibus saepe.
+									</p>
+									<div class="item-info">
+										<span>3 Years</span>
+										<span>Bachelor's</span>
+									</div>
+								</div>
+								<div class="item-action">
+									<i class="bi bi-arrow-right-circle"></i>
+								</div>
+							</div>
+
+							<div class="program-item">
+								<div class="item-visual">
+									<img th:src="@{/assets/img/education/courses-9.webp}" alt="Program"
+										class="img-fluid" />
+								</div>
+								<div class="item-details">
+									<div class="item-category">Science</div>
+									<h4>Environmental Studies</h4>
+									<p>
+										Et harum quidem rerum facilis est et expedita distinctio
+										nam libero tempore.
+									</p>
+									<div class="item-info">
+										<span>4 Years</span>
+										<span>Bachelor's</span>
+									</div>
+								</div>
+								<div class="item-action">
+									<i class="bi bi-arrow-right-circle"></i>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Featured Programs Section -->
+
+		<!-- Students Life Block Section -->
+		<section id="students-life-block" class="students-life-block section">
+			<!-- Section Title -->
+			<div class="container section-title">
+				<h2>Students Life</h2>
+				<p>
+					Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
+					consectetur velit
+				</p>
+			</div>
+			<!-- End Section Title -->
+
+			<div class="container">
+				<div class="row align-items-center g-5">
+					<div class="col-lg-6">
+						<div class="content-wrapper">
+							<div class="section-tag">Student Life</div>
+							<h2>
+								Excepteur sint occaecat cupidatat non proident sunt in culpa
+							</h2>
+							<p class="description">
+								Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+								accusantium doloremque laudantium, totam rem aperiam eaque
+								ipsa.
+							</p>
+
+							<div class="stats-row">
+								<div class="stat-item">
+									<span class="stat-number">85+</span>
+									<span class="stat-label">Student Organizations</span>
+								</div>
+								<div class="stat-item">
+									<span class="stat-number">150+</span>
+									<span class="stat-label">Annual Events</span>
+								</div>
+							</div>
+
+							<div class="action-links">
+								<a href="student-life.html" class="primary-link">Explore Student Life</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="visual-grid">
+							<div class="main-visual">
+								<img th:src="@{/assets/img/education/students-7.webp}" alt="Campus Life"
+									class="img-fluid" />
+								<div class="overlay-badge">
+									<i class="bi bi-heart-fill"></i>
+									<span>Campus Community</span>
+								</div>
+							</div>
+
+							<div class="secondary-visuals">
+								<div class="small-visual">
+									<img th:src="@{/assets/img/education/activities-8.webp}" alt="Student Activities"
+										class="img-fluid" />
+									<div class="visual-caption">
+										<span>Student Activities</span>
+									</div>
+								</div>
+
+								<div class="small-visual">
+									<img th:src="@{/assets/img/education/activities-5.webp}" alt="Academic Excellence"
+										class="img-fluid" />
+									<div class="visual-caption">
+										<span>Academic Excellence</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="highlights-section">
+					<div class="row g-4">
+						<div class="col-lg-4">
+							<div class="highlight-card">
+								<div class="highlight-image">
+									<img th:src="@{/assets/img/education/activities-7.webp}" alt="Leadership Programs"
+										class="img-fluid" />
+								</div>
+								<div class="highlight-content">
+									<h5>Leadership Development</h5>
+									<p>
+										Nemo enim ipsam voluptatem quia voluptas sit aspernatur
+										aut odit aut fugit sed
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-lg-4">
+							<div class="highlight-card">
+								<div class="highlight-image">
+									<img th:src="@{/assets/img/education/activities-9.webp}" alt="Cultural Events"
+										class="img-fluid" />
+								</div>
+								<div class="highlight-content">
+									<h5>Cultural Diversity</h5>
+									<p>
+										Ut enim ad minima veniam quis nostrum exercitationem ullam
+										corporis suscipit
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-lg-4">
+							<div class="highlight-card">
+								<div class="highlight-image">
+									<img th:src="@{/assets/img/education/activities-3.webp}" alt="Innovation Hub"
+										class="img-fluid" />
+								</div>
+								<div class="highlight-content">
+									<h5>Innovation Hub</h5>
+									<p>
+										Quis autem vel eum iure reprehenderit qui in ea voluptate
+										velit esse quam
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Students Life Block Section -->
+
+		<!-- Testimonials Section -->
+		<section id="testimonials" class="testimonials section light-background">
+			<!-- Section Title -->
+			<div class="container section-title">
+				<h2>Testimonials</h2>
+				<p>
+					Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
+					consectetur velit
+				</p>
+			</div>
+			<!-- End Section Title -->
+
+			<div class="container">
+				<div class="testimonials-slider swiper init-swiper">
+					<script type="application/json" class="swiper-config">
+              {
+                "slidesPerView": 1,
+                "loop": true,
+                "speed": 600,
+                "autoplay": {
+                  "delay": 5000
+                },
+                "navigation": {
+                  "nextEl": ".swiper-button-next",
+                  "prevEl": ".swiper-button-prev"
+                }
+              }
+            </script>
+
+					<div class="swiper-wrapper">
+						<div class="swiper-slide">
+							<div class="testimonial-item">
+								<div class="row">
+									<div class="col-lg-8">
+										<h2>Sed ut perspiciatis unde omnis</h2>
+										<p>
+											Proin iaculis purus consequat sem cure digni ssim donec
+											porttitora entum suscipit rhoncus. Accusantium quam,
+											ultricies eget id, aliquam eget nibh et. Maecen aliquam,
+											risus at semper.
+										</p>
+										<p>
+											Beatae magnam dolore quia ipsum. Voluptatem totam et qui
+											dolore dignissimos. Amet quia sapiente laudantium nihil
+											illo et assumenda sit cupiditate. Nam perspiciatis
+											perferendis minus consequatur. Enim ut eos quo.
+										</p>
+										<div class="profile d-flex align-items-center">
+											<img th:src="@{/assets/img/person/person-m-7.webp}" class="profile-img"
+												alt="" />
+											<div class="profile-info">
+												<h3>Saul Goodman</h3>
+												<span>Client</span>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-4 d-none d-lg-block">
+										<div class="featured-img-wrapper">
+											<img th:src="@{/assets/img/person/person-m-7.webp}" class="featured-img"
+												alt="" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- End Testimonial Item -->
+
+						<div class="swiper-slide">
+							<div class="testimonial-item">
+								<div class="row">
+									<div class="col-lg-8">
+										<h2>Nemo enim ipsam voluptatem</h2>
+										<p>
+											Export tempor illum tamen malis malis eram quae irure
+											esse labore quem cillum quid cillum eram malis quorum
+											velit fore eram velit sunt aliqua noster fugiat irure
+											amet legam anim culpa.
+										</p>
+										<p>
+											Dolorem excepturi esse qui amet maxime quibusdam aut
+											repellendus voluptatum. Corrupti enim a repellat cumque
+											est laborum fuga consequuntur. Dolorem nostrum deleniti
+											quas voluptatem iure dolorum rerum. Repudiandae
+											doloribus ut repellat harum vero aut. Modi aut velit
+											aperiam aspernatur odit ut vitae.
+										</p>
+										<div class="profile d-flex align-items-center">
+											<img th:src="@{/assets/img/person/person-f-8.webp}" class="profile-img"
+												alt="" />
+											<div class="profile-info">
+												<h3>Sara Wilsson</h3>
+												<span>Designer</span>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-4 d-none d-lg-block">
+										<div class="featured-img-wrapper">
+											<img th:src="@{/assets/img/person/person-f-8.webp}" class="featured-img"
+												alt="" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- End Testimonial Item -->
+
+						<div class="swiper-slide">
+							<div class="testimonial-item">
+								<div class="row">
+									<div class="col-lg-8">
+										<h2>Labore nostrum eos impedit</h2>
+										<p>
+											Fugiat enim eram quae cillum dolore dolor amet nulla
+											culpa multos export minim fugiat minim velit minim dolor
+											enim duis veniam ipsum anim magna sunt elit fore quem
+											dolore labore illum veniam.
+										</p>
+										<p>
+											Itaque ut explicabo vero occaecati est quam rerum sed.
+											Numquam tempora aut aut quaerat quia illum. Nobis quia
+											autem odit ipsam numquam. Doloribus sit sint corporis
+											eius totam fuga. Hic nostrum suscipit corrupti nam
+											expedita adipisci aut optio.
+										</p>
+										<div class="profile d-flex align-items-center">
+											<img th:src="@{/assets/img/person/person-m-9.webp}" class="profile-img"
+												alt="" />
+											<div class="profile-info">
+												<h3>Matt Brandon</h3>
+												<span>Freelancer</span>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-4 d-none d-lg-block">
+										<div class="featured-img-wrapper">
+											<img th:src="@{/assets/img/person/person-m-9.webp}" class="featured-img"
+												alt="" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- End Testimonial Item -->
+
+						<div class="swiper-slide">
+							<div class="testimonial-item">
+								<div class="row">
+									<div class="col-lg-8">
+										<h2>Impedit dolor facilis nulla</h2>
+										<p>
+											Enim nisi quem export duis labore cillum quae magna enim
+											sint quorum nulla quem veniam duis minim tempor labore
+											quem eram duis noster aute amet eram fore quis sint
+											minim.
+										</p>
+										<p>
+											Omnis aspernatur accusantium qui delectus praesentium
+											repellendus. Facilis sint odio aspernatur voluptas
+											commodi qui qui qui pariatur. Corrupti deleniti itaque
+											quaerat ipsum deleniti culpa tempora tempore. Et
+											consequatur exercitationem hic aspernatur nobis est
+											voluptatibus architecto laborum.
+										</p>
+										<div class="profile d-flex align-items-center">
+											<img th:src="@{/assets/img/person/person-f-10.webp}" class="profile-img"
+												alt="" />
+											<div class="profile-info">
+												<h3>Jena Karlis</h3>
+												<span>Store Owner</span>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-4 d-none d-lg-block">
+										<div class="featured-img-wrapper">
+											<img th:src="@{/assets/img/person/person-f-10.webp}" class="featured-img"
+												alt="" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- End Testimonial Item -->
+					</div>
+
+					<div class="swiper-navigation w-100 d-flex align-items-center justify-content-center">
+						<div class="swiper-button-prev"></div>
+						<div class="swiper-button-next"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Testimonials Section -->
+
+		<!-- Call To Action Section -->
+		<section id="call-to-action" class="call-to-action section light-background">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-lg-5">
+						<div class="content-wrapper">
+							<div class="badge">
+								<i class="bi bi-mortarboard-fill"></i>
+								<span>Premium Education</span>
+							</div>
+
+							<h2>
+								Elevate Your Learning Journey with World-Class Education
+							</h2>
+
+							<p>
+								Discover unlimited potential through our carefully curated
+								learning experiences designed by industry leaders and
+								educational experts.
+							</p>
+
+							<div class="highlight-stats">
+								<div class="stat-group">
+									<div class="stat-item">
+										<span class="number purecounter" data-purecounter-start="0"
+											data-purecounter-end="25000" data-purecounter-duration="2">0</span>
+										<span class="label">Active Learners</span>
+									</div>
+									<div class="stat-item">
+										<span class="number purecounter" data-purecounter-start="0"
+											data-purecounter-end="200" data-purecounter-duration="2">0</span>
+										<span class="label">Expert Courses</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="action-buttons">
+								<a href="programs.html" class="btn-primary">Explore Programs</a>
+								<a href="trial.html" class="btn-secondary">
+									<span>Start Free Trial</span>
+									<i class="bi bi-arrow-right"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-7">
+						<div class="visual-section">
+							<div class="main-image-container">
+								<img th:src="@{/assets/img/education/students-1.webp}" alt="Students Learning"
+									class="main-image" />
+								<div class="overlay-gradient"></div>
+							</div>
+
+							<div class="feature-cards">
+								<div class="feature-card achievement">
+									<div class="icon">
+										<i class="bi bi-trophy-fill"></i>
+									</div>
+									<div class="content">
+										<h4>Certified Excellence</h4>
+										<p>Industry-recognized certificates</p>
+									</div>
+								</div>
+
+								<div class="feature-card flexibility">
+									<div class="icon">
+										<i class="bi bi-clock-fill"></i>
+									</div>
+									<div class="content">
+										<h4>Learn at Your Pace</h4>
+										<p>24/7 access to all materials</p>
+									</div>
+								</div>
+
+								<div class="feature-card community">
+									<div class="icon">
+										<i class="bi bi-people-fill"></i>
+									</div>
+									<div class="content">
+										<h4>Global Community</h4>
+										<p>Connect with learners worldwide</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Call To Action Section -->
+
+		<!-- Recent News Section -->
+		<section id="recent-news" class="recent-news section">
+			<!-- Section Title -->
+			<div class="container section-title">
+				<h2>Recent News</h2>
+				<p>
+					Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
+					consectetur velit
+				</p>
+			</div>
+			<!-- End Section Title -->
+
+			<div class="container">
+				<div class="row gy-5">
+					<div class="col-xl-3 col-md-6">
+						<div class="post-box">
+							<div class="post-img">
+								<img th:src="@{/assets/img/blog/blog-post-1.webp}" class="img-fluid" alt="" />
+							</div>
+							<div class="meta">
+								<span class="post-date">Tue, December 12</span>
+								<span class="post-author"> / Julia Parker</span>
+							</div>
+							<h3 class="post-title">
+								Eum ad dolor et. Autem aut fugiat debitis
+							</h3>
+							<p>
+								Illum voluptas ab enim placeat. Adipisci enim velit nulla. Vel
+								omnis laudantium. Asperiores eum ipsa est officiis. Modi qui
+								magni est...
+							</p>
+							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
+									class="bi bi-arrow-right"></i></a>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-md-6">
+						<div class="post-box">
+							<div class="post-img">
+								<img th:src="@{/assets/img/blog/blog-post-2.webp}" class="img-fluid" alt="" />
+							</div>
+							<div class="meta">
+								<span class="post-date">Fri, September 05</span>
+								<span class="post-author"> / Mario Douglas</span>
+							</div>
+							<h3 class="post-title">
+								Et repellendus molestiae qui est sed omnis
+							</h3>
+							<p>
+								Voluptatem nesciunt omnis libero autem tempora enim ut ipsam
+								id. Odit quia ab eum assumenda. Quisquam omnis doloribus...
+							</p>
+							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
+									class="bi bi-arrow-right"></i></a>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-md-6">
+						<div class="post-box">
+							<div class="post-img">
+								<img th:src="@{/assets/img/blog/blog-post-3.webp}" class="img-fluid" alt="" />
+							</div>
+							<div class="meta">
+								<span class="post-date">Tue, July 27</span>
+								<span class="post-author"> / Lisa Hunter</span>
+							</div>
+							<h3 class="post-title">Quia assumenda est et veritati</h3>
+							<p>
+								Quia nam eaque omnis explicabo similique eum quaerat similique
+								laboriosam. Quis omnis repellat sed quae consectetur magnam...
+							</p>
+							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
+									class="bi bi-arrow-right"></i></a>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-md-6">
+						<div class="post-box">
+							<div class="post-img">
+								<img th:src="@{/assets/img/blog/blog-post-4.webp}" class="img-fluid" alt="" />
+							</div>
+							<div class="meta">
+								<span class="post-date">Tue, Sep 16</span>
+								<span class="post-author"> / Mario Douglas</span>
+							</div>
+							<h3 class="post-title">
+								Pariatur quia facilis similique deleniti
+							</h3>
+							<p>
+								Et consequatur eveniet nam voluptas commodi cumque ea est ex.
+								Aut quis omnis sint ipsum earum quia eligendi...
+							</p>
+							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
+									class="bi bi-arrow-right"></i></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /Recent News Section -->
+
+		<!-- Events Section -->
+		<section id="events" class="events section">
+			<!-- Section Title -->
+			<div class="container section-title">
+				<h2>Events</h2>
+				<p>
+					Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
+					consectetur velit
+				</p>
+			</div>
+			<!-- End Section Title -->
+
+			<div class="container">
+				<div class="event-filters mb-4">
+					<div class="row justify-content-center g-3">
+						<div class="col-md-4">
+							<select class="form-select">
+								<option selected="">All Months</option>
+								<option>January</option>
+								<option>February</option>
+								<option>March</option>
+								<option>April</option>
+								<option>May</option>
+								<option>June</option>
+							</select>
+						</div>
+						<div class="col-md-4">
+							<select class="form-select">
+								<option selected="">All Categories</option>
+								<option>Academic</option>
+								<option>Arts</option>
+								<option>Sports</option>
+								<option>Community</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+					<div class="col-lg-6">
+						<div class="event-card">
+							<div class="event-date">
+								<span class="month">FEB</span>
+								<span class="day">15</span>
+								<span class="year">2025</span>
+							</div>
+							<div class="event-content">
+								<div class="event-tag academic">Academic</div>
+								<h3>Science Fair Exhibition</h3>
+								<p>
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+									do eiusmod tempor incididunt ut labore et dolore magna
+									aliqua.
+								</p>
+								<div class="event-meta">
+									<div class="meta-item">
+										<i class="bi bi-clock"></i>
+										<span>09:00 AM - 03:00 PM</span>
+									</div>
+									<div class="meta-item">
+										<i class="bi bi-geo-alt"></i>
+										<span>Main Auditorium</span>
+									</div>
+								</div>
+								<div class="event-actions">
+									<a th:href="@{/}" class="btn-learn-more">Learn More</a>
+									<a th:href="@{/}" class="btn-calendar"><i class="bi bi-calendar-plus"></i> Add to
+										Calendar</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="event-card">
+							<div class="event-date">
+								<span class="month">MAR</span>
+								<span class="day">10</span>
+								<span class="year">2025</span>
+							</div>
+							<div class="event-content">
+								<div class="event-tag sports">Sports</div>
+								<h3>Annual Sports Day</h3>
+								<p>
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
+									enim ad minim veniam, quis nostrud exercitation ullamco
+									laboris nisi.
+								</p>
+								<div class="event-meta">
+									<div class="meta-item">
+										<i class="bi bi-clock"></i>
+										<span>08:30 AM - 05:00 PM</span>
+									</div>
+									<div class="meta-item">
+										<i class="bi bi-geo-alt"></i>
+										<span>School Playground</span>
+									</div>
+								</div>
+								<div class="event-actions">
+									<a th:href="@{/}" class="btn-learn-more">Learn More</a>
+									<a th:href="@{/}" class="btn-calendar"><i class="bi bi-calendar-plus"></i> Add to
+										Calendar</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="event-card">
+							<div class="event-date">
+								<span class="month">APR</span>
+								<span class="day">22</span>
+								<span class="year">2025</span>
+							</div>
+							<div class="event-content">
+								<div class="event-tag arts">Arts</div>
+								<h3>Spring Music Concert</h3>
+								<p>
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+									Excepteur sint occaecat cupidatat non proident, sunt in
+									culpa qui officia deserunt mollit.
+								</p>
+								<div class="event-meta">
+									<div class="meta-item">
+										<i class="bi bi-clock"></i>
+										<span>06:30 PM - 08:30 PM</span>
+									</div>
+									<div class="meta-item">
+										<i class="bi bi-geo-alt"></i>
+										<span>Performing Arts Center</span>
+									</div>
+								</div>
+								<div class="event-actions">
+									<a th:href="@{/}" class="btn-learn-more">Learn More</a>
+									<a th:href="@{/}" class="btn-calendar"><i class="bi bi-calendar-plus"></i> Add to
+										Calendar</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="event-card">
+							<div class="event-date">
+								<span class="month">MAY</span>
+								<span class="day">8</span>
+								<span class="year">2025</span>
+							</div>
+							<div class="event-content">
+								<div class="event-tag community">Community</div>
+								<h3>Parent-Teacher Conference</h3>
+								<p>
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+									Duis aute irure dolor in reprehenderit in voluptate velit
+									esse cillum dolore eu fugiat nulla.
+								</p>
+								<div class="event-meta">
+									<div class="meta-item">
+										<i class="bi bi-clock"></i>
+										<span>01:00 PM - 07:00 PM</span>
+									</div>
+									<div class="meta-item">
+										<i class="bi bi-geo-alt"></i>
+										<span>Various Classrooms</span>
+									</div>
+								</div>
+								<div class="event-actions">
+									<a th:href="@{/}" class="btn-learn-more">Learn More</a>
+									<a th:href="@{/}" class="btn-calendar"><i class="bi bi-calendar-plus"></i> Add to
+										Calendar</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="text-center mt-5">
+					<a th:href="@{/}" class="btn-view-all">View All Events</a>
+				</div>
+			</div>
+		</section>
+		<!-- /Events Section -->
+	</main>
+
+	<div th:insert="~{usuario/index.html::footer}">></div>
+
+
+	<!-- Scroll Top -->
+	<a th:href="@{/}" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+			class="bi bi-arrow-up-short"></i></a>
+
+
+	<!-- Vendor JS Files -->
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+	<script th:src="@{/assets/vendor/glightbox/js/glightbox.min.js}"></script>
+
+	<!-- Main JS File -->
+	<script th:src="@{/assets/js/main.js}"></script>
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			const menuBtn = document.getElementById('menu-btn');
+			const navMenuMobile = document.getElementById('navmenu-mobile');
+			const overlay = document.getElementById('navmenu-overlay');
+
+			if (menuBtn && navMenuMobile && overlay) {
+				menuBtn.addEventListener('click', function () {
+					const isActive = !navMenuMobile.classList.contains('active');
+
+					if (isActive) {
+						navMenuMobile.classList.add('active');
+						overlay.classList.add('active');
+						menuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+						document.body.style.overflow = 'hidden';
+					} else {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					}
+				});
+
+				overlay.addEventListener('click', function () {
+					navMenuMobile.classList.remove('active');
+					overlay.classList.remove('active');
+					menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+					document.body.style.overflow = '';
+				});
+
+				document.querySelectorAll('#navmenu-mobile a').forEach(function (link) {
+					link.addEventListener('click', function () {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					});
+				});
+			}
+		});
+	</script>
+
+
+</body>
+
+</html>

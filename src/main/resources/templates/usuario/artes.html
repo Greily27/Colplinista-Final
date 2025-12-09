@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>Artes Colplinista - COLPLINISTA</title>
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon" />
+	<link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon" />
+
+	<link href="https://fonts.googleapis.com" rel="preconnect" />
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet" />
+
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+</head>
+
+<body class="news-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a th:href="@{/usuario/contacto}" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a th:href="@{/}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li>
+						<a th:href="@{/artes}">
+							Artes
+						</a>
+					</li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/contacto}">Contáctenos</a></li>
+
+					<!--SI HAY UN USUARIO LOGUEADO-->
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/perfil}">Perfil</a>
+					</li>
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/usuario/logout}">Cerrar Sesión</a>
+					</li>
+
+					<!-- Si NO hay usuario logueado -->
+					<li th:if="${session.usuarioLogueado == null}">
+						<a th:href="@{/usuario/sesion}">Iniciar Sesión</a>
+					</li>
+
+				</ul>
+				<!-- Línea de neón -->
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+	<div>
+		<div class="max-w-7xl mx-auto mt-20">
+			<div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 mb-8 shadow-xl">
+				<h1 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">🎨 Galería de Arte Estudiantil</h1>
+				<p class="text-xl text-white/90 max-w-3xl mx-auto">
+					Celebrando la creatividad y talento excepcional de nuestros jóvenes artistas
+				</p>
+			</div>
+
+			<div class="flex justify-center my-6">
+				<div class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-semibold inline-block shadow-md">
+					<span class="bg-blue-600 text-white text-sm px-3 py-1 rounded-full mr-2">Nuevo</span>
+					¡6 obras destacadas este mes!
+				</div>
+			</div>
+
+			<!-- GALERÍA MEJORADA -->
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+				<!-- Card 1 Mejorada -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte1.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 2-->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte2.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 3 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte3.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 4 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte4.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 5 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte5.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 6 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte6.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 7 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte7.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 8 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte8.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 9 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte9.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 10 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte10.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 11 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte11.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 12 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte12.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 13 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte13.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 14 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte14.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+
+				<!-- Card 15 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte15.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 16 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte16.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 17 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte17.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 18 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte18.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 19 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte19.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 20 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte20.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<!-- Card 21 -->
+				<div class="galeria-card">
+					<div class="image-container">
+						<img th:src="@{/assets/img/education/arte21.jpg}" alt="Paisaje Montañoso">
+					</div>
+					<h3>Paisaje Montañoso</h3>
+					<p>Acuarela que representa el atardecer...</p>
+				</div>
+				<hr>
+				<hr>
+			</div>
+		</div>
+	</div>
+
+	<footer th:fragment="footer" id="footer"
+		class="footer-16 footer position-relative dark-background px-4 px-md-5 py-5">
+
+		<div class="container px-4 px-md-5">
+			<div class="footer-main py-4">
+				<div class="row align-items-start gx-5 gy-4">
+					<div class="col-lg-5">
+						<div class="brand-section pe-lg-4">
+							<a th:href="@{/}" class="logo d-flex align-items-center mb-4">
+								<span class="sitename">IET Plinio Mendoza Neira</span>
+							</a>
+							<p class="brand-description">
+								Formando jóvenes competentes y éticos con énfasis en educación técnica,
+								comprometidos con el desarrollo rural y social de Toca.
+							</p>
+
+							<div class="contact-info mt-5">
+								<div class="contact-item mb-2">
+									<i class="bi bi-geo-alt"></i>
+									<span>Sede Principal: Institución Plinio Mendoza, Toca, Boyacá.</span>
+								</div>
+								<div class="contact-item mb-2">
+									<i class="bi bi-telephone"></i>
+									<span>311 2518101</span>
+								</div>
+								<div class="contact-item">
+									<i class="bi bi-envelope"></i>
+									<span>tocapliniomendoza@sedboyaca.gov.co</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-7">
+						<div class="footer-nav-wrapper ps-lg-4">
+							<div class="row gy-3 gx-4">
+								<div class="col-6 col-lg-3">
+									<div class="nav-column">
+										<h6>El Colegio</h6>
+										<nav class="footer-nav">
+											<a href="#">Misión y Visión</a>
+											<a href="#">PEI</a>
+											<a href="#">Manual de Convivencia</a>
+											<a href="#">Directivos</a>
+											<a href="#">Instalaciones</a>
+										</nav>
+									</div>
+								</div>
+
+								<div class="col-6 col-lg-3">
+									<div class="nav-column">
+										<h6>Académico</h6>
+										<nav class="footer-nav">
+											<a href="#">Matrículas</a>
+											<a href="#">Planes de Estudio</a>
+											<a href="#">Proyectos Técnicos</a>
+											<a href="#">Horarios</a>
+											<a href="#">Biblioteca</a>
+										</nav>
+									</div>
+								</div>
+
+								<div class="col-6 col-lg-3">
+									<div class="nav-column">
+										<h6>Comunidad</h6>
+										<nav class="footer-nav">
+											<a href="#">Ruta de Sedes</a>
+											<a href="#">Padres de Familia</a>
+											<a href="#">Egresados</a>
+											<a href="#">Noticias y Eventos</a>
+											<a href="#">Blog Educativo</a>
+										</nav>
+									</div>
+								</div>
+
+								<div class="col-6 col-lg-3">
+									<div class="nav-column">
+										<h6>Contacto</h6>
+										<nav class="footer-nav">
+											<a href="#">Teléfonos</a>
+											<a href="#">Ubicación de Sedes</a>
+											<a href="#">Preguntas Frecuentes</a>
+											<a href="#">PQRS</a>
+											<a href="#">Trabaja con Nosotros</a>
+										</nav>
+									</div>
+								</div>
+							</div> <!-- end row -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer-social py-3">
+				<div class="row align-items-center gx-4 gy-3">
+					<div class="col-lg-6">
+						<div class="newsletter-section">
+							<h5>Mantente Informado</h5>
+							<p>
+								Suscríbete para recibir noticias, circulares y fechas importantes directamente en tu
+								correo.
+							</p>
+						</div>
+					</div>
+
+					<div class="col-lg-6">
+						<div class="social-section d-flex justify-content-lg-end">
+							<div class="social-links">
+								<a href="https://www.facebook.com/share/17741rkw4D/?mibextid=wwXIfr"
+									aria-label="Facebook" class="social-link d-flex align-items-center gap-2"
+									target="_blank">
+									<i class="bi bi-facebook fs-4"></i>
+									<span>Facebook</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer-bottom py-3">
+				<div class="container px-4 px-md-5">
+					<div
+						class="bottom-content d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+						<div class="copyright text-center text-lg-start">
+							<p class="mb-0">
+								© <span class="sitename">IET Plinio Mendoza Neira</span>. Todos los derechos reservados.
+							</p>
+						</div>
+
+						<div class="legal-links text-center text-lg-end">
+							<a href="#" class="me-3">Política de Privacidad</a>
+							<a href="#" class="me-3">Términos y Condiciones</a>
+							<div class="credits d-inline-block">
+								Diseñado con el tema de
+								<a href="https://bootstrapmade.com/">BootstrapMade</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!--==================END FOOTER=====================-->
+
+	<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+			class="bi bi-arrow-up-short"></i></a>
+
+
+
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+	<script th:src="@{/assets/vendor/glightbox/js/glightbox.min.js}"></script>
+
+	<script th:src="@{/assets/js/main.js}"></script>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			const menuBtn = document.getElementById('menu-btn');
+			const navMenuMobile = document.getElementById('navmenu-mobile');
+			const overlay = document.getElementById('navmenu-overlay');
+
+			if (menuBtn && navMenuMobile && overlay) {
+				menuBtn.addEventListener('click', function () {
+					const isActive = !navMenuMobile.classList.contains('active');
+
+					if (isActive) {
+						navMenuMobile.classList.add('active');
+						overlay.classList.add('active');
+						menuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+						document.body.style.overflow = 'hidden';
+					} else {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					}
+				});
+
+				overlay.addEventListener('click', function () {
+					navMenuMobile.classList.remove('active');
+					overlay.classList.remove('active');
+					menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+					document.body.style.overflow = '';
+				});
+
+				document.querySelectorAll('#navmenu-mobile a').forEach(function (link) {
+					link.addEventListener('click', function () {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					});
+				});
+			}
+		});
+	</script>
+
+</body>
+
+</html>

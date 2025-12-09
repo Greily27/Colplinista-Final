@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<title>Vista del Estudiante - COLPLINISTA</title>
+	<meta name="description" content="Portal del estudiante - Institución Educativa Técnica Plinio Mendoza Neira">
+	<meta name="keywords" content="estudiante, boletines, observador, horario, materias">
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon">
+	<link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet">
+
+	<!-- Vendor CSS Files -->
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet">
+
+	<!-- Main CSS File (mejorado) -->
+	<link th:href="@{/assets/css/estudiante.css}" rel="stylesheet">
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet">
+</head>
+
+<body class="estudiante-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+
+	<!-- Floating quick actions -->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle" title="Activar modo oscuro">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease" title="Aumentar tamaño de fuente">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease" title="Disminuir tamaño de fuente">
+				<span>T-</span>
+			</button>
+			<a href="contact.html" class="menu-item help-link" title="Ayuda">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab" aria-expanded="false" aria-label="Abrir opciones rápidas">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+
+	<!-- Header -->
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a th:href="@{/home}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" class="header-logo">
+				<h1 class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/mi-perfil}"></a>Mi Perfil</li>
+					<li><a th:href="@{/usuario/logout}" id="logoutBtn">Cerrar Sesión</a></li>
+				</ul>
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+
+	<main class="main">
+		<!-- Page Title -->
+		<div class="page-title">
+			<div class="heading">
+				<div class="container">
+					<div class="row d-flex justify-content-center text-center">
+						<div class="col-lg-8">
+							<h1 class="heading-title">Portal del Estudiante</h1>
+							<p class="mb-0"><strong>Bienvenido al portal estudiantil de la Institución Educativa Técnica
+									Plinio
+									Mendoza Neira</strong></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<br>
+
+		<!-- Student Dashboard -->
+		<section id="student-dashboard" class="student-dashboard section">
+			<div class="container">
+				<!-- Student Info Card - MEJORADO -->
+				<div class="row mb-5">
+					<div class="col-12">
+						<div class="student-info-card">
+							<div class="row align-items-center">
+
+								<!-- Botones de acción -->
+								<div class="col-md-3 text-end">
+									<div class="action-buttons">
+										<div class="action-buttons">
+											<!-- Botón Pagar Seguro (solo si está pendiente) -->
+											<div
+												th:if="${matricula != null and matricula.estadoSeguro == T(com.sena.colplinista.model.Matricula.EstadoSeguro).PENDIENTE}">
+												<button class="btn btn-warning mt-3"
+													th:onclick="'pagarSeguro(' + ${matricula.idMatricula} + ')'">
+													<i class="bi bi-credit-card"></i> Pagar Seguro Estudiantil
+												</button>
+											</div>
+
+											<button class="btn btn-primary btn-edit" data-bs-toggle="modal"
+												data-bs-target="#editProfileModal" title="Editar perfil">
+												<i class="bi bi-pencil-square"></i> Editar Perfil
+											</button>
+											<button class="btn btn-outline-primary btn-quick" title="Descargar boletín">
+												<i class="bi bi-download"></i> Boletín
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Navigation Tabs - MEJORADO -->
+					<div class="row">
+						<div class="col-12">
+							<div class="tabs-container">
+								<ul class="nav nav-tabs student-tabs" id="studentTabs" role="tablist">
+									<li class="nav-item" role="presentation">
+										<button class="nav-link active" id="boletines-tab" data-bs-toggle="tab"
+											data-bs-target="#boletines" type="button" role="tab"
+											aria-controls="boletines" aria-selected="true">
+											<div class="tab-icon">
+												<i class="bi bi-file-earmark-text"></i>
+											</div>
+											<span class="tab-text">Boletines</span>
+											<span class="tab-badge">3</span>
+										</button>
+									</li>
+									<li class="nav-item" role="presentation">
+										<button class="nav-link" id="observador-tab" data-bs-toggle="tab"
+											data-bs-target="#observador" type="button" role="tab"
+											aria-controls="observador" aria-selected="false">
+											<div class="tab-icon">
+												<i class="bi bi-journal-text"></i>
+											</div>
+											<span class="tab-text">Observador</span>
+											<span class="tab-badge">12</span>
+										</button>
+									</li>
+									<li class="nav-item" role="presentation">
+										<button class="nav-link" id="horario-tab" data-bs-toggle="tab"
+											data-bs-target="#horario" type="button" role="tab" aria-controls="horario"
+											aria-selected="false">
+											<div class="tab-icon">
+												<i class="bi bi-calendar-week"></i>
+											</div>
+											<span class="tab-text">Horario</span>
+										</button>
+									</li>
+									<li class="nav-item" role="presentation">
+										<button class="nav-link" id="materias-tab" data-bs-toggle="tab"
+											data-bs-target="#materias" type="button" role="tab" aria-controls="materias"
+											aria-selected="false">
+											<div class="tab-icon">
+												<i class="bi bi-book"></i>
+											</div>
+											<span class="tab-text">Materias</span>
+											<span class="tab-badge">6</span>
+										</button>
+									</li>
+								</ul>
+
+								<div class="tab-content" id="studentTabsContent">
+									<!-- Boletines Tab - MEJORADO -->
+									<div class="tab-pane fade show active" id="boletines" role="tabpanel"
+										aria-labelledby="boletines-tab">
+										<div class="tab-header">
+											<div class="header-content">
+												<h3><i class="bi bi-file-earmark-text me-2"></i>Boletines de
+													Calificaciones
+												</h3>
+												<p class="tab-subtitle">Consulta tus calificaciones por período
+													académico
+												</p>
+											</div>
+											<div class="header-actions">
+												<div class="period-filter">
+													<select class="form-select" id="periodSelect"
+														aria-label="Seleccionar período">
+														<option value="">Todos los períodos</option>
+														<option value="1">Primer Período</option>
+														<option value="2">Segundo Período</option>
+														<option value="3">Tercer Período</option>
+														<option value="4">Cuarto Período</option>
+													</select>
+												</div>
+												<br>
+												<button class="btn btn-outline-primary btn-sm">
+													<i class="bi bi-download"></i> Descargar Todos
+												</button>
+
+											</div>
+										</div>
+										<br>
+
+										<div class="boletines-content">
+											<!-- Boletín 1 -->
+											<div class="boletin-card">
+												<div class="boletin-header">
+													<div class="period-info">
+														<h5>Primer Período 2024</h5>
+														<span class="period-date">15 de Marzo, 2024</span>
+													</div>
+													<span class="period-badge">P1</span>
+												</div>
+												<div class="boletin-stats">
+													<div class="stat-item">
+														<span class="stat-label">Promedio</span>
+														<span class="stat-value">4.2</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Estado</span>
+														<span class="stat-status text-success">Aprobado</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Posición</span>
+														<span class="stat-rank">5/35</span>
+													</div>
+												</div>
+												<br>
+												<div class="boletin-actions">
+													<button class="btn btn-primary btn-sm" onclick="viewBoletin(1)">
+														<i class="bi bi-eye"></i> Ver Detalles
+													</button>
+													<button class="btn btn-success btn-sm" onclick="downloadBoletin(1)">
+														<i class="bi bi-download"></i> PDF
+													</button>
+												</div>
+											</div>
+
+											<!-- Boletín 2 -->
+											<div class="boletin-card">
+												<div class="boletin-header">
+													<div class="period-info">
+														<h5>Segundo Período 2024</h5>
+														<span class="period-date">15 de Junio, 2024</span>
+													</div>
+													<span class="period-badge">P2</span>
+												</div>
+												<div class="boletin-stats">
+													<div class="stat-item">
+														<span class="stat-label">Promedio</span>
+														<span class="stat-value">4.5</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Estado</span>
+														<span class="stat-status text-success">Aprobado</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Posición</span>
+														<span class="stat-rank">3/35</span>
+													</div>
+												</div>
+												<br>
+												<div class="boletin-actions">
+													<button class="btn btn-primary btn-sm" onclick="viewBoletin(2)">
+														<i class="bi bi-eye"></i> Ver Detalles
+													</button>
+													<button class="btn btn-success btn-sm" onclick="downloadBoletin(2)">
+														<i class="bi bi-download"></i> PDF
+													</button>
+												</div>
+											</div>
+
+											<!-- Boletín 3 -->
+											<div class="boletin-card">
+												<div class="boletin-header">
+													<div class="period-info">
+														<h5>Tercer Período 2024</h5>
+														<span class="period-date">15 de Septiembre, 2024</span>
+													</div>
+													<span class="period-badge">P3</span>
+												</div>
+												<div class="boletin-stats">
+													<div class="stat-item">
+														<span class="stat-label">Promedio</span>
+														<span class="stat-value">4.1</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Estado</span>
+														<span class="stat-status text-success">Aprobado</span>
+													</div>
+													<div class="stat-item">
+														<span class="stat-label">Posición</span>
+														<span class="stat-rank">7/35</span>
+													</div>
+												</div>
+												<br>
+												<div class="boletin-actions">
+													<button class="btn btn-primary btn-sm" onclick="viewBoletin(3)">
+														<i class="bi bi-eye"></i> Ver Detalles
+													</button>
+													<button class="btn btn-success btn-sm" onclick="downloadBoletin(3)">
+														<i class="bi bi-download"></i> PDF
+													</button>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<!-- Observador Tab -->
+									<div class="tab-pane fade" id="observador" role="tabpanel"
+										aria-labelledby="observador-tab">
+										<div class="tab-header">
+											<div class="header-content">
+												<h3><i class="bi bi-journal-text me-2"></i>Observador del Estudiante
+												</h3>
+												<p class="tab-subtitle">Registros de comportamiento y seguimiento
+													académico
+												</p>
+											</div>
+										</div>
+
+										<div class="observador-content">
+											<div class="row">
+												<div class="col-12">
+													<div class="observador-card">
+														<div class="observador-header">
+															<h5>Registros del Observador</h5>
+															<span class="total-registros">Total: 12 registros</span>
+														</div>
+														<br>
+
+														<div class="observador-filters mb-3">
+															<div class="row">
+																<div class="col-md-4">
+																	<select class="form-select" id="tipoRegistro">
+																		<option value="">Todos los tipos</option>
+																		<option value="academico">Académico</option>
+																		<option value="disciplinario">Disciplinario
+																		</option>
+																		<option value="comportamiento">Comportamiento
+																		</option>
+																	</select>
+																</div>
+																<div class="col-md-4">
+																	<input type="date" class="form-control"
+																		id="fechaDesde" placeholder="Fecha desde">
+																</div>
+																<div class="col-md-4">
+																	<input type="date" class="form-control"
+																		id="fechaHasta" placeholder="Fecha hasta">
+																</div>
+															</div>
+														</div>
+
+														<div class="registros-list">
+															<div class="registro-item">
+																<div class="registro-header">
+																	<span class="registro-fecha">15 de Noviembre,
+																		2024</span>
+																	<span
+																		class="registro-tipo academico">Académico</span>
+																</div>
+																<div class="registro-content">
+																	<h6>Excelente participación en clase de Matemáticas
+																	</h6>
+																	<p>El estudiante demostró un excelente desempeño en
+																		la
+																		resolución de problemas matemáticos complejos,
+																		mostrando
+																		iniciativa y liderazgo al ayudar a sus
+																		compañeros.
+																	</p>
+																	<div class="registro-meta">
+																		<span><i class="bi bi-person"></i> Prof. María
+																			González</span>
+																		<span><i class="bi bi-book"></i>
+																			Matemáticas</span>
+																	</div>
+																</div>
+															</div>
+
+															<div class="registro-item">
+																<div class="registro-header">
+																	<span class="registro-fecha">10 de Noviembre,
+																		2024</span>
+																	<span
+																		class="registro-tipo comportamiento">Comportamiento</span>
+																</div>
+																<div class="registro-content">
+																	<h6>Buen comportamiento en actividades
+																		extracurriculares
+																	</h6>
+																	<p>Participación destacada en la actividad de
+																		robótica,
+																		mostrando respeto hacia los compañeros y
+																		responsabilidad
+																		en el cuidado del material.</p>
+																	<div class="registro-meta">
+																		<span><i class="bi bi-person"></i> Coord.
+																			Actividades</span>
+																		<span><i class="bi bi-robot"></i>
+																			Robótica</span>
+																	</div>
+																</div>
+															</div>
+
+															<div class="registro-item">
+																<div class="registro-header">
+																	<span class="registro-fecha">5 de Noviembre,
+																		2024</span>
+																	<span
+																		class="registro-tipo academico">Académico</span>
+																</div>
+																<div class="registro-content">
+																	<h6>Proyecto destacado en Sistemas</h6>
+																	<p>Desarrollo de una aplicación web funcional que
+																		demuestra
+																		dominio de los conceptos de programación y
+																		diseño de
+																		interfaces.</p>
+																	<div class="registro-meta">
+																		<span><i class="bi bi-person"></i> Prof. Carlos
+																			Ruiz</span>
+																		<span><i class="bi bi-laptop"></i>
+																			Sistemas</span>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<!-- Horario Tab -->
+									<div class="tab-pane fade" id="horario" role="tabpanel"
+										aria-labelledby="horario-tab">
+										<div class="tab-header">
+											<div class="header-content">
+												<h3><i class="bi bi-calendar-week me-2"></i>Horario de Clases</h3>
+												<p class="tab-subtitle">Jornada: Mañana (6:00 AM - 12:00 PM)</p>
+											</div>
+											<div class="header-actions">
+												<button class="btn btn-outline-primary btn-sm">
+													<i class="bi bi-printer"></i> Imprimir
+												</button>
+											</div>
+										</div>
+										<br>
+
+										<div class="horario-content">
+											<div class="table-responsive">
+												<table class="table table-bordered horario-table">
+													<thead>
+														<tr>
+															<th>Hora</th>
+															<th>Lunes</th>
+															<th>Martes</th>
+															<th>Miércoles</th>
+															<th>Jueves</th>
+															<th>Viernes</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="hora-cell">6:00 - 6:45</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Matemáticas</strong>
+																	<small>Prof. María González</small>
+																	<small>Aula 201</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Física</strong>
+																	<small>Prof. Juan Pérez</small>
+																	<small>Lab. Física</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Matemáticas</strong>
+																	<small>Prof. María González</small>
+																	<small>Aula 201</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Química</strong>
+																	<small>Prof. Ana López</small>
+																	<small>Lab. Química</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Matemáticas</strong>
+																	<small>Prof. María González</small>
+																	<small>Aula 201</small>
+																</div>
+															</td>
+														</tr>
+														<tr>
+															<td class="hora-cell">6:45 - 7:30</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Español</strong>
+																	<small>Prof. Carmen Silva</small>
+																	<small>Aula 105</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Inglés</strong>
+																	<small>Prof. David Torres</small>
+																	<small>Aula 203</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Español</strong>
+																	<small>Prof. Carmen Silva</small>
+																	<small>Aula 105</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Inglés</strong>
+																	<small>Prof. David Torres</small>
+																	<small>Aula 203</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Español</strong>
+																	<small>Prof. Carmen Silva</small>
+																	<small>Aula 105</small>
+																</div>
+															</td>
+														</tr>
+														<tr>
+															<td class="hora-cell">7:30 - 8:15</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Sistemas</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Sociales</strong>
+																	<small>Prof. Laura Martínez</small>
+																	<small>Aula 108</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Sistemas</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Sociales</strong>
+																	<small>Prof. Laura Martínez</small>
+																	<small>Aula 108</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Sistemas</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+														</tr>
+
+														<tr>
+															<td class="hora-cell">8:15 - 9:00</td>
+															<td class="descanso-cell" colspan="5">
+																<div class="descanso-info">
+																	<i class="bi bi-cup-hot"></i>
+																	<strong>DESCANSO</strong>
+																</div>
+															</td>
+														</tr>
+
+														<tr>
+															<td class="hora-cell">9:00 - 9:45</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Ética</strong>
+																	<small>Prof. Roberto Díaz</small>
+																	<small>Aula 110</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Educación Física</strong>
+																	<small>Prof. Miguel Ángel</small>
+																	<small>Cancha</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Ética</strong>
+																	<small>Prof. Roberto Díaz</small>
+																	<small>Aula 110</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Educación Física</strong>
+																	<small>Prof. Miguel Ángel</small>
+																	<small>Cancha</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Ética</strong>
+																	<small>Prof. Roberto Díaz</small>
+																	<small>Aula 110</small>
+																</div>
+															</td>
+														</tr>
+
+														<tr>
+															<td class="hora-cell">9:45 - 10:30</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Religión</strong>
+																	<small>Prof. Patricia Vega</small>
+																	<small>Aula 112</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Arte</strong>
+																	<small>Prof. Sandra Morales</small>
+																	<small>Aula Arte</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Religión</strong>
+																	<small>Prof. Patricia Vega</small>
+																	<small>Aula 112</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Arte</strong>
+																	<small>Prof. Sandra Morales</small>
+																	<small>Aula Arte</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Religión</strong>
+																	<small>Prof. Patricia Vega</small>
+																	<small>Aula 112</small>
+																</div>
+															</td>
+														</tr>
+
+														<tr>
+															<td class="hora-cell">10:30 - 11:15</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Filosofía</strong>
+																	<small>Prof. Eduardo Castro</small>
+																	<small>Aula 115</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Filosofía</strong>
+																	<small>Prof. Eduardo Castro</small>
+																	<small>Aula 115</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Filosofía</strong>
+																	<small>Prof. Eduardo Castro</small>
+																	<small>Aula 115</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Filosofía</strong>
+																	<small>Prof. Eduardo Castro</small>
+																	<small>Aula 115</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Filosofía</strong>
+																	<small>Prof. Eduardo Castro</small>
+																	<small>Aula 115</small>
+																</div>
+															</td>
+														</tr>
+
+														<tr>
+															<td class="hora-cell">11:15 - 12:00</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Proyecto Técnico</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Proyecto Técnico</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Proyecto Técnico</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Proyecto Técnico</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+															<td class="materia-cell">
+																<div class="materia-info">
+																	<strong>Proyecto Técnico</strong>
+																	<small>Prof. Carlos Ruiz</small>
+																	<small>Lab. Sistemas</small>
+																</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+
+									<!-- Materias Tab -->
+									<div class="tab-pane fade" id="materias" role="tabpanel"
+										aria-labelledby="materias-tab">
+										<div class="tab-header">
+											<div class="header-content">
+												<h3><i class="bi bi-book me-2"></i>Materias y Docentes</h3>
+												<p class="tab-subtitle">Información detallada de tus asignaturas</p>
+											</div>
+										</div>
+
+										<div class="materias-content">
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Matemáticas</h5>
+													<span class="materia-codigo">MAT-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-f-8.webp}"
+															alt="Profesora" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. María González</h6>
+															<p>Lic. en Matemáticas</p>
+															<p><i class="bi bi-envelope"></i>
+																maria.gonzalez@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 5 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Aula 201</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Sistemas</h5>
+													<span class="materia-codigo">SIS-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-m-9.webp}"
+															alt="Profesor" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. Carlos Ruiz</h6>
+															<p>Ing. en Sistemas</p>
+															<p><i class="bi bi-envelope"></i>
+																carlos.ruiz@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 6 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Lab. Sistemas</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Español</h5>
+													<span class="materia-codigo">ESP-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-f-10.webp}"
+															alt="Profesora" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. Carmen Silva</h6>
+															<p>Lic. en Español y Literatura</p>
+															<p><i class="bi bi-envelope"></i>
+																carmen.silva@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 4 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Aula 105</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Física</h5>
+													<span class="materia-codigo">FIS-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-m-12.webp}"
+															alt="Profesor" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. Juan Pérez</h6>
+															<p>Lic. en Física</p>
+															<p><i class="bi bi-envelope"></i>
+																juan.perez@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 3 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Lab. Física</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Inglés</h5>
+													<span class="materia-codigo">ING-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-m-13.webp}"
+															alt="Profesor" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. David Torres</h6>
+															<p>Lic. en Inglés</p>
+															<p><i class="bi bi-envelope"></i>
+																david.torres@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 3 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Aula 203</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="materia-card">
+												<div class="materia-header">
+													<h5>Sociales</h5>
+													<span class="materia-codigo">SOC-11</span>
+												</div>
+												<div class="materia-info">
+													<div class="docente-info">
+														<img th:src="@{/assets/img/person/person-f-11.webp}"
+															alt="Profesora" class="docente-avatar">
+														<div class="docente-details">
+															<h6>Prof. Laura Martínez</h6>
+															<p>Lic. en Ciencias Sociales</p>
+															<p><i class="bi bi-envelope"></i>
+																laura.martinez@colplinista.edu.co</p>
+														</div>
+													</div>
+													<div class="materia-meta">
+														<span><i class="bi bi-clock"></i> 3 horas/semana</span>
+														<span><i class="bi bi-geo-alt"></i> Aula 108</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> <!-- tab-content -->
+							</div>
+						</div>
+					</div>
+				</div>
+		</section>
+	</main>
+
+	<!-- Edit Profile Modal -->
+	<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel"
+		aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="editProfileModalLabel">Editar Perfil</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<form id="editProfileForm">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="nombre" class="form-label">Nombres</label>
+									<input type="text" class="form-control" id="nombre" value="Juan Carlos" readonly>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="apellidos" class="form-label">Apellidos</label>
+									<input type="text" class="form-control" id="apellidos" value="Pérez" readonly>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="documento" class="form-label">Documento de Identidad</label>
+									<input type="text" class="form-control" id="documento" value="12345678" readonly>
+									<div class="form-text">El documento no se puede modificar</div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="email" class="form-label">Correo Electrónico</label>
+									<input type="email" class="form-control" id="email"
+										value="juan.perez@estudiante.colplinista.edu.co">
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="telefono" class="form-label">Teléfono</label>
+									<input type="tel" class="form-control" id="telefono" value="3001234567">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="direccion" class="form-label">Dirección</label>
+									<input type="text" class="form-control" id="direccion" value="Calle 123 #45-67">
+								</div>
+							</div>
+						</div>
+						<hr>
+						<h6>Cambiar Contraseña</h6>
+						<div class="row">
+							<div class="col-md-4">
+								<div class="mb-3">
+									<label for="passwordActual" class="form-label">Contraseña Actual</label>
+									<input type="password" class="form-control" id="passwordActual">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="mb-3">
+									<label for="passwordNueva" class="form-label">Nueva Contraseña</label>
+									<input type="password" class="form-control" id="passwordNueva">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="mb-3">
+									<label for="passwordConfirmar" class="form-label">Confirmar Contraseña</label>
+									<input type="password" class="form-control" id="passwordConfirmar">
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" onclick="saveProfile()">Guardar Cambios</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<div th:replace="~{index :: footer}"></div>
+
+	<!-- Scroll Top -->
+	<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+		<i class="bi bi-arrow-up-short"></i>
+	</a>
+
+	<!-- Vendor JS Files -->
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+	<script th:src="@{/assets/vendor/glightbox/js/glightbox.min.js}"></script>
+
+	<!-- Main JS File -->
+	<script th:src="@{/assets/js/main.js}"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+	<!-- Student Portal JS -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			// ==============================
+			// ⭐ OBTENER VALORES DE THYMELEAF
+			// ==============================
+			const estadoSeguro = "[[${matricula != null ? matricula.estadoSeguro : ''}]]";
+			const idMatricula = "[[${matricula != null ? matricula.idMatricula : 0}]]";
+
+			console.log("Estado Seguro:", estadoSeguro);
+			console.log("ID Matrícula:", idMatricula);
+
+			// ==============================
+			// 🚨 MOSTRAR ALERTA SI ESTÁ PENDIENTE
+			// ==============================
+			if (estadoSeguro === 'PENDIENTE') {
+
+				Swal.fire({
+					icon: "warning",
+					title: "Pago del Seguro Pendiente",
+					text: "Debes completar el pago del seguro estudiantil para finalizar tu matrícula.",
+					confirmButtonText: "Pagar ahora",
+					showCancelButton: true,
+					cancelButtonText: "Más tarde"
+				}).then((result) => {
+					if (result.isConfirmed) {
+						pagarSeguro(idMatricula);
+					}
+				});
+			}
+		});
+
+		// ==============================
+		// 🔥 FUNCIÓN DE PAGO CON STRIPE
+		// ==============================
+		function pagarSeguro(idMatricula) {
+
+			if (!idMatricula || idMatricula === "0") {
+				Swal.fire("Error", "ID de matrícula no válido.", "error");
+				return;
+			}
+
+			fetch(`/api/stripe/checkout/${idMatricula}`, {
+				method: "POST"
+			})
+				.then(res => res.json())
+				.then(data => {
+					if (data.url) {
+						window.location.href = data.url; // Redirigir a Stripe
+					} else {
+						Swal.fire("Error", "No se pudo iniciar el pago.", "error");
+					}
+				})
+				.catch(err => {
+					console.error(err);
+					Swal.fire("Error", "Error de comunicación con el servidor.", "error");
+				});
+		}
+
+		// Funciones para boletines
+		function viewBoletin(periodo) {
+			// aquí puedes abrir modal con información real
+			alert('Visualizando boletín del período ${periodo}');
+		}
+
+		function downloadBoletin(periodo) {
+			alert('Descargando boletín del período ${periodo} en PDF');
+		}
+
+		// Función para guardar perfil
+		function saveProfile() {
+			const passwordActual = document.getElementById('passwordActual').value;
+			const passwordNueva = document.getElementById('passwordNueva').value;
+			const passwordConfirmar = document.getElementById('passwordConfirmar').value;
+
+			if (passwordNueva && passwordNueva !== passwordConfirmar) {
+				alert('Las contraseñas nuevas no coinciden');
+				return;
+			}
+
+			if (passwordNueva && !passwordActual) {
+				alert('Debe ingresar la contraseña actual para cambiarla');
+				return;
+			}
+
+			alert('Perfil actualizado correctamente');
+			// Cerrar modal
+			const modalEl = document.getElementById('editProfileModal');
+			const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+			modal.hide();
+		}
+
+		// Filtro de períodos
+		const periodSelect = document.getElementById('periodSelect');
+		if (periodSelect) {
+			periodSelect.addEventListener('change', function () {
+				const periodo = this.value;
+				console.log('Filtrando por período: ${periodo}');
+			});
+		}
+
+		// Filtros del observador
+		const tipoRegistro = document.getElementById('tipoRegistro');
+		if (tipoRegistro) {
+			tipoRegistro.addEventListener('change', function () {
+				const tipo = this.value;
+				console.log('Filtrando registros por tipo: ${tipo}');
+			});
+		}
+
+		// Logout
+		const logoutBtn = document.getElementById('logoutBtn');
+		if (logoutBtn) {
+			logoutBtn.addEventListener('click', function (e) {
+				if (!confirm('¿Está seguro que desea cerrar sesión?')) {
+					e.preventDefault();
+				}
+				// si confirma, el enlace Thymeleaf realizará el logout
+			});
+		}
+
+		// Floating FAB toggle
+		(function () {
+			const fab = document.getElementById('mainFab');
+			const menu = document.getElementById('floatingMenu');
+			if (fab && menu) {
+				fab.addEventListener('click', () => {
+					const expanded = fab.getAttribute('aria-expanded') === 'true';
+					fab.setAttribute('aria-expanded', !expanded);
+					menu.classList.toggle('open');
+				});
+			}
+		})();
+
+		// Quick action buttons
+		document.querySelector('.btn-quick').addEventListener('click', function () {
+			alert('Descargando boletín actual...');
+		});
+
+		// Print schedule
+		document.querySelector('.btn-outline-primary.btn-sm').addEventListener('click', function () {
+			window.print();
+		});
+
+		document.addEventListener("DOMContentLoaded", function () {
+			/* Obtener parámetros de la URL */
+			const urlParams = new URLSearchParams(window.location.search);
+			const successMessage = urlParams.get('matriculaSuccess'); // Captura el parámetro
+
+			// 🚨 Verificar si el parámetro 'matriculaSuccess' es 'true'
+			if (successMessage === 'true') {
+
+				Swal.fire({
+					icon: 'success',
+					title: '¡Matrícula Exitosa! 🎉',
+					text: 'Tus datos y documentos han sido procesados. Revisa el estado de tu matrícula.',
+					confirmButtonText: 'Aceptar'
+				});
+
+				// 💡 Limpiar el parámetro de la URL para que el mensaje no se muestre al recargar
+				history.replaceState(null, null, window.location.pathname);
+			}
+		});
+	</script>
+</body>
+
+</html>

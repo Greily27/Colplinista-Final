@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Matrícula Estudiantil 2025</title>
+
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet">
+
+	<style>
+		.file-drop {
+			border: 2px dashed #0d6efd;
+			border-radius: 10px;
+			padding: 30px;
+			text-align: center;
+			cursor: pointer;
+			background: #f8f9fa;
+			transition: 0.2s;
+		}
+
+		.file-drop.dragover {
+			background: #e3f0ff;
+		}
+	</style>
+</head>
+
+<body class="bg-light">
+
+	<div class="container py-4">
+
+		<h2 class="text-center mb-4">
+			<i class="bi bi-mortarboard"></i> Matrícula Estudiantil 2025
+		</h2>
+
+		<form th:object="${matricula}" th:action="@{/matricula/procesar}" method="post" enctype="multipart/form-data"
+			class="bg-white p-4 rounded shadow">
+
+			<!-- ===================== DATOS ESTUDIANTE ===================== -->
+			<h4 class="mb-3"><i class="bi bi-person"></i> Datos del Estudiante</h4>
+
+			<div class="row g-3">
+				<div class="col-md-4">
+					<label class="form-label">Nombres *</label>
+					<input th:field="*{estudiante.nombres}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Apellidos *</label>
+					<input th:field="*{estudiante.apellidos}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Documento *</label>
+					<input th:field="*{estudiante.documento}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Tipo Doc *</label>
+					<select class="form-select" th:field="*{estudiante.tipoDoc}" required>
+						<option value="">Seleccione</option>
+						<option value="CC">Cédula</option>
+						<option value="TI">TI</option>
+						<option value="RC">Registro Civil</option>
+					</select>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Email *</label>
+					<input th:field="*{estudiante.email}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Celular *</label>
+					<input th:field="*{estudiante.celular}" class="form-control" required>
+				</div>
+
+				<div class="col-md-6">
+					<label class="form-label">Dirección *</label>
+					<input th:field="*{estudiante.direccion}" class="form-control" required>
+				</div>
+
+				<div class="col-md-6">
+					<label class="form-label">Curso *</label>
+					<select class="form-select" th:field="*{curso.idCurso}" required>
+						<option value="">Seleccione un curso</option>
+						<option th:each="curso : ${cursosList}" th:value="${curso.idCurso}"
+							th:text="${curso.nombreDelCurso}">
+						</option>
+					</select>
+				</div>
+			</div>
+
+			<hr class="my-4">
+
+			<!-- ===================== DATOS TUTOR ===================== -->
+			<h4 class="mb-3"><i class="bi bi-people"></i> Datos del Tutor</h4>
+
+			<div class="row g-3">
+				<div class="col-md-6">
+					<label class="form-label">Nombre del Tutor *</label>
+					<input th:field="*{nombreTutor}" class="form-control" required>
+				</div>
+
+				<div class="col-md-6">
+					<label class="form-label">Documento *</label>
+					<input th:field="*{documentoTutor}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Teléfono *</label>
+					<input th:field="*{telefonoTutor}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Email *</label>
+					<input th:field="*{emailTutor}" class="form-control" required>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Ocupación</label>
+					<input th:field="*{ocupacionTutor}" class="form-control">
+				</div>
+			</div>
+
+			<hr class="my-4">
+
+			<!-- ===================== DOCUMENTOS ===================== -->
+			<h4><i class="bi bi-file-earmark"></i> Documentos Requeridos</h4>
+
+			<div class="file-drop mt-3" id="dropZone">
+				<i class="bi bi-cloud-upload fs-1"></i>
+				<p class="mt-2">Arrastra archivos o haz clic para seleccionar</p>
+			</div>
+
+			<input type="file" id="documentos" name="documentos" multiple accept="application/pdf" style="display:none">
+
+			<div id="fileList" class="mt-3"></div>
+
+			<hr class="my-4">
+
+			<!-- ===================== OBSERVACIONES ===================== -->
+			<label class="form-label">Observaciones</label>
+			<textarea th:field="*{observaciones}" class="form-control" rows="3"></textarea>
+
+			<hr class="my-4">
+
+			<!-- ===================== ACCIONES ===================== -->
+			<div class="text-center">
+				<button type="submit" class="btn btn-primary px-5 py-2">
+					<i class="bi bi-send"></i> Enviar Matrícula
+				</button>
+
+				<button type="button" class="btn btn-success px-5 py-2 ms-3" onclick="procesarPago()">
+					<i class="bi bi-credit-card"></i> Pagar Seguro
+				</button>
+			</div>
+
+		</form>
+
+		<div id="pagoStatus" class="text-center mt-3"></div>
+
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<!-- ================= JS ================= -->
+	<script>
+		let archivos = [];
+		let dt = new DataTransfer();
+
+		document.addEventListener("DOMContentLoaded", () => {
+
+			const dropZone = document.getElementById("dropZone");
+			const hiddenInput = document.getElementById("documentos");
+			const fileList = document.getElementById("fileList");
+
+			dropZone.onclick = () => hiddenInput.click();
+
+			dropZone.addEventListener("dragover", e => {
+				e.preventDefault();
+				dropZone.classList.add("dragover");
+			});
+
+			dropZone.addEventListener("dragleave", () => {
+				dropZone.classList.remove("dragover");
+			});
+
+			dropZone.addEventListener("drop", e => {
+				e.preventDefault();
+				dropZone.classList.remove("dragover");
+				handleFiles(e.dataTransfer.files);
+			});
+
+			hiddenInput.addEventListener("change", e => handleFiles(e.target.files));
+
+			function handleFiles(list) {
+				for (let f of list) {
+					if (f.type !== "application/pdf") {
+						alert("Solo se permiten PDF");
+						continue;
+					}
+					archivos.push(f);
+				}
+				renderList();
+				syncHiddenInput();
+			}
+
+			function renderList() {
+				fileList.innerHTML = archivos.map((f, i) =>
+					`<div class="p-2 border rounded mb-2 d-flex justify-content-between">
+                        ${f.name}
+                        <button class="btn btn-sm btn-danger" onclick="removeFile(${i})">X</button>
+                    </div>`
+				).join("");
+			}
+
+			window.removeFile = function (i) {
+				archivos.splice(i, 1);
+				renderList();
+				syncHiddenInput();
+			}
+
+			function syncHiddenInput() {
+				dt = new DataTransfer();
+				archivos.forEach(f => dt.items.add(f));
+				hiddenInput.files = dt.files;
+			}
+		});
+
+		function procesarPago() {
+			document.getElementById("pagoStatus").innerHTML =
+				`<div class="alert alert-success">Pago procesado exitosamente ✔</div>`;
+		}
+
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const matriculaSuccess = "[[${matriculaSuccess}]]" === "true";
+
+			if (matriculaSuccess) {
+				Swal.fire({
+					title: '¡Matrícula registrada!',
+					text: 'La matrícula se ha procesado exitosamente.',
+					icon: 'success',
+					confirmButtonText: 'Aceptar'
+				});
+			}
+		});
+
+	</script>
+
+</body>
+
+</html>

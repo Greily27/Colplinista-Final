@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>
+		Portal del Administrador - COLPLINISTA
+	</title>
+	<meta content="Portal del administrador - Institución Educativa Técnica Plinio Mendoza Neira" name="description" />
+	<!-- Favicons -->
+	<link rel="icon" th:href="@{/assets/img/colplinista.png}" />
+	<link rel="apple-touch-icon" th:href="@{/assets/img/apple-touch-icon.png}" />
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect" />
+	<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&amp;display=swap"
+		rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+	<!-- Vendor CSS Files -->
+	<link rel="stylesheet" th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" />
+	<link rel="stylesheet" th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" />
+	<!-- Main CSS Files -->
+	<link rel="stylesheet" th:href="@{/assets/css/main.css}" />
+	<link rel="stylesheet" th:href="@{/assets/css/administrador.css?v=20}" />
+</head>
+
+<body class="admin-page">
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill">
+				</i>
+				<span>
+					Modo Oscuro
+				</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>
+					T+
+				</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>
+					T-
+				</span>
+			</button>
+			<a class="menu-item help-link" th:href="@{/usuario/contacto}">
+				<i class="bi bi-question-circle-fill">
+				</i>
+				<span>
+					Ayuda
+				</span>
+			</a>
+		</div>
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill">
+			</i>
+		</button>
+	</div>
+	<!-- Header -->
+	<header class="header d-flex align-items-center sticky-top" id="header">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a class="logo d-flex align-items-center" th:href="@{/}">
+				<img alt="logo" th:src="@{/assets/img/colplinista.png}" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+			<nav class="navmenu" id="navmenu">
+				<ul>
+					<li>
+						<a th:href="@{/}">
+							Inicio
+						</a>
+					</li>
+					<li>
+						<a data-bs-target="#perfilPanel" data-bs-toggle="offcanvas" href="#">
+							Mi perfil
+						</a>
+					</li>
+					<li>
+						<a th:href="@{/usuario/logout}">
+							Cerrar sesión
+						</a>
+					</li>
+				</ul>
+				<span aria-hidden="true" class="line">
+				</span>
+			</nav>
+		</div>
+	</header>
+	<div class="offcanvas offcanvas-end perfil-offcanvas" id="perfilPanel" tabindex="-1">
+		<!-- HEADER -->
+		<div class="perfil-header">
+			<h4 class="m-0">
+				<i class="bi bi-person-circle me-2">
+				</i>
+				Mi Perfil
+			</h4>
+			<button class="btn-close" data-bs-dismiss="offcanvas">
+			</button>
+		</div>
+		<!-- BODY (scrollable) -->
+		<div class="perfil-body">
+			<div id="perfil-view">
+				<img class="perfil-avatar"
+					th:src="@{|/images/${usuario.foto != null ? usuario.foto : 'default.jpg'}|}" />
+				<h3 class="perfil-nombre" th:text="${usuario.nombres + ' ' + usuario.apellidos}">
+				</h3>
+				<div class="perfil-divider">
+				</div>
+				<!-- DOCUMENTO -->
+				<div class="perfil-item">
+					<i class="bi bi-credit-card perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Documento
+						</div>
+						<div th:text="${usuario.documento}">
+						</div>
+					</div>
+				</div>
+				<!-- EMAIL -->
+				<div class="perfil-item">
+					<i class="bi bi-envelope perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Email
+						</div>
+						<div th:text="${usuario.email}">
+						</div>
+					</div>
+				</div>
+				<!-- CELULAR -->
+				<div class="perfil-item">
+					<i class="bi bi-phone perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Celular
+						</div>
+						<div th:text="${usuario.celular}">
+						</div>
+					</div>
+				</div>
+				<!-- DIRECCIÓN -->
+				<div class="perfil-item">
+					<i class="bi bi-geo-alt perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Dirección
+						</div>
+						<div th:text="${usuario.direccion}">
+						</div>
+					</div>
+				</div>
+				<!-- ROL -->
+				<div class="perfil-item">
+					<i class="bi bi-shield-lock perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Rol
+						</div>
+						<div th:text="${usuario.rol.tipoRol}">
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- ========================================================= -->
+			<!-- MODO EDICIÓN OCULTO POR DEFECTO -->
+			<!-- ========================================================= -->
+			<div id="perfil-edit" style="display:none;">
+				<form enctype="multipart/form-data" id="perfilForm" method="post"
+					th:action="@{'/admin/usuario/' + ${usuario.idUsuario} + '/actualizar-perfil'}">
+					<!-- FOTO -->
+					<div class="text-center mb-3">
+						<img class="perfil-avatar" id="previewFoto"
+							th:src="@{|/images/${usuario.foto != null ? usuario.foto : 'default.jpg'}|}" />
+					</div>
+					<div class="mb-3">
+						<label class="form-label">
+							Cambiar foto
+						</label>
+						<input accept="image/*" class="form-control" name="file" onchange="previewImage(event)"
+							type="file" />
+					</div>
+					<!-- NOMBRE -->
+					<div class="mb-3">
+						<label class="form-label">
+							Nombres
+						</label>
+						<input class="form-control" name="nombres" th:value="${usuario.nombres}" type="text" />
+					</div>
+					<!-- APELLIDOS -->
+					<div class="mb-3">
+						<label class="form-label">
+							Apellidos
+						</label>
+						<input class="form-control" name="apellidos" th:value="${usuario.apellidos}" type="text" />
+					</div>
+					<!-- EMAIL -->
+					<div class="mb-3">
+						<label class="form-label">
+							Email
+						</label>
+						<input class="form-control" name="email" th:value="${usuario.email}" type="email" />
+					</div>
+					<!-- CELULAR -->
+					<div class="mb-3">
+						<label class="form-label">
+							Celular
+						</label>
+						<input class="form-control" name="celular" th:value="${usuario.celular}" type="text" />
+					</div>
+					<!-- DIRECCIÓN -->
+					<div class="mb-3">
+						<label class="form-label">
+							Dirección
+						</label>
+						<input class="form-control" name="direccion" th:value="${usuario.direccion}" type="text" />
+					</div>
+					<button class="btn btn-primary w-100 mt-3">
+						Guardar cambios
+					</button>
+				</form>
+			</div>
+		</div>
+		<!-- FOOTER FIJO -->
+		<div class="perfil-footer">
+			<button class="btn-editar-perfil" id="btnEditar">
+				<i class="bi bi-pencil-square me-2">
+				</i>
+				Editar mi información
+			</button>
+			<button class="btn-editar-perfil" id="btnCancelar" style="background:#ccc; display:none;">
+				Cancelar
+			</button>
+		</div>
+	</div>
+	<main class="main">
+		<!-- Page Title -->
+		<div class="page-title">
+			<div class="container">
+				<div class="row d-flex justify-content-center text-center">
+					<div class="col-lg-8">
+						<h1 class="heading-title">
+							Panel de Administración
+						</h1>
+						<p class="mb-0">
+							Sistema de gestión integral para administradores
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Admin Dashboard -->
+		<section class="admin-dashboard section" id="admin-dashboard">
+			<div class="container">
+				<div class="row mb-5">
+					<div class="col-md-3">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-people-fill">
+								</i>
+							</div>
+							<div class="stat-info">
+								<h3 th:text="${totalEstudiantes}">
+									1,247
+								</h3>
+								<p>
+									Estudiantes
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-3">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-person-badge-fill">
+								</i>
+							</div>
+							<div class="stat-info">
+								<h3 th:text="${totalDocentes}">
+									0
+								</h3>
+								<p>
+									Docentes
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-3">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-building">
+								</i>
+							</div>
+							<div class="stat-info">
+								<h3 th:text="${totalCursos}">
+									0
+								</h3>
+								<p>
+									Cursos
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-3">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-calendar-event">
+								</i>
+							</div>
+							<div class="stat-info">
+								<h3>
+									15
+								</h3>
+								<p>
+									Eventos
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Navigation Tabs -->
+				<div class="row">
+					<div class="col-12">
+						<ul class="nav nav-tabs admin-tabs" id="adminTabs" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button aria-controls="docentes" aria-selected="true" class="nav-link active"
+									data-bs-target="#docentes" data-bs-toggle="tab" id="docentes-tab" role="tab"
+									type="button">
+									<i class="bi bi-person-badge">
+									</i>
+									Docentes
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="estudiantes" aria-selected="false" class="nav-link"
+									data-bs-target="#estudiantes" data-bs-toggle="tab" id="estudiantes-tab" role="tab"
+									type="button">
+									<i class="bi bi-people">
+									</i>
+									Estudiantes
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="cursos" aria-selected="false" class="nav-link"
+									data-bs-target="#cursos" data-bs-toggle="tab" id="cursos-tab" role="tab"
+									type="button">
+									<i class="bi bi-building">
+									</i>
+									Cursos
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="eventos" aria-selected="false" class="nav-link"
+									data-bs-target="#eventos" data-bs-toggle="tab" id="eventos-tab" role="tab"
+									type="button">
+									<i class="bi bi-calendar-event">
+									</i>
+									Eventos
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="boletines" aria-selected="false" class="nav-link"
+									data-bs-target="#boletines" data-bs-toggle="tab" id="boletines-tab" role="tab"
+									type="button">
+									<i class="bi bi-file-earmark-text">
+									</i>
+									Boletines
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="asistencia" aria-selected="false" class="nav-link"
+									data-bs-target="#asistencia" data-bs-toggle="tab" id="asistencia-tab" role="tab"
+									type="button">
+									<i class="bi bi-clipboard-check">
+									</i>
+									Asistencia
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button aria-controls="usuarios" aria-selected="false" class="nav-link"
+									data-bs-target="#usuarios" data-bs-toggle="tab" id="usuarios-tab" role="tab"
+									type="button">
+									<i class="bi bi-person-plus">
+									</i>
+									Usuarios
+								</button>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="tab-content" id="adminTabsContent">
+					<!-- Docentes Tab -->
+					<div aria-labelledby="docentes-tab" class="tab-pane fade show active" id="docentes" role="tabpanel">
+						<div class="tab-header d-flex flex-wrap justify-content-between align-items-center mb-3">
+							<h3 class="mb-0">
+								Gestión de Docentes
+							</h3>
+							<!-- ➕ Botón para agregar docente -->
+							<button class="btn btn-primary ms-2" data-bs-target="#addDocenteModal"
+								data-bs-toggle="modal">
+								<i class="bi bi-plus-circle">
+								</i>
+								Agregar Docente
+							</button>
+						</div>
+						<div class="row justify-content-center mb-4">
+							<!-- BUSCAR POR DOCUMENTO -->
+							<div class="col-md-4 mb-3">
+								<label class="form-label form-label-smaller">
+									Buscar por documento
+								</label>
+								<input class="form-control input-smaller" id="buscarDocumentoDocente"
+									placeholder="Ej: 1056893212" type="text" />
+								<small class="text-danger" id="errorDocumentoDocente" style="display:none;">
+									⚠ Solo números permitidos.
+								</small>
+							</div>
+							<!-- BUSCAR POR NOMBRE -->
+							<div class="col-md-4 mb-3">
+								<label class="form-label form-label-smaller">
+									Buscar por nombre completo
+								</label>
+								<input class="form-control input-smaller" id="buscarNombreDocente"
+									placeholder="Ej: Juan Pérez" type="text" />
+								<small class="text-danger" id="errorNombreDocente" style="display:none;">
+									⚠ Solo se permiten letras y espacios.
+								</small>
+							</div>
+						</div>
+						<div class="table-responsive">
+							<table class="table table-hover admin-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											Foto
+										</th>
+										<th scope="col">
+											Nombre
+										</th>
+										<th scope="col">
+											Documento
+										</th>
+										<th scope="col">
+											Materias
+										</th>
+										<th scope="col">
+											Cursos
+										</th>
+										<th scope="col">
+											Estado
+										</th>
+										<th scope="col">
+											Acciones
+										</th>
+									</tr>
+								</thead>
+								<tbody id="tablaDocentes">
+									<tr th:each="d : ${listaDocentes}">
+										<td>
+											<!-- Si el usuario tiene una foto -->
+											<img alt="Foto" class="user-thumb rounded-circle" height="50"
+												th:if="${d.foto != null and !#strings.isEmpty(d.foto) and d.foto != 'default.jpg'}"
+												th:src="@{|/images/${d.foto}?v=${#dates.createNow().getTime()}|}"
+												width="50" />
+											<!-- Si no tiene foto o tiene la imagen por defecto -->
+											<img alt="Sin foto" class="user-thumb rounded-circle" height="50"
+												th:if="${d.foto == null or #strings.isEmpty(d.foto) or d.foto == 'default.jpg'}"
+												th:src="@{/images/default.jpg}" width="50" />
+										</td>
+										<td>
+											<div class="user-info">
+												<h6 th:text="${d.nombres}">
+													Nombre Docente
+												</h6>
+												<small th:text="${d.email}">
+													correo@ejemplo.com
+												</small>
+											</div>
+										</td>
+										<td th:text="${d.documento}">
+										</td>
+										<td>
+											<div th:if="${d.materias != null and !d.materias.isEmpty()}">
+												<th:block th:each="materia, iter : ${d.materias}">
+													<span th:text="${materia.materia}">
+													</span>
+													<th:block th:if="${!iter.last}">
+														,
+													</th:block>
+												</th:block>
+											</div>
+											<div class="text-muted"
+												th:if="${d.materias == null or d.materias.isEmpty()}">
+												Sin materias
+											</div>
+										</td>
+										<td>
+											<div th:if="${!#lists.isEmpty(d.cursos)}">
+												<th:block th:each="curso, iter : ${d.cursos}">
+													<span
+														th:text="${curso.nombreDelCurso != null ? curso.nombreDelCurso : 'CURSO SIN NOMBRE'}">
+													</span>
+													<th:block th:if="${!iter.last}">
+														,
+													</th:block>
+												</th:block>
+											</div>
+											<div class="text-muted" th:if="${#lists.isEmpty(d.cursos)}">
+												Sin cursos
+											</div>
+										</td>
+										<td class="text-center">
+											<label class="switch">
+												<input onchange="toggleEstado(this)"
+													th:checked="${d.estado != null and d.estado.name() == 'ACTIVO'}"
+													th:data-id="${d.idUsuario}" th:data-rol="${d.rol.tipoRol}"
+													type="checkbox" />
+												<span class="slider round">
+												</span>
+											</label>
+											<span class="estado-texto ms-2"
+												th:style="${d.estado != null and d.estado.name() == 'ACTIVO' ? 'color:#28a745;font-weight:600;' : 'color:#dc3545;font-weight:600;'}"
+												th:text="${d.estado != null and d.estado.name() == 'ACTIVO' ? 'ACTIVO' : 'INACTIVO'}">
+											</span>
+										</td>
+										<td>
+											<div class="action-buttons">
+												<button class="btn btn-warning btn-sm"
+													th:attr="onclick=|editUsuario(${d.idUsuario})|" type="button">
+													<i class="bi bi-pencil-square">
+													</i>
+													Editar
+												</button>
+												<button class="btn btn-sm btn-outline-success"
+													th:onclick="'viewDocente(' + ${d.idUsuario} + ')'">
+													<i class="bi bi-eye">
+													</i>
+												</button>
+											</div>
+										</td>
+									</tr>
+									<tr th:if="${#lists.isEmpty(listaDocentes)}">
+										<td class="text-center text-muted py-4" colspan="7">
+											No hay docentes registrados
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<!-- cierre docentes -->
+					<!-- Estudiantes Tab -->
+					<div aria-labelledby="estudiantes-tab" class="tab-pane fade" id="estudiantes" role="tabpanel">
+						<div class="tab-header">
+							<h3>
+								Gestión de Estudiantes
+							</h3>
+							<div class="header-actions">
+								<button class="btn btn-secondary" id="btnDescargarPlantilla">
+									<i class="bi bi-download"></i>
+									Descargar Plantilla
+								</button>
+								<button class="btn btn-success ms-2" data-bs-target="#modalImportarExcel"
+									data-bs-toggle="modal">
+									<i class="bi bi-file-earmark-spreadsheet">
+									</i>
+									Importar Excel
+								</button>
+								<button class="btn btn-primary" data-bs-target="#modalAgregarEstudiante"
+									data-bs-toggle="modal">
+									<i class="bi bi-plus-circle">
+									</i>
+									Agregar Estudiante
+								</button>
+							</div>
+						</div>
+						<div class="row align-items-end mb-4">
+							<!-- BUSCAR POR DOCUMENTO -->
+							<div class="col-md-4">
+								<label class="form-label fw-bold">
+									Buscar por documento
+								</label>
+								<input class="form-control" id="buscarDocumentoEst" placeholder="Ej: 1056893212"
+									type="text" />
+								<div class="text-danger mt-1" id="errorDocumento" style="display:none;">
+								</div>
+							</div>
+							<!-- BUSCAR POR NOMBRE COMPLETO -->
+							<div class="col-md-4">
+								<label class="form-label fw-bold">
+									Buscar por nombre completo
+								</label>
+								<input class="form-control" id="buscarNombreEst" placeholder="Ej: Juan Pérez"
+									type="text" />
+								<div class="text-danger mt-1" id="errorNombre" style="display:none;">
+								</div>
+							</div>
+							<!-- BUSCAR POR CURSO -->
+							<div class="col-md-4">
+								<label class="form-label fw-bold">
+									Filtrar por curso
+								</label>
+								<select class="form-select" id="buscarCurso">
+									<option value="">
+										Todos los cursos
+									</option>
+									<option th:each="curso : ${cursosList}" th:text="${curso.nombreDelCurso}"
+										th:value="${curso.idCurso}">
+									</option>
+								</select>
+							</div>
+						</div>
+						<div class="table-responsive">
+							<table class="table table-hover admin-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											Foto
+										</th>
+										<th scope="col">
+											Nombre
+										</th>
+										<th scope="col">
+											Documento
+										</th>
+										<th scope="col">
+											Curso
+										</th>
+										<th scope="col">
+											Estado
+										</th>
+										<th scope="col">
+											Acciones
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="e : ${listaEstudiantes}"
+										th:id="'fila-estudiante-' + ${e.idEstudiante}">
+										<td>
+											<!-- Si el estudiante tiene una foto -->
+											<img alt="Foto" class="user-thumb rounded-circle" height="50"
+												th:if="${e.foto != null and !#strings.isEmpty(e.foto) and e.foto != 'default.jpg'}"
+												th:src="@{|/images/${e.foto}?v=${#dates.createNow().getTime()}|}"
+												width="50" />
+											<!-- Si no tiene foto o tiene la imagen por defecto -->
+											<img alt="Sin foto" class="user-thumb rounded-circle" height="50"
+												th:if="${e.foto == null or #strings.isEmpty(e.foto) or e.foto == 'default.jpg'}"
+												th:src="@{/images/default.jpg}" width="50" />
+										</td>
+										<td>
+											<div class="user-info">
+												<h6 th:text="${e.nombres}">
+													Nombre Estudiante
+												</h6>
+												<small th:text="${e.email}">
+													correo@ejemplo.com
+												</small>
+											</div>
+										</td>
+										<td th:text="${e.documento}">
+											Documento
+										</td>
+										<td th:data-idcurso="${e.curso != null ? e.curso.idCurso : 0}"
+											th:text="${e.curso != null ? e.curso.nombreDelCurso : 'Sin curso'}">
+										</td>
+										<td class="text-center">
+											<label class="switch">
+												<input onchange="toggleEstado(this)"
+													th:checked="${e.estado != null and e.estado.name() == 'ACTIVO'}"
+													th:data-id-estudiante="${e.idEstudiante}" th:data-rol="'ESTUDIANTE'"
+													type="checkbox" />
+												<span class="slider round">
+												</span>
+											</label>
+											<span class="estado-texto ms-2"
+												th:style="${e.estado != null and e.estado.name() == 'ACTIVO' ? 'color:#28a745;font-weight:600;' : 'color:#dc3545;font-weight:600;'}"
+												th:text="${e.estado != null and e.estado.name() == 'ACTIVO' ? 'ACTIVO' : 'INACTIVO'}">
+											</span>
+										</td>
+										<td>
+											<div class="action-buttons">
+												<button class="btn btn-warning btn-sm"
+													th:attr="onclick=|editEstudiante(${e.idEstudiante})|" type="button">
+													<i class="bi bi-pencil-square">
+													</i>
+													Editar
+												</button>
+												<button class="btn btn-sm btn-outline-info"
+													th:onclick="'addObservacion(' + ${e.idEstudiante} + ')'">
+													<i class="bi bi-chat-text">
+													</i>
+												</button>
+												<button class="btn btn-sm btn-outline-success"
+													th:onclick="'viewEstudiante(' + ${e.idEstudiante} + ')'">
+													<i class="bi bi-eye">
+													</i>
+												</button>
+											</div>
+										</td>
+									</tr>
+									<tr th:if="${#lists.isEmpty(listaEstudiantes)}">
+										<td class="text-center text-muted py-4" colspan="6">
+											No hay estudiantes registrados
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<!--	cierre estudiantes-->
+					<!-- Cursos Tab -->
+					<div aria-labelledby="cursos-tab" class="tab-pane fade" id="cursos" role="tabpanel">
+						<div class="tab-header">
+							<h3>
+								Control de Cursos
+							</h3>
+							<button class="btn btn-primary" data-bs-target="#addCursoModal" data-bs-toggle="modal">
+								<i class="bi bi-plus-circle">
+								</i>
+								Crear Curso
+							</button>
+						</div>
+						<div class="row" id="contenedorCursos">
+						</div>
+					</div>
+					<!--EVENTOS TAB-->
+					<div class="tab-pane fade" id="eventos" role="tabpanel" aria-labelledby="eventos-tab">
+
+						<div class="tab-header d-flex justify-content-between align-items-center mb-3">
+							<h3 class="mb-0">Gestión de Eventos</h3>
+
+							<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEvento"
+								onclick="nuevoEvento()">
+								<i class="bi bi-plus-circle"></i> Nuevo Evento
+							</button>
+						</div>
+
+						<!-- CONTENEDOR DE CARDS -->
+						<div class="row" id="contenedorEventos"></div>
+
+					</div>
+
+		</section>
+	</main>
+
+	<!-- ==================== MODAL CREAR / EDITAR EVENTO ==================== -->
+	<div class="modal fade" id="modalEvento" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+
+				<div class="modal-header bg-primary text-white">
+					<h5 class="modal-title">Registrar Evento</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body">
+					<form id="formEvento">
+						<input type="hidden" id="idEvento">
+
+						<div class="row g-3">
+
+							<!-- Título -->
+							<div class="col-md-6">
+								<label class="form-label">Título</label>
+								<input type="text" id="titulo" class="form-control" required>
+							</div>
+
+							<!-- Lugar -->
+							<div class="col-md-6">
+								<label class="form-label">Lugar</label>
+								<input type="text" id="lugar" class="form-control" required>
+							</div>
+
+							<!-- Descripción -->
+							<div class="col-md-12">
+								<label class="form-label">Descripción</label>
+								<textarea id="descripcion" class="form-control" rows="3"></textarea>
+							</div>
+
+							<!-- Fecha -->
+							<div class="col-md-4">
+								<label class="form-label">Fecha</label>
+								<input type="date" id="fecha" class="form-control" required>
+							</div>
+
+							<!-- Categoría -->
+							<div class="col-md-4">
+								<label class="form-label">Categoría</label>
+								<select id="categoria" class="form-select" required>
+									<option value="">Seleccione...</option>
+									<option value="ACADEMICO">Académico</option>
+									<option value="DEPORTIVO">Deportivo</option>
+									<option value="CULTURAL">Cultural</option>
+									<option value="TALLER">Taller</option>
+									<option value="CONFERENCIA">Conferencia</option>
+									<option value="CEREMONIA">Ceremonia</option>
+								</select>
+							</div>
+
+							<!-- Categoría Extra -->
+							<div class="col-md-4">
+								<label class="form-label">Categoría Extra (opcional)</label>
+								<input type="text" id="categoriaExtra" class="form-control">
+							</div>
+
+							<hr class="mt-4">
+							<h5 class="fw-bold">Multimedia</h5>
+
+							<!-- Fotos -->
+							<div class="col-md-6">
+								<label class="form-label">Imágenes (múltiples)</label>
+								<input type="file" id="fotos" class="form-control" accept="image/*" multiple>
+							</div>
+
+							<!-- Videos -->
+							<div class="col-md-6">
+								<label class="form-label">Videos (múltiples)</label>
+								<input type="file" id="videos" class="form-control" accept="video/*" multiple>
+							</div>
+
+						</div>
+					</form>
+				</div>
+
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button class="btn btn-success" onclick="guardarEvento()">Guardar</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- Modals -->
+	<!-- ✅ Modal para agregar docente -->
+	<div aria-hidden="true" aria-labelledby="addDocenteModalLabel" class="modal fade" id="addDocenteModal"
+		tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header bg-danger text-white">
+					<h5 class="modal-title" id="addDocenteModalLabel">
+						Agregar Docente
+					</h5>
+					<button aria-label="Cerrar" class="btn-close" data-bs-dismiss="modal" type="button">
+					</button>
+				</div>
+				<!-- FORMULARIO -->
+				<form enctype="multipart/form-data" id="docenteForm" method="post" th:action="@{/admin/docente/add}"
+					th:object="${docenteForm}">
+					<div class="modal-body">
+						<!-- 🧾 Datos personales -->
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label>
+									Nombres:
+								</label>
+								<input class="form-control" placeholder="Ingrese nombres" required=""
+									th:field="*{nombres}" type="text" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label>
+									Apellidos:
+								</label>
+								<input class="form-control" placeholder="Ingrese apellidos" required=""
+									th:field="*{apellidos}" type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label>
+									Documento:
+								</label>
+								<input class="form-control" placeholder="Ingrese documento" required=""
+									th:field="*{documento}" type="text" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label>
+									Tipo de Documento:
+								</label>
+								<select class="form-select" required="" th:field="*{tipoDoc}">
+									<option value="">
+										Seleccione tipo de documento
+									</option>
+									<option value="CC">
+										Cédula de Ciudadanía
+									</option>
+									<option value="TI">
+										Tarjeta de Identidad
+									</option>
+									<option value="CE">
+										Cédula de Extranjería
+									</option>
+									<option value="PP">
+										Pasaporte
+									</option>
+								</select>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label>
+									Email:
+								</label>
+								<input class="form-control" placeholder="correo@ejemplo.com" required=""
+									th:field="*{email}" type="email" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label>
+									Especialidad:
+								</label>
+								<input class="form-control" placeholder="Lic. Lengua Castellana" required=""
+									th:field="*{especialidad}" type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label>
+									Celular:
+								</label>
+								<input class="form-control" placeholder="Número de celular" required=""
+									th:field="*{celular}" type="text" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label>
+									Dirección:
+								</label>
+								<input class="form-control" placeholder="Calle 13 #2-21" required=""
+									th:field="*{direccion}" type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label>
+									Contraseña:
+								</label>
+								<input class="form-control" id="passwordDocente" placeholder="Ingrese contraseña"
+									required="" th:field="*{password}" type="password" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label>
+									Confirmar Contraseña:
+								</label>
+								<input class="form-control" id="confirmarPassword" placeholder="Confirme la contraseña"
+									required="" type="password" />
+							</div>
+						</div>
+						<div class="mb-3">
+							<label>
+								Foto:
+							</label>
+							<input accept="image/*" class="form-control" name="file" type="file" />
+						</div>
+						<!-- Cursos -->
+						<div class="mb-3">
+							<label>
+								Cursos:
+							</label>
+							<select class="form-select" multiple="" name="cursos" required="">
+								<option th:each="curso : ${cursosList}" th:text="${curso.nombreDelCurso}"
+									th:value="${curso.idCurso}">
+								</option>
+							</select>
+							<small class="text-muted">
+								Puedes seleccionar varios cursos (Ctrl +
+								clic).
+							</small>
+						</div>
+						<!-- Materias -->
+						<div class="mb-3">
+							<label>
+								Materias:
+							</label>
+							<select class="form-select" multiple="" name="materias" required="">
+								<option th:each="materia : ${materiasList}" th:text="${materia.materia}"
+									th:value="${materia.idMateria}">
+								</option>
+							</select>
+							<small class="text-muted">
+								Puedes seleccionar varias materias (Ctrl +
+								clic).
+							</small>
+						</div>
+						<div class="d-flex justify-content-end">
+							<button class="btn btn-danger" type="submit">
+								Guardar Docente
+							</button>
+						</div>
+						<div class="modal-footer">
+							<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+								Cerrar
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- Modal Agregar Estudiante -->
+	<div aria-hidden="true" aria-labelledby="modalAgregarEstudianteLabel" class="modal fade" id="modalAgregarEstudiante"
+		tabindex="-1">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header bg-primary text-white">
+					<h5 class="modal-title" id="modalAgregarEstudianteLabel">
+						<i class="bi bi-person-plus">
+						</i>
+						Agregar Estudiante
+					</h5>
+					<button aria-label="Cerrar" class="btn-close" data-bs-dismiss="modal" type="button">
+					</button>
+				</div>
+				<div class="modal-body">
+					<form enctype="multipart/form-data" id="formAgregarEstudiante" method="post"
+						th:action="@{/admin/estudiantes/add}">
+						<div class="row">
+							<!-- Nombres -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="nombreEst">
+									Nombres
+								</label>
+								<input class="form-control" id="nombreEst" name="nombres" required="" type="text" />
+							</div>
+							<!-- Apellidos -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="apellidoEst">
+									Apellidos
+								</label>
+								<input class="form-control" id="apellidoEst" name="apellidos" required="" type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<!-- Tipo de documento -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="tipoDocumentoEst">
+									Tipo de documento
+								</label>
+								<select class="form-select" id="tipoDocumentoEst" name="tipoDocumento" required="">
+									<option value="">
+										Seleccionar
+									</option>
+									<option value="CC">
+										Cédula de Ciudadnía
+									</option>
+									<option value="TI">
+										Tarjeta de Identidad
+									</option>
+									<option value="CE">
+										Cédula de Extrangería
+									</option>
+									<option value="PP">
+										Licencia
+									</option>
+								</select>
+							</div>
+							<!-- Número de documento -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="documentoEst">
+									Número de documento
+								</label>
+								<input class="form-control" id="documentoEst" name="documento" required=""
+									type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<!-- Correo -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="emailEst">
+									Correo electrónico
+								</label>
+								<input class="form-control" id="emailEst" name="email" required="" type="email" />
+							</div>
+							<!-- Celular -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="celularEst">
+									Celular
+								</label>
+								<input class="form-control" id="celularEst" name="celular" required="" type="text" />
+							</div>
+						</div>
+						<div class="row">
+							<!-- Dirección -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="direccionEst">
+									Dirección
+								</label>
+								<input class="form-control" id="direccionEst" name="direccion" required=""
+									type="text" />
+							</div>
+							<!-- Curso -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="cursoEst">
+									Curso
+								</label>
+								<select class="form-select" id="cursoSelect" name="curso.idCurso" required="">
+									<option value="">
+										Selecciona un curso
+									</option>
+									<option th:each="curso : ${cursosList}" th:text="${curso.nombreDelCurso}"
+										th:value="${curso.idCurso}">
+									</option>
+								</select>
+							</div>
+						</div>
+						<div class="row">
+							<!-- Contraseña -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="passwordEst">
+									Contraseña
+								</label>
+								<input class="form-control" id="passwordEst" name="password" required=""
+									type="password" />
+							</div>
+							<!-- Confirmar contraseña -->
+							<div class="col-md-6 mb-3">
+								<label class="form-label" for="confirmarPasswordEst">
+									Confirmar
+									contraseña
+								</label>
+								<input class="form-control" id="confirmarPasswordEst" name="confirmarPassword"
+									required="" type="password" />
+							</div>
+						</div>
+						<!-- Foto -->
+						<div class="mb-3">
+							<label class="form-label" for="fotoEst">
+								Foto
+							</label>
+							<input accept="image/*" class="form-control" id="fotoEst" name="file" type="file" />
+						</div>
+						<!-- Botones -->
+						<div class="text-end">
+							<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+								Cancelar
+							</button>
+							<button class="btn btn-primary" type="submit">
+								<i class="bi bi-save">
+								</i>
+								Guardar
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- MODAL CREAR CURSO -->
+	<div aria-hidden="true" aria-labelledby="addCursoModalLabel" class="modal fade" id="addCursoModal" tabindex="-1">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<form id="formAgregarCurso">
+					<div class="modal-header bg-primary text-white">
+						<h5 class="modal-title" id="addCursoModalLabel">
+							Crear Nuevo Curso
+						</h5>
+						<button class="btn-close" data-bs-dismiss="modal" type="button">
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="mb-3">
+							<label class="form-label fw-bold">
+								Nombre del Curso
+							</label>
+							<input class="form-control" id="nombreDelCurso" name="nombreDelCurso" required=""
+								type="text" />
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+							Cancelar
+						</button>
+						<button class="btn btn-primary" type="submit">
+							Guardar Curso
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!--================para EDITAR===========================-->
+	<!-- Modal Editar Docente -->
+	<div aria-hidden="true" class="modal fade" id="editUsuarioModal" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content" id="editUsuarioContent">
+				<!-- Aquí se inyectará dinámicamente el contenido del modal -->
+			</div>
+		</div>
+	</div>
+	<!-- Modal Editar Estudiante -->
+	<!-- MODAL EDITAR ESTUDIANTE -->
+	<div aria-hidden="true" aria-labelledby="editarEstudianteModalLabel" class="modal fade" id="editarEstudianteModal"
+		tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content rounded-4 border-0 shadow">
+				<form enctype="multipart/form-data" id="formEditarEstudiante" method="post">
+					<div class="modal-header" style="background-color: #8B1E2D; color: #fff;">
+						<h5 class="modal-title fw-bold" id="editarEstudianteModalLabel">
+							Editar Estudiante
+						</h5>
+						<button aria-label="Cerrar" class="btn-close btn-close-white" data-bs-dismiss="modal"
+							type="button">
+						</button>
+					</div>
+					<div class="modal-body px-4 py-3">
+						<input id="idEstudianteEdit" name="idEstudiante" type="hidden" />
+						<div class="row g-3">
+							<!-- Documento -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="documentoEdit">
+									Documento
+								</label>
+								<input class="form-control" id="documentoEdit" name="documento" required=""
+									type="text" />
+							</div>
+							<!-- Nombres -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="nombresEdit">
+									Nombres
+								</label>
+								<input class="form-control" id="nombresEdit" name="nombres" required="" type="text" />
+							</div>
+							<!-- Apellidos -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="apellidosEdit">
+									Apellidos
+								</label>
+								<input class="form-control" id="apellidosEdit" name="apellidos" type="text" />
+							</div>
+							<!-- Tipo Documento -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="tipoDocEdit">
+									Tipo de
+									Documento
+								</label>
+								<select class="form-select" id="tipoDocEdit" name="tipoDoc">
+									<option value="">
+										Seleccione
+									</option>
+									<option value="CC">
+										Cédula de Ciudadanía
+									</option>
+									<option value="TI">
+										Tarjeta de Identidad
+									</option>
+									<option value="CE">
+										Cédula de Extranjería
+									</option>
+									<option value="PA">
+										Pasaporte
+									</option>
+									<option value="RC">
+										Registro Civil
+									</option>
+								</select>
+							</div>
+							<!-- Correo -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="emailEdit">
+									Correo
+									Electrónico
+								</label>
+								<input class="form-control" id="emailEdit" name="email" required="" type="email" />
+							</div>
+							<!-- Celular -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="celularEdit">
+									Celular
+								</label>
+								<input class="form-control" id="celularEdit" name="celular" pattern="[0-9]{7,12}"
+									placeholder="Ej: 3201234567" type="tel" />
+							</div>
+							<!-- Dirección -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="direccionEdit">
+									Dirección
+								</label>
+								<input class="form-control" id="direccionEdit" name="direccion" type="text" />
+							</div>
+							<!-- Curso -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="cursoEdit">
+									Curso
+								</label>
+								<select class="form-select" id="cursoEdit" name="idCurso">
+									<option value="">
+										Seleccione un curso
+									</option>
+									<option th:each="curso : ${cursosList}" th:text="${curso.nombreDelCurso}"
+										th:value="${curso.idCurso}">
+									</option>
+								</select>
+							</div>
+							<!-- Contraseña -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="passwordEdit">
+									Contraseña
+								</label>
+								<input class="form-control" id="passwordEdit" minlength="6" name="password"
+									placeholder="Dejar vacío para no cambiar" type="password" />
+							</div>
+							<!-- Confirmar Contraseña -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="passwordConfirmEdit">
+									Confirmar
+									Contraseña
+								</label>
+								<input class="form-control" id="passwordConfirmEdit" placeholder="Repite la contraseña"
+									type="password" />
+							</div>
+							<!-- Foto -->
+							<div class="col-md-6">
+								<label class="form-label fw-semibold" for="fotoEdit">
+									Foto
+								</label>
+								<div class="d-flex align-items-center gap-3">
+									<!-- Input de archivo -->
+									<input accept="image/*" class="form-control" id="fotoEdit" name="file"
+										style="max-width: 65%;" type="file" />
+									<!-- Vista previa -->
+									<div class="text-center">
+										<img alt="Vista previa" class="rounded-circle border shadow-sm object-fit-cover"
+											height="70" id="previewFotoEdit" src="/images/default.jpg" width="70" />
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer border-0">
+						<button class="btn btn-secondary px-4" data-bs-dismiss="modal" type="button">
+							Cancelar
+						</button>
+						<button class="btn btn-success px-4" type="submit">
+							Guardar Cambios
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- ================= MODAL EDITAR CURSO ================= -->
+	<div class="modal fade" id="modalEditarCurso" tabindex="-1">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content shadow-lg border-0 rounded-4">
+				<div class="modal-header bg-warning text-dark rounded-top-4">
+					<h5 class="modal-title">
+						<i class="bi bi-pencil-square">
+						</i>
+						Editar Curso
+					</h5>
+					<button class="btn-close" data-bs-dismiss="modal">
+					</button>
+				</div>
+				<form id="formEditarCurso">
+					<div class="modal-body">
+						<input id="cursoEditId" type="hidden" />
+						<div class="row mb-3">
+							<div class="col-md-8">
+								<label class="form-label fw-bold">
+									Nombre del Curso
+								</label>
+								<input class="form-control" id="cursoEditNombre" required="" type="text" />
+							</div>
+							<div class="col-md-4 d-flex align-items-end">
+								<div class="form-check form-switch">
+									<input class="form-check-input" id="cursoEditEstado" type="checkbox" />
+									<label class="form-check-label" for="cursoEditEstado">
+										Estado Activo
+									</label>
+								</div>
+							</div>
+						</div>
+						<hr />
+						<h5 class="fw-bold">
+							Estudiantes en este curso
+						</h5>
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<thead class="table-light">
+									<tr>
+										<th>
+											Documento
+										</th>
+										<th>
+											Nombre
+										</th>
+										<th>
+											Cambiar Curso
+										</th>
+									</tr>
+								</thead>
+								<tbody id="tablaEstudiantesCursoEdit">
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+							Cancelar
+						</button>
+						<button class="btn btn-warning" type="submit">
+							Guardar Cambios
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- MODALS PARA VERR/ VISUALIZAR-->
+	<!--ESTUDIANTE-->
+	<div class="modal fade" id="modalVerEstudiante" tabindex="-1">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content shadow-lg border-0">
+				<div class="modal-header bg-success text-white">
+					<h5 class="modal-title">
+						<i class="bi bi-eye">
+						</i>
+						Información del Estudiante
+					</h5>
+					<button class="btn-close btn-close-white" data-bs-dismiss="modal">
+					</button>
+				</div>
+				<div class="modal-body px-4">
+					<div class="row">
+						<div class="col-md-4 text-center">
+							<img class="img-thumbnail rounded mb-3" id="verFoto" src="/images/default.jpg"
+								width="150" />
+						</div>
+						<div class="col-md-8">
+							<ul class="list-group">
+								<li class="list-group-item">
+									<b>
+										Nombre:
+									</b>
+									<span id="verNombre">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Documento:
+									</b>
+									<span id="verDocumento">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Email:
+									</b>
+									<span id="verEmail">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Celular:
+									</b>
+									<span id="verCelular">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Dirección:
+									</b>
+									<span id="verDireccion">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Curso:
+									</b>
+									<span id="verCurso">
+									</span>
+								</li>
+								<li class="list-group-item">
+									<b>
+										Estado:
+									</b>
+									<span id="verEstado">
+									</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="modalMensaje" tabindex="-1">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content shadow-lg border-0">
+				<div class="modal-header bg-info text-white">
+					<h5 class="modal-title">
+						<i class="bi bi-chat-text">
+						</i>
+						Enviar Observación
+					</h5>
+					<button class="btn-close btn-close-white" data-bs-dismiss="modal">
+					</button>
+				</div>
+				<div class="modal-body">
+					<input id="idEstudianteObs" type="hidden" />
+					<div class="mb-3">
+						<label class="form-label">
+							Mensaje / Observación
+						</label>
+						<textarea class="form-control border-primary" id="textoObservacion" rows="4"></textarea>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-primary" onclick="enviarObservacion()">
+						<i class="bi bi-send">
+						</i>
+						Enviar
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--============VER DETALLES CURSO==========-->
+	<div class="modal fade" id="modalVerCurso" tabindex="-1">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content shadow-lg border-0 rounded-4">
+				<div class="modal-header bg-primary text-white rounded-top-4">
+					<h5 class="modal-title d-flex align-items-center gap-2">
+						<i class="bi bi-building">
+						</i>
+						Detalles del Curso
+					</h5>
+					<button class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+					</button>
+				</div>
+				<div class="modal-body">
+					<!-- Card resumen -->
+					<div class="curso-detalle-card p-3 mb-3 rounded-4">
+						<h4 class="fw-bold mb-2" id="cursoTitulo">
+						</h4>
+						<div class="d-flex gap-3 align-items-center mb-2">
+							<span class="badge estado-curso" id="cursoEstado">
+							</span>
+							<span class="badge bg-secondary px-3 py-2">
+								<b id="cursoCantidad">
+									0
+								</b>
+								estudiantes
+							</span>
+						</div>
+					</div>
+					<hr />
+					<h5 class="fw-bold mb-3">
+						Lista de Estudiantes
+					</h5>
+					<div class="table-responsive">
+						<table class="table table-bordered shadow-sm rounded-3 overflow-hidden">
+							<thead class="table-dark">
+								<tr>
+									<th>
+										Documento
+									</th>
+									<th>
+										Nombre Completo
+									</th>
+								</tr>
+							</thead>
+							<tbody id="listaEstudiantesCurso">
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--VER EVENTO-->
+	<div class="modal fade" id="modalVerEvento" tabindex="-1">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content">
+
+				<div class="modal-header bg-primary text-white">
+					<h5 class="modal-title">Detalles del Evento</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body">
+
+					<!-- Carrusel -->
+					<div id="verCarrusel" class="evento-carousel"></div>
+
+					<h3 id="verTitulo" class="mt-3"></h3>
+
+					<p class="text-muted mb-1">
+						<i class="bi bi-geo-alt-fill text-danger"></i>
+						<span id="verLugar"></span>
+					</p>
+
+					<p class="text-muted">
+						<i class="bi bi-calendar-check text-primary"></i>
+						<span id="verFecha"></span>
+					</p>
+
+					<p id="verDescripcion"></p>
+
+					<span class="badge bg-primary" id="verCategoria"></span>
+					<span class="badge bg-secondary" id="verCategoriaExtra"></span>
+
+					<hr>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL IMPORTAR EXCEL -->
+	<div class="modal fade" id="modalImportarExcel" tabindex="-1">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-success text-white">
+					<h5 class="modal-title">
+						Importar Estudiantes desde Excel
+					</h5>
+					<button class="btn-close" data-bs-dismiss="modal" type="button">
+					</button>
+				</div>
+				<form action="/admin/estudiantes/importar" enctype="multipart/form-data" id="formImportarExcel"
+					method="post">
+					<div class="modal-body">
+						<label class="form-label">
+							Seleccione archivo Excel (.xlsx)
+						</label>
+						<input accept=".xlsx" class="form-control" name="file" required="" type="file" />
+					</div>
+					<div class="modal-footer">
+						<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+							Cancelar
+						</button>
+						<button class="btn btn-success" type="submit">
+							Importar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc autoplay="" loop=""
+				src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;">
+			</dotlottie-wc>
+			<img alt="Escudo del Colegio Plinio Mendoza Neira" class="preloader-logo"
+				src="/assets/img/colplinista.png" />
+		</div>
+	</div>
+	<!-- Footer -->
+	<div th:replace="~{index :: footer}">
+	</div>
+	<!-- Scroll Top -->
+	<a class="scroll-top d-flex align-items-center justify-content-center" href="#" id="scroll-top">
+		<i class="bi bi-arrow-up-short">
+		</i>
+	</a>
+	<!-- Vendor JS Files -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+	</script>
+	<!-- Main JS File -->
+	<script th:src="@{/assets/js/main.js}">
+	</script>
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module">
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+	</script>
+	<!-- Admin Portal JS -->
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			// ======================= AGREGAR DOCENTE =======================
+			const modal = document.getElementById('asignarCursoMateriaModal');
+			const tabla = document.getElementById('tablaAsignaciones');
+			const form = document.getElementById('formAsignacion');
+
+			// ✅ Cuando se abre el modal, carga las asignaciones del docente
+			modal.addEventListener('show.bs.modal', function (event) {
+				const button = event.relatedTarget;
+				const docenteId = button.getAttribute('data-docente-id');
+				const docenteNombre = button.getAttribute('data-docente-nombre');
+
+				modal.querySelector('#docenteId').value = docenteId;
+				modal.querySelector('#docenteNombre').value = docenteNombre;
+				tabla.innerHTML = '<tr><td colspan="2" class="text-muted">Cargando...</td></tr>';
+
+				cargarAsignaciones(docenteId);
+			});
+
+			// ✅ Función para cargar las asignaciones
+			function cargarAsignaciones(docenteId) {
+				fetch(`/admin/docente/${docenteId}/asignaciones`)
+					.then(res => res.json())
+					.then(data => {
+						if (!Array.isArray(data) || data.length === 0) {
+							tabla.innerHTML = '<tr><td colspan="2" class="text-muted">Este docente no tiene asignaciones</td></tr>';
+							return;
+						}
+
+						tabla.innerHTML = data.map(a => `
+							<tr>
+								<td>${a.curso}</td>
+								<td>${a.materia}</td>
+							</tr>
+						`).join('');
+					})
+					.catch(() => {
+						tabla.innerHTML = '<tr><td colspan="2" class="text-danger">Error al cargar las asignaciones</td></tr>';
+					});
+			}
+
+			// ✅ Enviar asignación sin recargar página
+			form.addEventListener('submit', function (e) {
+				e.preventDefault();
+				const docenteId = document.getElementById('docenteId').value;
+				const cursoId = document.getElementById('cursoId').value;
+				const materiaId = document.getElementById('materiaId').value;
+
+				fetch('/admin/asignar-docente', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+					body: `docenteId=${docenteId}&cursoId=${cursoId}&materiaId=${materiaId}`
+				})
+					.then(res => {
+						if (!res.ok) throw new Error('Error en la asignación');
+						return res.text();
+					})
+					.then(() => {
+						form.reset();
+						document.getElementById('docenteId').value = docenteId;
+						cargarAsignaciones(docenteId);
+					})
+					.catch(() => {
+						alert('❌ Ocurrió un error al asignar el curso y la materia.');
+					});
+			});
+		}); // 👈 cierre correcto de DOMContentLoaded
+
+
+		// ======================= SWITCH ESTADO =======================
+		window.toggleEstado = function (checkbox) {
+			const isChecked = checkbox.checked;
+			const nuevoEstado = isChecked ? 'ACTIVO' : 'INACTIVO';
+			const textoEstado = checkbox.closest('td').querySelector('.estado-texto');
+
+			// Cambiar color y texto
+			textoEstado.textContent = nuevoEstado;
+			textoEstado.style.color = isChecked ? '#28a745' : '#dc3545';
+
+			// Obtener datos
+			const idUsuario = checkbox.getAttribute('data-id-usuario') || checkbox.getAttribute('data-id');
+			const idEstudiante = checkbox.getAttribute('data-id-estudiante');
+			const rol = checkbox.getAttribute('data-rol');
+
+			console.log("Enviando:", {idUsuario, idEstudiante, rol, estado: nuevoEstado});
+
+			// Llamada al backend
+			fetch(`/admin/usuarios/cambiarEstadoPorTipo`, {
+				method: 'POST',
+				headers: {'Content-Type': 'application/json'},
+				body: JSON.stringify({idUsuario, idEstudiante, rol, estado: nuevoEstado})
+			})
+				.then(res => {
+					if (!res.ok) throw new Error("Error al actualizar estado");
+					return res.text();
+				})
+				.then(data => console.log("Estado actualizado:", data))
+				.catch(err => {
+					console.error("Error:", err);
+					alert("Error al actualizar estado");
+					checkbox.checked = !isChecked;
+					textoEstado.textContent = !isChecked ? 'ACTIVO' : 'INACTIVO';
+					textoEstado.style.color = !isChecked ? '#28a745' : '#dc3545';
+				});
+		};
+
+
+		// ======================= EDITAR USUARIO =======================
+		window.editUsuario = async function (id) {
+			try {
+				const usuarioRes = await fetch(`/admin/usuario/${encodeURIComponent(id)}`);
+				if (!usuarioRes.ok) throw new Error("No se encontró el usuario");
+
+				const usuario = await usuarioRes.json();
+
+				const listasRes = await fetch(`/admin/listas`);
+				if (!listasRes.ok) throw new Error("Error al obtener listas");
+
+				const listas = await listasRes.json();
+				listas.cursos = listas.cursos || [];
+				listas.materias = listas.materias || [];
+				usuario.cursos = usuario.cursos || [];
+				usuario.materias = usuario.materias || [];
+
+				const safe = v => (v ?? '').toString().replace(/"/g, '&quot;');
+
+				const fotoHtml = usuario.foto
+					? `<img src="/images/${safe(usuario.foto)}" alt="Foto" class="img-thumbnail mt-2" width="100">`
+					: '<img src="/images/default.jpg" alt="Foto por defecto" class="img-thumbnail mt-2" width="100">';
+
+				const cursosOptions = listas.cursos.map(c => {
+					const selected = usuario.cursos.some(uc => uc.idCurso === c.idCurso) ? "selected" : "";
+					return `<option value="${c.idCurso}" ${selected}>${safe(c.nombreDelCurso || c.nombre)}</option>`;
+				}).join('');
+
+				const materiasOptions = listas.materias.map(m => {
+					const selected = usuario.materias.some(um => um.idMateria === m.idMateria) ? "selected" : "";
+					return `<option value="${m.idMateria}" ${selected}>${safe(m.nombre || m.materia)}</option>`;
+				}).join('');
+
+				const modalHTML = `
+		            <div class="modal-header bg-warning text-white">
+		                <h5 class="modal-title">Editar Docente</h5>
+		                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+		            </div>
+		            <form id="formEditarUsuario" method="post"
+		                action="/admin/usuario/${usuario.idUsuario}/actualizar"
+		                enctype="multipart/form-data">
+		                <div class="modal-body">
+		                    <div class="row g-3">
+		                        <div class="col-md-6">
+		                            <label class="form-label">Documento</label>
+		                            <input type="text" name="documento" class="form-control" value="${safe(usuario.documento)}" required>
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Nombres</label>
+		                            <input type="text" name="nombre" class="form-control" value="${safe(usuario.nombres)}" required>
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Apellidos</label>
+		                            <input type="text" name="apellido" class="form-control" value="${safe(usuario.apellidos)}" required>
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Email</label>
+		                            <input type="email" name="email" class="form-control" value="${safe(usuario.email)}">
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Celular</label>
+		                            <input type="text" name="celular" class="form-control" value="${safe(usuario.celular)}">
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Foto</label>
+		                            <input type="file" name="file" class="form-control" accept="image/*">
+		                            ${fotoHtml}
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Cursos</label>
+		                            <select name="idCurso" multiple class="form-select">
+		                                ${cursosOptions}
+		                            </select>
+		                        </div>
+		                        <div class="col-md-6">
+		                            <label class="form-label">Materias</label>
+		                            <select name="idMateria" multiple class="form-select">
+		                                ${materiasOptions}
+		                            </select>
+		                        </div>
+		                    </div>
+		                </div>
+		                <div class="modal-footer">
+		                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+		                    <button type="submit" class="btn btn-success">Guardar cambios</button>
+		                </div>
+		            </form>
+		        `;
+
+				document.getElementById('editUsuarioContent').innerHTML = modalHTML;
+
+				const modalElement = document.getElementById('editUsuarioModal');
+				const modal = new bootstrap.Modal(modalElement);
+				modal.show();
+
+			} catch (err) {
+				console.error("❌ Error en editUsuario:", err);
+				alert("No se pudieron cargar los datos del docente. Revisa la consola.");
+			}
+		};
+
+		//===============BUSCAR AL DOCENTE POR NUMERO DE DOCUMENTO===================
+		//========= BOTONES SEARCH DOCENTES ==========
+
+		document.addEventListener("DOMContentLoaded", () => {
+
+			const inputDocumento = document.getElementById("buscarDocumentoDocente");
+			const inputNombre = document.getElementById("buscarNombreDocente");
+
+			const errorDocumento = document.getElementById("errorDocumentoDocente");
+			const errorNombre = document.getElementById("errorNombreDocente");
+
+			const tbody = document.querySelector("#tablaDocentes");
+
+			function filtrarDocentes() {
+				const doc = inputDocumento.value.trim();
+				const nom = inputNombre.value.trim().toLowerCase();
+
+				let filas = tbody.querySelectorAll("tr");
+
+				filas.forEach(fila => {
+					const colNombre = fila.querySelector("td:nth-child(2) h6")?.textContent.trim().toLowerCase() || "";
+					const colDocumento = fila.querySelector("td:nth-child(3)")?.textContent.trim() || "";
+
+					let visible = true;
+
+					if (doc && !colDocumento.includes(doc)) visible = false;
+					if (nom && !colNombre.includes(nom)) visible = false;
+
+					fila.style.display = visible ? "" : "none";
+				});
+			}
+
+			//==== VALIDACIÓN DOCUMENTO (solo números) ====
+			inputDocumento.addEventListener("input", () => {
+				if (/[A-Za-z]/.test(inputDocumento.value)) {
+					errorDocumento.style.display = "block";
+					errorDocumento.textContent = "Solo números permitidos";
+				} else {
+					errorDocumento.style.display = "none";
+				}
+				filtrarDocentes();
+			});
+
+			//==== VALIDACIÓN NOMBRE (sin números) ====
+			inputNombre.addEventListener("input", () => {
+				if (/[0-9]/.test(inputNombre.value)) {
+					errorNombre.style.display = "block";
+					errorNombre.textContent = "El nombre no puede contener números";
+				} else {
+					errorNombre.style.display = "none";
+				}
+				filtrarDocentes();
+			});
+
+		});
+		//================PARA ESTUDIANTES=====================
+		document.addEventListener("DOMContentLoaded", () => {
+			const form = document.getElementById("formAgregarEstudiante");
+
+			if (!form) {
+				console.warn("⚠️ No se encontró el formulario #formAgregarEstudiante");
+				return;
+			}
+
+			form.addEventListener("submit", async (e) => {
+				e.preventDefault();
+
+				const formData = new FormData(form);
+
+				// ✅ Validar contraseñas
+				const pass = formData.get("password");
+				const confirm = formData.get("confirmarPassword");
+				if (pass !== confirm) {
+					alert("⚠️ Las contraseñas no coinciden");
+					return;
+				}
+
+				// ✅ Asegurar que el cursoId se envíe correctamente
+				if (formData.has("curso.idCurso") && !formData.has("cursoId")) {
+					formData.append("cursoId", formData.get("curso.idCurso"));
+				}
+
+				const nombres = formData.get("nombres")?.trim();
+				const apellidos = formData.get("apellidos")?.trim();
+				const documento = formData.get("documento")?.trim();
+				const cursoId = formData.get("cursoId");
+
+				if (!nombres || !apellidos || !documento || !cursoId) {
+					alert("⚠️ Por favor, complete todos los campos obligatorios.");
+					return;
+				}
+
+				try {
+					const res = await fetch("/admin/estudiantes/agregar", {
+						method: "POST",
+						body: formData
+					});
+
+					const data = await res.json();
+
+					if (res.ok) {
+						alert("✅ Estudiante agregado correctamente");
+
+						const modalEl = document.getElementById("modalAgregarEstudiante");
+						if (modalEl) {
+							const modal = bootstrap.Modal.getInstance(modalEl);
+							modal?.hide();
+						}
+
+						form.reset();
+						setTimeout(() => location.reload(), 800);
+					} else {
+						alert("⚠️ " + (data.error || "Error al guardar estudiante"));
+					}
+				} catch (err) {
+					console.error("❌ Error al guardar estudiante:", err);
+					alert("❌ Ocurrió un error al guardar el estudiante");
+				}
+			});
+		});
+
+		// =============== EDITAR ESTUDIANTE ========================
+		// ======================= EDITAR ESTUDIANTE =======================
+		function editEstudiante(idEstudiante) {
+
+			fetch(`/admin/estudiantes/${idEstudiante}`, {
+				credentials: "include"
+			})
+				.then(response => {
+					if (!response.ok) throw new Error("Error al obtener el estudiante");
+					return response.json();
+				})
+				.then(data => {
+
+					// ==== Cargar datos en el modal ====
+					document.getElementById('idEstudianteEdit').value = data.idEstudiante;
+					document.getElementById('nombresEdit').value = data.nombres || '';
+					document.getElementById('apellidosEdit').value = data.apellidos || '';
+					document.getElementById('documentoEdit').value = data.documento || '';
+					document.getElementById('emailEdit').value = data.email || '';
+					document.getElementById('tipoDocEdit').value = (data.tipoDoc || '').toUpperCase();
+					document.getElementById('celularEdit').value = data.celular || '';
+					document.getElementById('direccionEdit').value = data.direccion || '';
+					document.getElementById('cursoEdit').value = data.idCurso ?? '';
+
+					// ==== Foto ====
+					const preview = document.getElementById('previewFotoEdit');
+					const fileInput = document.getElementById('fotoEdit');
+
+					preview.src = data.foto && data.foto !== 'default.jpg'
+						? `/images/${data.foto}`
+						: '/images/default.jpg';
+
+					preview.classList.remove('d-none');
+					fileInput.value = '';
+
+					// Vista previa inmediata al cambiar imagen
+					fileInput.onchange = e => {
+						const file = e.target.files[0];
+						if (file) preview.src = URL.createObjectURL(file);
+					};
+
+					// ==== Reiniciar campos de contraseña ====
+					document.getElementById('passwordEdit').value = "";
+					document.getElementById('passwordConfirmEdit').value = "";
+
+					// ==== Configurar envío AJAX ====
+					const form = document.getElementById('formEditarEstudiante');
+					form.action = `/admin/estudiantes/update/${data.idEstudiante}`;
+					form.onsubmit = enviarFormularioUpdate;
+
+					new bootstrap.Modal(document.getElementById('editarEstudianteModal')).show();
+				})
+				.catch(err => {
+					console.error("❌ Error cargando estudiante:", err);
+					alert("Error al cargar los datos del estudiante.");
+				});
+		}
+
+
+
+		// ======================= ENVIAR FORMULARIO UPDATE =======================
+		async function enviarFormularioUpdate(ev) {
+			ev.preventDefault();
+
+			const form = ev.target;
+
+			// ======== Validar contraseñas si se ingresan =========
+			const pass = document.getElementById("passwordEdit").value.trim();
+			const pass2 = document.getElementById("passwordConfirmEdit").value.trim();
+
+			if (pass !== "" || pass2 !== "") {
+				if (pass !== pass2) {
+					alert("Las contraseñas no coinciden");
+					return;
+				}
+				if (pass.length < 6) {
+					alert("La contraseña debe tener al menos 6 caracteres");
+					return;
+				}
+			}
+
+			const formData = new FormData(form);
+
+			const resp = await fetch(form.action, {
+				method: "POST",
+				body: formData
+			});
+
+			const data = await resp.json();
+
+			if (!data.success) {
+				alert("Error: " + (data.error || "No se pudo actualizar el estudiante"));
+				return;
+			}
+
+			// ==== Actualizar fila ====
+			actualizarFilaEstudiante(data.estudiante);
+
+			// ==== Cerrar modal ====
+			const modal = bootstrap.Modal.getInstance(document.getElementById('editarEstudianteModal'));
+			modal.hide();
+		}
+
+
+
+		// ======================= ACTUALIZAR FILA EN LA TABLA =======================
+		function actualizarFilaEstudiante(est) {
+
+			const fila = document.getElementById(`fila-estudiante-${est.idEstudiante}`);
+
+			if (!fila) {
+				console.warn("⚠️ No se encontró la fila del estudiante:", est.idEstudiante);
+				return;
+			}
+
+			// ---- Foto ----
+			const img = fila.querySelector("td:nth-child(1) img");
+			if (img) {
+				img.src = est.foto && est.foto !== "default.jpg"
+					? `/images/${est.foto}?v=${Date.now()}`
+					: "/images/default.jpg";
+			}
+
+			// ---- Nombre y Email ----
+			const nombreTitulo = fila.querySelector("td:nth-child(2) h6");
+			const emailSmall = fila.querySelector("td:nth-child(2) small");
+
+			if (nombreTitulo) nombreTitulo.textContent = est.nombres;
+			if (emailSmall) emailSmall.textContent = est.email;
+
+			// ---- Documento ----
+			const docTd = fila.querySelector("td:nth-child(3)");
+			if (docTd) docTd.textContent = est.documento;
+
+			// ---- Curso ----
+			const cursoTd = fila.querySelector("td:nth-child(4)");
+			if (cursoTd) {
+				cursoTd.textContent = est.nombreCurso || "Sin curso";
+				cursoTd.setAttribute("data-idcurso", est.idCurso ?? 0);
+			}
+		}
+
+		//========= BOTONES SEARCH ==========
+
+		document.addEventListener("DOMContentLoaded", () => {
+
+			const inputDocumento = document.getElementById("buscarDocumentoEst");
+			const inputNombre = document.getElementById("buscarNombreEst");
+			const selectCurso = document.getElementById("buscarCurso");
+
+			const errorDocumento = document.getElementById("errorDocumento");
+			const errorNombre = document.getElementById("errorNombre");
+
+			const tbody = document.querySelector("#estudiantes table tbody");
+
+			function filtrar() {
+				const doc = inputDocumento.value.trim();
+				const nom = inputNombre.value.trim().toLowerCase();
+				const curso = selectCurso.value;
+
+				let filas = tbody.querySelectorAll("tr");
+
+				filas.forEach(fila => {
+					const colDocumento = fila.children[2]?.textContent.trim();
+					const colNombre = fila.children[1]?.textContent.trim().toLowerCase();
+					const colCursoId = fila.children[3]?.dataset.idcurso;  // ← USAMOS EL ID REAL
+
+					let visible = true;
+
+					if (doc && !colDocumento.includes(doc)) visible = false;
+					if (nom && !colNombre.includes(nom)) visible = false;
+					if (curso && colCursoId !== curso) visible = false;
+
+					fila.style.display = visible ? "" : "none";
+				});
+			}
+
+			inputDocumento.addEventListener("input", () => {
+				if (/[A-Za-z]/.test(inputDocumento.value)) {
+					errorDocumento.style.display = "block";
+					errorDocumento.textContent = "❌ Solo números permitidos";
+				} else errorDocumento.style.display = "none";
+				filtrar();
+			});
+
+			inputNombre.addEventListener("input", () => {
+				if (/[0-9]/.test(inputNombre.value)) {
+					errorNombre.style.display = "block";
+					errorNombre.textContent = "❌ El nombre no puede contener números";
+				} else errorNombre.style.display = "none";
+				filtrar();
+			});
+
+			selectCurso.addEventListener("change", filtrar);
+		});
+
+		/* ============================================
+		   1) ABRIR MODAL DE OBSERVACIONES
+		===============================================*/
+		window.addObservacion = function (idEstudiante) {
+			document.getElementById("idEstudianteObs").value = idEstudiante;
+			document.getElementById("textoObservacion").value = "";
+			new bootstrap.Modal(document.getElementById("modalMensaje")).show();
+		};
+
+		/* ============================================
+		   2) ENVIAR OBSERVACIÓN
+		   Guarda en la tabla estudiante.campoObservacion
+		   Y envía correo
+		===============================================*/
+		window.enviarObservacion = async function () {
+			let idEstudiante = document.getElementById("idEstudianteObs").value;
+			let observacion = document.getElementById("textoObservacion").value.trim();
+
+			if (observacion.length < 5) {
+				alert("⚠️ La observación es demasiado corta");
+				return;
+			}
+
+			try {
+				const res = await fetch("/admin/estudiantes/observacion", {
+					method: "POST",
+					headers: {"Content-Type": "application/json"},
+					body: JSON.stringify({idEstudiante, observacion})
+				});
+
+				const data = await res.json();
+
+				if (res.ok) {
+					Swal.fire({
+						icon: "success",
+						title: "Mensaje Enviado",
+						text: "La observación fue guardada y enviada al correo del acudiente",
+						confirmButtonColor: "#3085d6"
+					});
+
+					bootstrap.Modal.getInstance(document.getElementById("modalMensaje")).hide();
+				} else {
+					Swal.fire("Error", data.error, "error");
+				}
+			} catch (error) {
+				console.error(error);
+				Swal.fire("Error", "No se pudo enviar la observación", "error");
+			}
+		};
+
+
+		/* ============================================
+		   3) VER ESTUDIANTE - LLENAR EL MODAL
+		===============================================*/
+		window.viewEstudiante = async function (idEstudiante) {
+			try {
+				const res = await fetch(`/admin/estudiantes/${idEstudiante}/ver`);
+				if (!res.ok) throw new Error("No se pudo cargar información");
+
+				const e = await res.json();
+
+				document.getElementById("verNombre").textContent = e.nombres + " " + e.apellidos;
+				document.getElementById("verDocumento").textContent = e.documento;
+				document.getElementById("verEmail").textContent = e.email;
+				document.getElementById("verCelular").textContent = e.celular ?? "N/A";
+				document.getElementById("verDireccion").textContent = e.direccion ?? "N/A";
+				document.getElementById("verCurso").textContent = e.curso;
+				document.getElementById("verEstado").textContent = e.estado;
+
+				let foto = e.foto && e.foto !== "default.jpg"
+					? `/images/${e.foto}`
+					: "/images/default.jpg";
+
+				document.getElementById("verFoto").src = foto;
+
+				new bootstrap.Modal(document.getElementById("modalVerEstudiante")).show();
+
+			} catch (err) {
+				console.error(err);
+				Swal.fire("Error", "Ocurrió un problema al cargar los datos del estudiante", "error");
+			}
+		};
+
+		// ========DESCARGAR EXCEL =================
+
+		document.addEventListener("DOMContentLoaded", () => {
+			document.getElementById("btnDescargarPlantilla")
+				.addEventListener("click", function () {
+					window.location.href = "/estudiante/plantilla";
+				});
+		});
+
+
+		//=========IMPORTAR EXCEL ===================
+		document.addEventListener("DOMContentLoaded", () => {
+
+			const formExcel = document.getElementById("formImportarExcel");
+			const preloader = document.getElementById("preloader");
+
+			if (!formExcel) {
+				console.error("❌ ERROR: No se encontró el formulario formImportarExcel");
+				return;
+			}
+
+			formExcel.addEventListener("submit", function (e) {
+				e.preventDefault();
+
+				const fileInput = formExcel.querySelector("input[name='file']");
+				const file = fileInput.files[0];
+
+				if (!file) {
+					Swal.fire("Error", "Debe seleccionar un archivo Excel (.xlsx)", "warning");
+					return;
+				}
+
+				// Mostrar preloader
+				preloader.style.display = "flex";
+
+				const formData = new FormData(formExcel);
+
+				fetch("/admin/estudiantes/importar", {
+					method: "POST",
+					body: formData
+				})
+					.then(async (res) => {
+						const texto = await res.text();
+
+						// Ocultar preloader
+						preloader.style.display = "none";
+
+						if (res.ok) {
+							Swal.fire({
+								icon: "success",
+								title: "Importación completada",
+								text: texto || "Estudiantes importados correctamente"
+							}).then(() => {
+								const modalEl = document.getElementById("modalImportarExcel");
+								const modal = bootstrap.Modal.getInstance(modalEl);
+								modal.hide();
+								setTimeout(() => location.reload(), 500);
+							});
+						} else {
+							Swal.fire("Error", texto, "error");
+						}
+					})
+					.catch(err => {
+						console.error("❌ Error:", err);
+						preloader.style.display = "none";
+						Swal.fire("Error", "No se pudo procesar el archivo Excel", "error");
+					});
+			});
+
+		});
+		const view = document.getElementById("perfil-view");
+		const edit = document.getElementById("perfil-edit");
+
+		const btnEditar = document.getElementById("btnEditar");
+		const btnCancelar = document.getElementById("btnCancelar");
+
+		btnEditar.onclick = () => {
+			view.style.display = "none";
+			edit.style.display = "block";
+			btnEditar.style.display = "none";
+			btnCancelar.style.display = "block";
+		};
+
+		btnCancelar.onclick = () => {
+			edit.style.display = "none";
+			view.style.display = "block";
+			btnCancelar.style.display = "none";
+			btnEditar.style.display = "block";
+		};
+
+		/* Preview foto */
+		function previewImage(event) {
+			const reader = new FileReader();
+			reader.onload = function () {
+				document.getElementById("previewFoto").src = reader.result;
+			};
+			reader.readAsDataURL(event.target.files[0]);
+		}
+		// ===================== CARGAR CARDS DE CURSOS DINÁMICAMENTE =====================
+		document.getElementById("cursos-tab").addEventListener("click", cargarCardsCursos);
+
+		async function cargarCardsCursos() {
+			try {
+				const resp = await fetch("/admin/cursos/cards", {credentials: "include"})
+				const cursos = await resp.json();
+
+				const cont = document.getElementById("contenedorCursos");
+				cont.innerHTML = "";
+
+				cursos.forEach(curso => {
+
+					const badgeEstado = curso.estado === "ACTIVO"
+						? `<span class="badge bg-success ms-2">Activo</span>`
+						: `<span class="badge bg-danger ms-2">Inactivo</span>`;
+
+					cont.innerHTML += `
+		                <div class="col-md-6 col-lg-4 mb-4">
+		                    <div class="curso-card">
+
+		                        <div class="curso-header">
+		                            <h5>${curso.nombreDelCurso}</h5>
+
+		                            <span class="students-count">
+		                                ${curso.cantidadEstudiantes} estudiantes
+		                            </span>
+
+		                            ${badgeEstado}
+		                        </div>
+
+		                        <div class="curso-stats">
+		                            <div class="stat-item">
+		                                <span class="stat-label">Promedio General:</span>
+		                                <span class="grade-badge excellent">--</span>
+		                            </div>
+		                            <div class="stat-item">
+		                                <span class="stat-label">Mejor Promedio:</span>
+		                                <span class="grade-badge excellent">--</span>
+		                                <small>---</small>
+		                            </div>
+		                            <div class="stat-item">
+		                                <span class="stat-label">Asistencia:</span>
+		                                <span class="attendance-badge good">--%</span>
+		                            </div>
+		                        </div>
+
+		                        <div class="curso-actions">
+		                            <button class="btn btn-sm btn-outline-primary" onclick="viewCurso(${curso.idCurso})">
+		                                <i class="bi bi-eye"></i> Ver Detalles
+		                            </button>
+		                            <button class="btn btn-sm btn-outline-secondary" onclick="editCurso(${curso.idCurso})">
+		                                <i class="bi bi-pencil"></i> Editar
+		                            </button>
+		                        </div>
+
+		                    </div>
+		                </div>
+		            `;
+				});
+
+			} catch (e) {
+				console.error("❌ Error cargando cards de cursos:", e);
+			}
+		}
+
+		// ======================= CREAR CURSO =======================
+		document.getElementById("formAgregarCurso").addEventListener("submit", async function (e) {
+			e.preventDefault();
+
+			const form = e.target;
+			const formData = new FormData(form);
+
+			const resp = await fetch("/admin/cursos/guardar", {
+				method: "POST",
+				credentials: "include",
+				body: formData
+			});
+
+			const data = await resp.json();
+
+			if (!data.success) {
+				Swal.fire("❌ Error", data.error, "error");
+				return;
+			}
+
+			agregarCardCurso(data.curso);
+
+			bootstrap.Modal.getInstance(document.getElementById("addCursoModal")).hide();
+			form.reset();
+
+			Swal.fire("✔️ Curso creado correctamente", "", "success");
+		});
+
+		// ======================= AGREGAR CARD DINÁMICAMENTE =======================
+		function agregarCardCurso(curso) {
+
+			const cont = document.getElementById("contenedorCursos");
+
+			const badgeEstado = curso.estado === "ACTIVO"
+				? `<span class="badge bg-success ms-2">Activo</span>`
+				: `<span class="badge bg-danger ms-2">Inactivo</span>`;
+
+			const card = `
+		        <div class="col-md-6 col-lg-4 mb-4" id="curso-card-${curso.idCurso}">
+		            <div class="curso-card">
+
+		                <div class="curso-header">
+		                    <h5>${curso.nombreDelCurso}</h5>
+		                    <span class="students-count">${curso.cantidadEstudiantes} estudiantes</span>
+		                    ${badgeEstado}
+		                </div>
+
+		                <div class="curso-actions">
+		                    <button class="btn btn-sm btn-outline-primary" onclick="viewCurso(${curso.idCurso})">
+		                        <i class="bi bi-eye"></i> Ver Detalles
+		                    </button>
+		                    <button class="btn btn-sm btn-outline-secondary" onclick="editCurso(${curso.idCurso})">
+		                        <i class="bi bi-pencil"></i> Editar
+		                    </button>
+		                </div>
+
+		            </div>
+		        </div>
+		    `;
+
+			cont.insertAdjacentHTML("afterbegin", card);
+		}
+
+		// ===================== VER CURSO =====================
+		async function viewCurso(idCurso) {
+			const resp = await fetch(`/admin/cursos/${idCurso}/detalles`, {credentials: "include"});
+			const data = await resp.json();
+
+			document.getElementById("cursoTitulo").textContent = data.nombreDelCurso;
+			document.getElementById("cursoCantidad").textContent = data.cantidadEstudiantes;
+
+			const badge = document.getElementById("cursoEstado");
+			badge.textContent = data.estado;
+			badge.className = data.estado === "ACTIVO" ? "badge bg-success" : "badge bg-danger";
+
+			const tbody = document.getElementById("listaEstudiantesCurso");
+			tbody.innerHTML = "";
+
+			if (data.estudiantes.length === 0) {
+				tbody.innerHTML = `<tr><td colspan="2" class="text-center text-muted">Sin estudiantes</td></tr>`;
+			} else {
+				data.estudiantes.forEach(est => {
+					tbody.innerHTML += `
+		                <tr>
+		                    <td>${est.documento}</td>
+		                    <td>${est.nombreCompleto}</td>
+		                </tr>
+		            `;
+				});
+			}
+
+			bootstrap.Modal.getOrCreateInstance(document.getElementById("modalVerCurso")).show();
+		}
+
+		// ===================== EDITAR CURSO ===================== 
+		async function editCurso(idCurso) {
+			try {
+				const resp = await fetch(`/admin/cursos/${idCurso}`, {credentials: "include"});
+				const data = await resp.json();
+
+				const cursosResp = await fetch("/admin/cursos/cards", {credentials: "include"});
+				const cursos = await cursosResp.json();
+
+				const tbody = document.getElementById("tablaEstudiantesCursoEdit");
+				tbody.innerHTML = "";
+
+				data.estudiantes.forEach(e => {
+
+					let opciones = cursos.map(c =>
+						`<option value="${c.idCurso}" ${c.idCurso === e.idCurso ? "selected" : ""}>
+		                    ${c.nombreDelCurso}
+		                </option>`
+					).join("");
+
+					tbody.innerHTML += `
+		                <tr id="row-${e.idEstudiante}">
+		                    <td>${e.documento}</td>
+		                    <td>${e.nombreCompleto}</td>
+		                    <td>
+		                        <select class="form-select"
+		                            onchange="cambiarCursoEst(${e.idEstudiante}, this.value, ${e.idCurso})">
+		                            ${opciones}
+		                        </select>
+		                    </td>
+		                </tr>`;
+				});
+
+				document.getElementById("cursoEditId").value = data.idCurso;
+				document.getElementById("cursoEditNombre").value = data.nombreDelCurso;
+				document.getElementById("cursoEditEstado").checked = data.estado === "ACTIVO";
+
+				new bootstrap.Modal(document.getElementById("modalEditarCurso")).show();
+
+			} catch (err) {
+				console.error(err);
+				Swal.fire("Error obteniendo el curso", "", "error");
+			}
+		}
+
+		// ===================== CAMBIAR CURSO DEL ESTUDIANTE =====================
+		function cambiarCursoEst(idEstudiante, nuevoCursoId, cursoActualId) {
+
+			fetch("/admin/cursos/cambiar-estudiante", {
+				method: "POST",
+				credentials: "include",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify({
+					idEstudiante,
+					idCurso: Number(nuevoCursoId)
+				})
+			})
+
+				.then(async r => {
+					try {
+						return await r.json();
+					} catch {
+						const html = await r.text();
+						console.error("El servidor devolvió HTML:", html);
+
+						Swal.fire({
+							icon: "error",
+							title: "Error de autenticación",
+							text: "Tu sesión ha expirado. Inicia sesión nuevamente."
+						});
+
+						return null;
+					}
+				})
+				.then(resp => {
+					if (!resp) return;
+
+					if (!resp.success) {
+						Swal.fire("Error", resp.message, "error");
+						document.querySelector(`#row-${idEstudiante} select`).value = cursoActualId;
+						return;
+					}
+
+					document.getElementById(`row-${idEstudiante}`).remove();
+
+					Swal.fire({
+						icon: "success",
+						title: "Estudiante actualizado",
+						timer: 1200,
+						showConfirmButton: false
+					});
+				})
+				.catch(err => console.error(err));
+		}
+
+		// ===================== GUARDAR CAMBIOS DEL CURSO =====================
+		//GUARDAR CAMBIOS DEL CURSO 
+		document.getElementById("formEditarCurso").addEventListener("submit", function (e) {
+			e.preventDefault();
+
+			const data = {
+				idCurso: document.getElementById("cursoEditId").value,
+				nombreDelCurso: document.getElementById("cursoEditNombre").value,
+				estado: document.getElementById("cursoEditEstado").checked ? "ACTIVO" : "INACTIVO"
+			};
+
+			fetch("/admin/cursos/update", {
+				method: "POST",
+				credentials: "include",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify(data)
+			})
+				.then(async r => {
+					try {return await r.json();}
+					catch {
+						const html = await r.text();
+						Swal.fire({
+							icon: "error",
+							title: "Sesión expirada",
+							text: "Vuelve a iniciar sesión para continuar."
+						});
+						return null;
+					}
+				})
+				.then(resp => {
+					if (!resp) return;
+
+					if (resp.success) {
+						Swal.fire({
+							icon: "success",
+							title: "Curso actualizado",
+							timer: 1500,
+							showConfirmButton: false
+						});
+
+						cargarCardsCursos();
+						bootstrap.Modal.getInstance(document.getElementById('modalEditarCurso')).hide();
+					} else {
+						Swal.fire("Error", resp.error, "error");
+					}
+				});
+
+		});
+
+		/* ============================================================
+			CARGAR EVENTOS CON CAROUSEL + ICONOS
+		============================================================ */
+		function cargarEventos() {
+			fetch('/admin/eventos/listar')
+				.then(r => r.json())
+				.then(eventos => {
+
+					const contenedor = document.getElementById('contenedorEventos');
+					contenedor.innerHTML = "";
+
+					eventos.forEach(ev => {
+
+						const fotos = ev.fotos?.length > 0
+							? ev.fotos.map(f => f.startsWith('/eventos/') ? f : `/eventos/${f}`)
+							: ['/images/default.jpg'];
+
+						const carouselId = `carousel-${ev.id}`;
+
+						contenedor.innerHTML += `
+			                <div class="col-md-4 mb-4">
+			                    <div class="card evento-card shadow-sm">
+
+			                        <!-- CARRUSEL INSTAGRAM -->
+			                        <div class="evento-carousel" id="${carouselId}">
+			                            ${fotos.map((src, i) => `
+			                                <img src="${src}" class="carousel-img ${i === 0 ? 'active' : ''}">
+			                            `).join("")}
+
+			                            <button class="carousel-btn left" onclick="prev('${carouselId}')">
+			                                <i class="bi bi-chevron-left"></i>
+			                            </button>
+			                            <button class="carousel-btn right" onclick="next('${carouselId}')">
+			                                <i class="bi bi-chevron-right"></i>
+			                            </button>
+
+			                            <div class="carousel-dots">
+			                                ${fotos.map((src, i) => `
+			                                    <div class="carousel-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>
+			                                `).join("")}
+			                            </div>
+			                        </div>
+
+			                        <div class="card-body">
+			                            <h5 class="card-title">${ev.titulo}</h5>
+
+			                            <p class="text-muted">
+			                                <i class="bi bi-geo-alt-fill text-danger"></i>
+			                                ${ev.lugar}
+			                            </p>
+
+			                            <p class="text-muted">
+			                                <i class="bi bi-calendar-check text-primary"></i>
+			                                ${ev.fecha}
+			                            </p>
+
+			                            <span class="badge bg-primary">${ev.categoria}</span>
+			                            ${ev.categoriaExtra ? `<span class="badge bg-secondary">${ev.categoriaExtra}</span>` : ''}
+			                        </div>
+
+			                        <div class="card-footer d-flex justify-content-between">
+										<button class="btn btn-info btn-sm" onclick="verEvento(${ev.id})">
+										        <i class="bi bi-eye"></i> Ver
+										    </button>
+			                            <button class="btn btn-warning btn-sm" onclick="editarEvento(${ev.id})">
+			                                <i class="bi bi-pencil-square"></i> Editar
+			                            </button>
+			                            <button class="btn btn-danger btn-sm" onclick="eliminarEvento(${ev.id})">
+			                                <i class="bi bi-trash"></i> Eliminar
+			                            </button>
+			                        </div>
+
+			                    </div>
+			                </div>
+			                `;
+					});
+
+					iniciarCarousels();
+				});
+		}
+
+
+		function iniciarCarousels() {
+			document.querySelectorAll(".evento-carousel").forEach(carousel => {
+
+				const imgs = carousel.querySelectorAll(".carousel-img");
+				const dots = carousel.querySelectorAll(".carousel-dot");
+
+				let index = 0;
+
+				function update() {
+					imgs.forEach(img => img.classList.remove("active"));
+					dots.forEach(dot => dot.classList.remove("active"));
+
+					imgs[index].classList.add("active");
+					dots[index].classList.add("active");
+				}
+
+				carousel.dataset.index = 0;
+				update();
+
+				carousel.prev = () => {
+					index = (index - 1 + imgs.length) % imgs.length;
+					carousel.dataset.index = index;
+					update();
+				};
+
+				carousel.next = () => {
+					index = (index + 1) % imgs.length;
+					carousel.dataset.index = index;
+					update();
+				};
+			});
+		}
+
+		function prev(id) {
+			document.getElementById(id).prev();
+		}
+
+		function next(id) {
+			document.getElementById(id).next();
+		}
+
+
+		/* ============================================================
+		   GUARDAR EVENTO + SWEET ALERT
+		============================================================ */
+		function guardarEvento() {
+			const id = idEvento.value;
+
+			const evento = {
+				id: id || null,
+				titulo: titulo.value,
+				lugar: lugar.value,
+				descripcion: descripcion.value,
+				fecha: fecha.value,
+				categoria: categoria.value,
+				categoriaExtra: categoriaExtra.value,
+			};
+
+			fetch('/admin/eventos/guardar', {
+				method: 'POST',
+				headers: {'Content-Type': 'application/json'},
+				body: JSON.stringify(evento)
+			})
+				.then(r => r.json())
+				.then(evGuardado => {
+
+					Swal.fire({
+						icon: "success",
+						title: id ? "Evento actualizado" : "Evento creado",
+						timer: 1500,
+						showConfirmButton: false
+					});
+
+					subirMultimedia(evGuardado.id).then(() => {
+						cargarEventos();
+					});
+
+					bootstrap.Modal.getInstance(document.getElementById('modalEvento')).hide();
+				});
+		}
+
+		/* ============================================================
+		   EDITAR EVENTO: CARGAR DATOS EN EL FORMULARIO
+		============================================================ */
+		function editarEvento(id) {
+			fetch(`/admin/eventos/${id}`)
+				.then(r => r.json())
+				.then(ev => {
+					idEvento.value = ev.id;
+					titulo.value = ev.titulo;
+					lugar.value = ev.lugar;
+					descripcion.value = ev.descripcion;
+					fecha.value = ev.fecha;
+					categoria.value = ev.categoria;
+					categoriaExtra.value = ev.categoriaExtra ?? "";
+
+					new bootstrap.Modal(document.getElementById('modalEvento')).show();
+				});
+		}
+
+		/* ============================================================
+		   SUBIR MULTIMEDIA
+		============================================================ */
+		function subirMultimedia(id) {
+
+			return new Promise(resolve => {
+
+				const fotos = document.getElementById('fotos').files;
+				const videos = document.getElementById('videos').files;
+
+				if (fotos.length === 0 && videos.length === 0)
+					return resolve("Sin multimedia");
+
+				const formData = new FormData();
+
+				for (let f of fotos) formData.append('fotos', f);
+				for (let v of videos) formData.append('videos', v);
+
+				fetch(`/admin/eventos/${id}/media`, {
+					method: 'POST',
+					body: formData
+				})
+					.then(() => resolve("ok"))
+					.catch(err => resolve("error"));
+			});
+		}
+
+
+		/* ============================================================
+		   ELIMINAR EVENTO CON SWEET ALERT
+		============================================================ */
+		function eliminarEvento(id) {
+
+			Swal.fire({
+				title: "¿Eliminar evento?",
+				text: "Esta acción no se puede deshacer.",
+				icon: "warning",
+				showCancelButton: true,
+				confirmButtonColor: "#d33",
+				cancelButtonColor: "#3085d6",
+				confirmButtonText: "Sí, eliminar"
+			}).then(result => {
+
+				if (!result.isConfirmed) return;
+
+				fetch(`/admin/eventos/${id}`, {
+					method: 'DELETE'
+				})
+					.then(() => {
+
+						Swal.fire({
+							icon: "success",
+							title: "Evento eliminado",
+							timer: 1200,
+							showConfirmButton: false
+						});
+
+						cargarEventos();
+					})
+					.catch(err => {
+						Swal.fire({
+							icon: "error",
+							title: "Error al eliminar",
+							text: err
+						});
+					});
+
+			});
+		}
+
+		function verEvento(id) {
+			fetch(`/admin/eventos/${id}`)
+				.then(r => r.json())
+				.then(ev => {
+
+					// Llenar textos
+					document.getElementById("verTitulo").innerText = ev.titulo;
+					document.getElementById("verLugar").innerText = ev.lugar;
+					document.getElementById("verFecha").innerText = ev.fecha;
+					document.getElementById("verDescripcion").innerText = ev.descripcion;
+					document.getElementById("verCategoria").innerText = ev.categoria;
+					document.getElementById("verCategoriaExtra").innerText = ev.categoriaExtra ?? "";
+
+					// CARRUSEL
+					const cont = document.getElementById("verCarrusel");
+					cont.innerHTML = "";
+
+					const fotos = ev.fotos?.length > 0
+						? ev.fotos.map(f => f.startsWith('/eventos/') ? f : `/eventos/${f}`)
+						: ['/images/default.jpg'];
+
+					cont.innerHTML = `
+		                ${fotos.map((src, i) => `
+		                    <img src="${src}" class="carousel-img ${i === 0 ? "active" : ""}">
+		                `).join("")}
+
+		                <button class="carousel-btn left" onclick="prevModal()">
+		                    <i class="bi bi-chevron-left"></i>
+		                </button>
+
+		                <button class="carousel-btn right" onclick="nextModal()">
+		                    <i class="bi bi-chevron-right"></i>
+		                </button>
+
+		                <div class="carousel-dots">
+		                    ${fotos.map((_, i) => `
+		                        <div class="carousel-dot ${i === 0 ? "active" : ""}" data-index="${i}"></div>
+		                    `).join("")}
+		                </div>
+		            `;
+
+					iniciarCarouselModal();
+
+					new bootstrap.Modal(document.getElementById("modalVerEvento")).show();
+				});
+		}
+
+		let modalIndex = 0;
+
+		function iniciarCarouselModal() {
+			modalIndex = 0;
+			actualizarModalCarrusel();
+		}
+
+		function actualizarModalCarrusel() {
+			const carrusel = document.getElementById("verCarrusel");
+			const imgs = carrusel.querySelectorAll(".carousel-img");
+			const dots = carrusel.querySelectorAll(".carousel-dot");
+
+			imgs.forEach(img => img.classList.remove("active"));
+			dots.forEach(dot => dot.classList.remove("active"));
+
+			imgs[modalIndex].classList.add("active");
+			dots[modalIndex].classList.add("active");
+		}
+
+		function prevModal() {
+			const imgs = document.querySelectorAll("#verCarrusel .carousel-img");
+			modalIndex = (modalIndex - 1 + imgs.length) % imgs.length;
+			actualizarModalCarrusel();
+		}
+
+		function nextModal() {
+			const imgs = document.querySelectorAll("#verCarrusel .carousel-img");
+			modalIndex = (modalIndex + 1) % imgs.length;
+			actualizarModalCarrusel();
+		}
+
+
+		/* ============================================================
+			AUTO CARGAR EVENTOS
+		============================================================ */
+		cargarEventos();
+
+	</script>
+</body>
+
+</html>

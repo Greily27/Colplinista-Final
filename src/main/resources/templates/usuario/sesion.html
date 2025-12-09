@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login y Registro</title>
+
+	<!-- CSS -->
+	<link th:href="@{/assets/css/sesion.css}" rel="stylesheet" />
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+
+	<!-- Favicon -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon" />
+
+	<!-- Bootstrap Icons -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+	<!-- Botón de volver al inicio -->
+	<div class="back-home">
+		<a th:href="@{/}" class="back-button">
+			<i class="bi bi-arrow-left-circle-fill"></i>
+		</a>
+	</div>
+
+	<div class="main-container">
+		<!-- Imagen lateral -->
+		<div class="image-section">
+			<img th:src="@{/assets/img/opcion uno.png}" alt="Imagen de un colegio" />
+		</div>
+
+		<!-- Formulario -->
+		<div class="form-container">
+			<div class="wrapper">
+
+				<!-- LOGIN -->
+				<div class="form-box login">
+					<h2>Iniciar Sesión</h2>
+					<form th:action="@{/login}" method="post">
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="text" name="documento" id="Logindocumento" required />
+							<label>Documento</label>
+						</div>
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="password" name="password" id="Loginpassword" required />
+							<label>Contraseña</label>
+						</div>
+						<div class="remember-forgot">
+							<label><input type="checkbox" /> Recordar</label>
+							<a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+						</div>
+						<button type="submit" class="btn">Iniciar Sesión</button>
+						<div class="login-register">
+							<p>
+								¿No tienes una cuenta?
+								<a href="#" class="register-link">Regístrate</a>
+							</p>
+						</div>
+					</form>
+				</div>
+
+				<!-- REGISTRO -->
+				<div class="form-box register">
+					<h2>Regístrate</h2>
+					<form th:action="@{/usuario/save}" method="post" enctype="multipart/form-data" class="scroll-form">
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="text" name="nombres" id="nombres" required />
+							<label>Nombres</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="text" name="apellidos" id="apellidos" required />
+							<label>Apellidos</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="email" name="email" id="email" required />
+							<label>Correo electrónico</label>
+						</div>
+						<br />
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<select name="tipoDoc" id="tipoDoc" required>
+								<option value="">Seleccione</option>
+								<option value="cc">Cédula de ciudadanía</option>
+								<option value="ti">Tarjeta de identidad</option>
+								<option value="ce">Cédula de extranjería</option>
+								<option value="pp">Pasaporte</option>
+							</select>
+							<label>Tipo de documento</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="text" name="documento" id="documento" required />
+							<label>Número de documento</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="text" name="direccion" id="direccion" required />
+							<label>Dirección</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="tel" name="celular" id="celular" required />
+							<label>Teléfono</label>
+						</div>
+
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="password" name="password" required />
+							<label>Contraseña</label>
+						</div>
+						<br>
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="file" name="fotoFile" accept="image/*" />
+							<label>Foto de perfil (opcional)</label>
+						</div>
+
+
+						<div class="remember-forgot">
+							<label><input type="checkbox" /> Acepto los términos y condiciones</label>
+						</div>
+
+						<button type="submit" class="btn">Registro</button>
+
+						<div class="login-register">
+							<p>
+								¿Ya tienes una cuenta?
+								<a href="#" class="login-link">Iniciar Sesión</a>
+							</p>
+						</div>
+					</form>
+				</div>
+
+				<!-- RECUPERAR CONTRASEÑA -->
+				<div class="form-box forgot">
+					<h2>Recuperar contraseña</h2>
+					<form action="#" method="post">
+						<div class="input-box">
+							<span class="icon"></span>
+							<input type="email" name="email" required />
+							<label>Correo electrónico</label>
+						</div>
+						<button type="submit" class="btn">Enviar enlace</button>
+						<div class="login-register">
+							<p>
+								¿Recordaste tu contraseña?
+								<a href="#" class="login-link">Volver al login</a>
+							</p>
+						</div>
+					</form>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- JS -->
+	<script th:src="@{/assets/js/sesion.js}"></script>
+
+	<!-- SweetAlert2 -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+	<!-- Mostrar toast si el registro fue exitoso -->
+	<script th:if="${registroExitoso}">
+		Swal.fire({
+			icon: "success",
+			title: "¡Usuario registrado exitosamente!",
+			showConfirmButton: false,
+			timer: 3000
+		});
+	</script>
+
+	<!-- Mostrar toast si hubo error -->
+	<script th:if="${registroError}">
+		Swal.fire({
+			icon: "error",
+			title: "[[${registroError}]]",
+			showConfirmButton: false,
+			timer: 4000
+		});
+	</script>
+
+	<script>
+		const wrapper = document.querySelector(".wrapper");
+		const loginLink = document.querySelectorAll(".login-link");
+		const registerLink = document.querySelector(".register-link");
+		const forgotLink = document.querySelector(".forgot-link");
+
+		registerLink.addEventListener("click", () => {
+			wrapper.classList.add("active-register");
+			wrapper.classList.remove("active-forgot");
+		});
+
+		loginLink.forEach((link) => {
+			link.addEventListener("click", () => {
+				wrapper.classList.remove("active-register");
+				wrapper.classList.remove("active-forgot");
+			});
+		});
+
+		forgotLink.addEventListener("click", () => {
+			wrapper.classList.add("active-forgot");
+			wrapper.classList.remove("active-register");
+		});
+
+	</script>
+
+</body>
+
+</html>

@@ -1,0 +1,464 @@
+/* =======================================================
+   PANEL ESTUDIANTE - VERSIÓN MEJORADA (Colores Originales)
+   ======================================================== */
+
+:root {
+	--primary-color: #7c3848;
+	--secondary-color: #a73131;
+	--accent-color: #ff4d6d;
+	--success-color: #10b981;
+	--warning-color: #f59e0b;
+	--danger-color: #ef4444;
+	--info-color: #06b6d4;
+	--light-color: #f8fafc;
+	--dark-color: #1e293b;
+	--surface-color: #ffffff;
+	--border-color: #e2e8f0;
+
+	--gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+	--gradient-accent: linear-gradient(135deg, var(--accent-color), #ff708c);
+
+	--shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+	--shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+	--shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.15);
+	--border-radius: 12px;
+	--radius-lg: 20px;
+	--transition: all 0.3s ease;
+}
+
+/* ======================= BASE ======================= */
+body,
+.estudiante-page {
+	font-family: 'Poppins', sans-serif;
+	background: linear-gradient(145deg, #f9fafb, #f1f5f9);
+	color: var(--dark-color);
+	min-height: 100vh;
+}
+
+/* ======================= HEADER ======================= */
+.estudiante-page .header {
+	background: var(--gradient-primary);
+	box-shadow: var(--shadow-lg);
+	color: white;
+}
+
+.estudiante-page .header .navmenu ul li a.active {
+	color: #fff;
+	font-weight: 700;
+	text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* ======================= ENCABEZADO DEL PORTAL DEL ESTUDIANTE ======================= */
+.portal-header {
+	background-color: #8a2533;
+	/* Color institucional vino tinto */
+	color: #fff;
+	padding: 100px 20px;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+	box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.35);
+	isolation: isolate;
+}
+
+/* Capa de iluminación muy sutil */
+.portal-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 50% 20%,
+			rgba(255, 255, 255, 0.08) 0%,
+			transparent 70%);
+	mix-blend-mode: overlay;
+	pointer-events: none;
+}
+
+/* Patrón sutil tipo textura institucional */
+.portal-header::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px);
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+/* Título principal */
+.portal-header h1 {
+	font-size: 3rem;
+	font-weight: 800;
+	color: #ffffff;
+	margin-bottom: 18px;
+	letter-spacing: 0.5px;
+	text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+	animation: fadeInDown 0.8s ease-out;
+}
+
+/* Subtítulo */
+.portal-header p {
+	font-size: 1.15rem;
+	font-weight: 400;
+	color: #f5f5f5;
+	max-width: 800px;
+	margin: 0 auto;
+	line-height: 1.7;
+	opacity: 0.95;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+	animation: fadeInUp 1s ease-out;
+}
+
+/* Animaciones suaves */
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-25px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Botón flotante */
+.config-button {
+	position: fixed;
+	bottom: 25px;
+	right: 25px;
+	width: 55px;
+	height: 55px;
+	border-radius: 50%;
+	background: #701c28;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+	transition: all 0.3s ease;
+	z-index: 10;
+}
+
+.config-button:hover {
+	background: #a53445;
+	transform: rotate(90deg) scale(1.1);
+}
+
+/* ======================= PERFIL DEL ESTUDIANTE ======================= */
+.student-profile {
+	background: #fff;
+	border-radius: 20px;
+	padding: 25px 30px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 25px;
+	margin-bottom: 30px;
+}
+
+/* Contenedor de la foto */
+.student-photo {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	background: linear-gradient(145deg, #b93b4b, #8a2533);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	box-shadow: 0 4px 10px rgba(124, 56, 72, 0.3);
+}
+
+/* Información del estudiante */
+.student-info {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px;
+	flex-grow: 1;
+}
+
+.student-info span {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+	color: #333;
+}
+
+.student-info span i {
+	color: #7c3848;
+}
+
+/* Etiquetas tipo badge */
+.badge {
+	padding: 6px 14px;
+	border-radius: 20px;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.badge-code {
+	background: #7c3848;
+	color: #fff;
+}
+
+.badge-status {
+	background: #d4f4dc;
+	color: #137a3a;
+}
+
+/* Botones */
+.profile-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.btn-edit {
+	background: #222;
+	color: #fff;
+	font-weight: 600;
+	padding: 10px 22px;
+	border-radius: 30px;
+	border: none;
+	transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+	background: #000;
+	transform: scale(1.05);
+}
+
+.btn-report {
+	background: transparent;
+	border: 2px solid #2563eb;
+	color: #2563eb;
+	padding: 9px 20px;
+	border-radius: 12px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.btn-report:hover {
+	background: #2563eb;
+	color: #fff;
+}
+
+
+/* ======================= TABS ======================= */
+/* ======================= TABS (MEJORADOS) ======================= */
+.student-tabs {
+	background: #fff;
+	border-radius: 16px;
+	padding: 18px 25px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 35px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	border: 1px solid #f0f0f0;
+}
+
+.student-tabs .nav-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	color: #333;
+	font-size: 1rem;
+	padding: 10px 20px;
+	border-radius: 12px;
+	background: transparent;
+	border: none;
+	transition: all 0.3s ease;
+	box-shadow: none;
+}
+
+.student-tabs .nav-link i {
+	font-size: 1.2rem;
+	transition: color 0.3s ease;
+	color: #444;
+}
+
+.student-tabs .nav-link:hover {
+	color: var(--primary-color);
+	background: rgba(124, 56, 72, 0.05);
+	transform: translateY(-2px);
+}
+
+.student-tabs .nav-link.active {
+	background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+	color: #fff !important;
+	font-weight: 700;
+	box-shadow: 0 4px 12px rgba(124, 56, 72, 0.25);
+}
+
+.student-tabs .nav-link.active i {
+	color: #fff;
+}
+
+
+/* ======================= CONTENIDO DE TABS ======================= */
+.tab-content {
+	background: #fff;
+	border-radius: var(--radius-lg);
+	padding: 40px;
+	box-shadow: var(--shadow);
+	border: 1px solid var(--border-color);
+	margin-top: 25px;
+}
+
+/* ======================= BOLETINES ======================= */
+.boletines-content {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 25px;
+}
+
+.boletin-card {
+	background: var(--surface-color);
+	border-radius: var(--radius-lg);
+	padding: 30px;
+	box-shadow: var(--shadow);
+	transition: var(--transition);
+	border: 1px solid var(--border-color);
+	position: relative;
+}
+
+.boletin-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 5px;
+	background: var(--gradient-accent);
+	border-top-left-radius: var(--radius-lg);
+	border-top-right-radius: var(--radius-lg);
+}
+
+.boletin-card:hover {
+	transform: translateY(-8px);
+	box-shadow: var(--shadow-lg);
+}
+
+/* ======================= HORARIO ======================= */
+.horario-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.horario-table th {
+	background: var(--gradient-primary);
+	color: white;
+	font-weight: 700;
+	text-align: center;
+	padding: 15px;
+	border: none;
+}
+
+.horario-table td {
+	text-align: center;
+	padding: 15px;
+	border: 1px solid var(--border-color);
+	transition: var(--transition);
+}
+
+.horario-table tr:hover td {
+	background: rgba(124, 56, 72, 0.08);
+}
+
+.hora-cell {
+	background: #f1f5f9;
+	font-weight: 700;
+	color: var(--accent-color);
+	border-right: 4px solid var(--primary-color);
+}
+
+/* ======================= MATERIAS ======================= */
+.materias-content {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+	gap: 25px;
+}
+
+.materia-card {
+	background: var(--surface-color);
+	border-radius: var(--radius-lg);
+	padding: 30px;
+	border: 1px solid var(--border-color);
+	box-shadow: var(--shadow);
+	transition: var(--transition);
+}
+
+.materia-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--shadow-lg);
+}
+
+/* ======================= FOOTER ======================= */
+.footer {
+	background: var(--dark-color);
+	color: #f1f5f9;
+	padding: 40px 0;
+	border-top: 5px solid var(--primary-color);
+	text-align: center;
+	box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.footer h3 {
+	color: #fff;
+	font-weight: 800;
+	font-size: 1.8rem;
+	margin-bottom: 10px;
+}
+
+.footer p {
+	color: #cbd5e1;
+	font-size: 0.9rem;
+}
+
+.footer .social-links a {
+	background: rgba(255, 255, 255, 0.1);
+	color: white;
+	margin: 0 8px;
+	width: 40px;
+	height: 40px;
+	line-height: 40px;
+	border-radius: 50%;
+	transition: var(--transition);
+}
+
+.footer .social-links a:hover {
+	background: var(--accent-color);
+}
+
+/* ======================= ANIMACIONES ======================= */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

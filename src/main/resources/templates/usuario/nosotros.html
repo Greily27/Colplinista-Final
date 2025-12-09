@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<title>ColPlinio Mendoza Neira</title>
+	<meta name="description" content="">
+	<meta name="keywords" content="">
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon">
+	<link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+
+	<!-- Vendor CSS Files -->
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet">
+
+	<!-- Main CSS File -->
+	<link th:href="@{/assets/css/nosotros.css}" rel="stylesheet">
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+
+
+
+	<!-- =======================================================
+  * Template Name: MySchool
+  * Template URL: https://bootstrapmade.com/myschool-bootstrap-school-template/
+  * Updated: Jul 28 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="students-life-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a href="contact.html" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a href="index.html" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<!-- BOTÓN HAMBURGUESA -->
+			<div class="header-right-icons d-flex align-items-center">
+				<button class="boton-hamburguesa d-lg-none" id="menu-btn" type="button">
+					<i class="bi bi-list"></i>
+				</button>
+			</div>
+
+			<!-- OVERLAY -->
+			<div id="navmenu-overlay"></div>
+
+			<!-- MENÚ MÓVIL -->
+			<nav id="navmenu-mobile">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/artes}">Artes</a></li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/contacto}">Contáctenos</a></li>
+					<li><a th:href="@{/usuario/sesion}">Iniciar Sesión</a></li>
+				</ul>
+			</nav>
+
+			<!-- MENÚ WEB PRINCIPAL -->
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/artes}">Artes</a></li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/contacto}">Contáctenos</a></li>
+
+					<!--SI HAY USUARIO LOGUEADO-->
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/perfil}" class="session-link">Perfil</a>
+					</li>
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/usuario/logout}" class="session-link">Cerrar Sesión</a>
+					</li>
+
+					<!-- Si NO hay usuario logueado -->
+					<li th:if="${session.usuarioLogueado == null}">
+						<a th:href="@{/usuario/sesion}" class="session-link">Iniciar Sesión</a>
+					</li>
+				</ul>
+
+				<!-- Línea de neón -->
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+	<!-- End Header -->
+	<main>
+		<div class="page-title">
+			<div class="heading">
+				<div class="container">
+					<div class="row d-flex justify-content-center text-center">
+						<div class="col-lg-8">
+							<h1 class="heading-title fade-in-up">Tradición y Excelencia Educativa</h1>
+							<p class="mb-0 fade-in-up delay-1">
+								Más de 55 años formando líderes con valores cristianos y compromiso social
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<nav class="breadcrumbs">
+				<div class="container">
+					<ol>
+						<li><a th:href="@{/}">Inicio</a></li>
+						<li class="current">Nosotros</li>
+					</ol>
+				</div>
+			</nav>
+		</div>
+
+		<!-- ================= MISIÓN Y VISIÓN ================= -->
+		<section id="mision-vision" class="section py-5">
+			<div class="container">
+				<div class="section-header text-center mb-5">
+					<h2 class="section-title fade-in-up">Misión y Visión</h2>
+					<p class="section-description fade-in-up delay-1">
+						Los pilares fundamentales que guían nuestra labor educativa y proyectan nuestro futuro
+					</p>
+				</div>
+
+				<div class="row g-5">
+					<!-- Misión -->
+					<div class="col-lg-6 fade-in-up">
+						<div class="card mission-vision-card h-100">
+							<div class="card-body text-center p-5">
+								<div class="icon-wrapper mb-4">
+									<i class="bi bi-bullseye display-1" style="color: #8B0000 !important;"></i>
+								</div>
+								<h3 class="card-title text-darkred mb-4">Misión</h3>
+								<p class="card-text lead">
+									Formar integralmente estudiantes competentes, críticos y creativos, fundamentados en
+									valores cristianos y comprometidos con el desarrollo sostenible de su comunidad,
+									mediante
+									procesos pedagógicos innovadores que promuevan la excelencia académica, la
+									convivencia
+									pacífica y el liderazgo transformador.
+								</p>
+								<div class="mission-features mt-4">
+									<div class="feature-item">
+										<i class="bi bi-check-circle-fill text-darkred me-2"></i>
+										<span>Formación integral y valores cristianos</span>
+									</div>
+									<div class="feature-item">
+										<i class="bi bi-check-circle-fill text-darkred me-2"></i>
+										<span>Excelencia académica y pedagógica</span>
+									</div>
+									<div class="feature-item">
+										<i class="bi bi-check-circle-fill text-darkred me-2"></i>
+										<span>Compromiso con el desarrollo sostenible</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Visión -->
+					<div class="col-lg-6 fade-in-up delay-1">
+						<div class="card mission-vision-card h-100">
+							<div class="card-body text-center p-5">
+								<div class="icon-wrapper mb-4">
+									<i class="bi bi-eye display-1" style="color: #8B0000 !important;"></i>
+								</div>
+								<h3 class="card-title text-darkred mb-4">Visión</h3>
+								<p class="card-text lead">
+									Para el año 2025, ser reconocidos como una institución educativa líder en la
+									formación de ciudadanos éticos, innovadores y globalmente competentes, que
+									contribuyan al
+									desarrollo social y cultural de la región, mediante un modelo educativo incluyente,
+									tecnológicamente avanzado y ambientalmente responsable.
+								</p>
+								<div class="vision-goals mt-4">
+									<div class="goal-item">
+										<i class="bi bi-star-fill text-darkred me-2"></i>
+										<span>Liderazgo educativo regional</span>
+									</div>
+									<div class="goal-item">
+										<i class="bi bi-star-fill text-darkred me-2"></i>
+										<span>Innovación tecnológica y pedagógica</span>
+									</div>
+									<div class="goal-item">
+										<i class="bi bi-star-fill text-darkred me-2"></i>
+										<span>Sostenibilidad ambiental y social</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+		</section>
+
+		<!-- ================= HISTORIA MEJORADA ================= -->
+		<section id="historia" class="section py-5 bg-light">
+			<div class="container">
+				<div class="section-header text-center mb-5">
+					<h2 class="section-title fade-in-up">Más de 55 Años de Tradición Educativa</h2>
+					<p class="section-description fade-in-up delay-1">
+						Una herencia de excelencia que comenzó con el sueño de un visionario
+					</p>
+				</div>
+
+				<div class="row align-items-stretch">
+					<!-- Columna del Fundador -->
+					<div class="col-lg-4 mb-4">
+						<div class="founder-card text-center h-100">
+							<div class="founder-image-wrapper mb-4">
+								<div class="founder-image">
+									<img th:src="@{/assets/img/person/fundador.png}"
+										alt="P. Rubén Vicente Ochoa - Fundador" class="img-fluid rounded-3 shadow-lg">
+									<div class founder-badge>
+										<i class="bi bi-award-fill"></i>
+									</div>
+								</div>
+							</div>
+
+							<div class="founder-info">
+								<h3 class="founder-name text-darkred mb-2">P. Rubén Vicente Ochoa</h3>
+								<p class="founder-role text-muted mb-3">Fundador (1910 - 2006)</p>
+
+								<div class="founder-quote bg-white p-4 rounded-3 shadow-sm mb-4">
+									<i class="bi bi-quote text-darkred opacity-25 display-4 d-block mb-3"></i>
+									<blockquote class="mb-0">
+										<em>"Mientras el río corra, los montes hagan sombra y en el cielo haya
+											estrellas,
+											debe durar la memoria del beneficio recibido en la mente del hombre
+											agradecido."</em>
+									</blockquote>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Columna de la Historia -->
+					<div class="col-lg-8">
+						<div class="history-content">
+							<!-- Tarjeta principal de historia -->
+							<div class="history-card bg-white rounded-4 shadow-sm p-4 p-lg-5 mb-4">
+								<div class="history-header mb-4">
+									<div class="history-icon mb-3">
+										<i class="bi bi-building display-4 text-darkred"></i>
+									</div>
+									<h3 class="history-title text-darkred mb-3">El Nacimiento de una Institución</h3>
+								</div>
+
+								<div class="history-text">
+									<p class="lead text-dark fw-semibold mb-4">
+										El Colegio Plinio Mendoza Neira nació del sueño del reverendo padre
+										<strong class="text-darkred">Rubén Vicente Ochoa</strong>, quien dedicó
+										su vida a la educación y formación de jóvenes con valores cristianos.
+									</p>
+
+									<div class="history-paragraphs">
+										<p class="mb-4">
+											Hijo de familia católica, sus padres fueron <strong>Pedro León Ochoa
+												Guerrero</strong>
+											y <strong>Nieves Camargo</strong>. Su padre fue fundador de las escuelas
+											rurales
+											del municipio, donde Rubén fue alumno de la escuela urbana y hoy en día está
+											construida la iglesia catedral.
+										</p>
+
+										<p class="mb-4">
+											Su carrera sacerdotal inició en <strong>1927</strong> estudiando en el
+											colegio
+											Salesiano Maldonado de Tunja; cursó su bachillerato en Chiquinquirá con los
+											Padres Dominicos, luego en Mosquera con los Padres Salesianos, y en
+											<strong>1934</strong> entró al noviciado, donde tomó la sotana. En
+											<strong>1943</strong> fue ordenado sacerdote por Monseñor Julio Caicedo
+											Téllez.
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Mensaje del Fundador destacado -->
+							<div
+								class="founder-message-card bg-darkred text-white rounded-4 p-4 p-lg-5 position-relative overflow-hidden">
+								<div class="position-absolute top-0 end-0 opacity-10">
+									<i class="bi bi-chat-quote display-1"></i>
+								</div>
+
+								<div class="message-header text-center mb-4">
+									<div class="message-icon mb-3">
+										<i class="bi bi-chat-heart display-4"></i>
+									</div>
+									<h4 class="message-title mb-3">Mensaje del Fundador</h4>
+								</div>
+
+								<div class="message-content text-center">
+									<div class="quote-wrapper">
+										<p class="message-text fs-4 fst-italic mb-4">
+											"Deben ser auténticos cristianos y ser gratos con su creador;
+											vivir, crecer y existir para servir a Dios y a la comunidad".
+										</p>
+										<div class="message-author">
+											<strong>P. Rubén Vicente Ochoa</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Línea de tiempo de hitos importantes -->
+				<div class="milestones-section mt-5">
+					<div class="row g-4">
+						<div class="col-md-4">
+							<div class="milestone-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="milestone-icon mb-3">
+									<i class="bi bi-mortarboard-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Formación Sacerdotal</h5>
+								<p class="text-muted mb-0">
+									Inició su camino espiritual en 1927, culminando con su ordenación sacerdotal en
+									1943.
+								</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="milestone-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="milestone-icon mb-3">
+									<i class="bi bi-heart-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Vocación Educativa</h5>
+								<p class="text-muted mb-0">
+									Heredó la pasión por la educación de su padre, fundador de escuelas rurales.
+								</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="milestone-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="milestone-icon mb-3">
+									<i class="bi bi-building-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Legado Perdurable</h5>
+								<p class="text-muted mb-0">
+									Su visión transformó la educación en la región, dejando un legado que perdura.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- ================= MANUAL DE CONVIVENCIA ================= -->
+		<section id="manual-convivencia" class="section py-5 bg-light">
+			<div class="container">
+				<div class="section-header text-center mb-5">
+					<h2 class="section-title fade-in-up">Manual de Convivencia</h2>
+					<p class="section-description fade-in-up delay-1">
+						Normas y principios que regulan la armoniosa convivencia en nuestra comunidad educativa
+					</p>
+				</div>
+
+				<div class="row justify-content-center">
+					<div class="col-lg-10">
+						<!-- Tarjeta principal del documento -->
+						<div class="document-card bg-white rounded-4 shadow-lg overflow-hidden fade-in-up">
+							<div class="row g-0">
+								<!-- Lado izquierdo - Información visual -->
+								<div class="col-lg-5 bg-darkred position-relative">
+									<div
+										class="document-visual p-5 text-white h-100 d-flex flex-column justify-content-center">
+										<div class="text-center mb-4">
+											<div class="document-icon mx-auto mb-3">
+												<i class="bi bi-journal-text display-1"></i>
+											</div>
+											<h3 class="h2 fw-bold">Manual de Convivencia</h3>
+											<p class="mb-0 opacity-90">Colegio Plinio Mendoza Neira</p>
+										</div>
+
+										<div class="document-features mt-4">
+											<div class="feature-item d-flex align-items-center mb-3">
+												<i class="bi bi-check-circle-fill me-3 fs-5"></i>
+												<span>Normas de conducta</span>
+											</div>
+											<div class="feature-item d-flex align-items-center mb-3">
+												<i class="bi bi-check-circle-fill me-3 fs-5"></i>
+												<span>Derechos y deberes</span>
+											</div>
+											<div class="feature-item d-flex align-items-center">
+												<i class="bi bi-check-circle-fill me-3 fs-5"></i>
+												<span>Procedimientos institucionales</span>
+											</div>
+										</div>
+									</div>
+
+									<!-- Elemento decorativo -->
+									<div class="position-absolute bottom-0 end-0 opacity-25">
+										<i class="bi bi-shield-check display-1"></i>
+									</div>
+								</div>
+
+								<!-- Lado derecho - Contenido y acciones -->
+								<div class="col-lg-7">
+									<div class="document-content p-5 h-100 d-flex flex-column justify-content-between">
+										<div>
+											<div class="document-badge mb-4">
+											</div>
+
+											<h4 class="text-darkred mb-4">Guía Completa de Convivencia Escolar</h4>
+
+											<p class="text-muted mb-4 fs-5">
+												Descarga el Manual de Convivencia completo para conocer todos los
+												detalles,
+												procedimientos y protocolos establecidos en nuestra institución.
+											</p>
+
+											<div class="document-stats row text-center mb-4">
+												<div class="col-4">
+													<div class="stat-number text-darkred fw-bold fs-4">2024</div>
+													<div class="stat-label text-muted small">Actualizado</div>
+												</div>
+												<div class="col-4">
+													<div class="stat-number text-darkred fw-bold fs-4">23 MB</div>
+													<div class="stat-label text-muted small">Tamaño</div>
+												</div>
+												<div class="col-4">
+													<div class="stat-number text-darkred fw-bold fs-4">PDF</div>
+													<div class="stat-label text-muted small">Formato</div>
+												</div>
+											</div>
+										</div>
+
+										<!-- Botones de acción -->
+										<div class="document-actions">
+											<div class="row g-3">
+												<div class="col-md-6">
+													<a th:href="@{/assets/documents/manual-convivencia.pdf}"
+														class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center py-3"
+														download>
+														<i class="bi bi-download me-3 fs-5"></i>
+														<div class="text-start">
+															<div class="fw-bold">Descargar PDF</div>
+															<small class="opacity-90">Guardar en dispositivo</small>
+														</div>
+													</a>
+												</div>
+												<div class="col-md-6">
+													<a href="https://es.scribd.com/document/638998920/Untitled#content=query:manual%20de%20convivencia,pageNum:2,indexOnPage:0,bestMatch:false"
+														class="btn btn-outline btn-lg w-100 d-flex align-items-center justify-content-center py-3"
+														target="_blank">
+														<i class="bi bi-eye me-3 fs-5"></i>
+														<div class="text-start">
+															<div class="fw-bold">Ver en línea</div>
+															<small class="opacity-90">Explorar contenido</small>
+														</div>
+													</a>
+												</div>
+											</div>
+
+											<!-- Información adicional -->
+											<div class="document-info text-center mt-4 pt-3 border-top">
+												<small class="text-muted">
+													<i class="bi bi-info-circle me-1"></i>
+													Documento actualizado: Enero 2024 | Formato PDF | Tamaño: 23 MB
+												</small>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Sección de vista previa rápida -->
+						<div class="preview-section mt-5 fade-in-up delay-1">
+							<div class="row g-4">
+								<div class="col-md-4">
+									<div class="preview-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+										<div class="preview-icon mb-3">
+											<i class="bi bi-people-fill text-darkred display-6"></i>
+										</div>
+										<h5 class="text-darkred mb-3">Comunidad</h5>
+										<p class="text-muted mb-0">
+											Normas que promueven la sana convivencia entre estudiantes, docentes y
+											personal administrativo.
+										</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="preview-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+										<div class="preview-icon mb-3">
+											<i class="bi bi-shield-check text-darkred display-6"></i>
+										</div>
+										<h5 class="text-darkred mb-3">Seguridad</h5>
+										<p class="text-muted mb-0">
+											Protocolos de seguridad y procedimientos para garantizar un ambiente
+											educativo protegido.
+										</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="preview-card text-center p-4 rounded-3 bg-white shadow-sm h-100">
+										<div class="preview-icon mb-3">
+											<i class="bi bi-mortarboard text-darkred display-6"></i>
+										</div>
+										<h5 class="text-darkred mb-3">Académico</h5>
+										<p class="text-muted mb-0">
+											Lineamientos académicos y procesos de evaluación que rigen nuestra
+											institución.
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= HIMNO DEL COLEGIO ================= -->
+		<section id="himno-colegio" class="section py-5 bg-light">
+			<div class="container">
+				<div class="section-header text-center mb-5">
+					<h2 class="section-title fade-in-up">Himno del Colegio Plinio Mendoza Neira</h2>
+					<p class="section-description fade-in-up delay-1">
+						Una melodía que representa nuestros valores, tradición y compromiso educativo
+					</p>
+				</div>
+
+				<div class="row align-items-center">
+
+					<!-- Columna izquierda: reproductor y símbolos -->
+					<div class="col-lg-6 mb-4 mb-lg-0 fade-in-up">
+						<div class="himno-player-card bg-primary text-white p-5 rounded shadow-lg">
+							<div class="text-center mb-4 position-relative">
+								<i class="bi bi-music-note-beamed display-4 mb-3"></i>
+								<h4 class="mb-3">Escucha Nuestro Himno</h4>
+								<p class="mb-4">Una composición que inspira y une a toda nuestra comunidad educativa</p>
+							</div>
+
+							<!-- Reproductor de audio -->
+							<div class="audio-player">
+								<audio controls class="audio-custom-player" preload="metadata"
+									th:src="@{/assets/audio/HimnoColPlinio.mp3}" src="/assets/audio/HimnoColPlinio.mp3">
+									Tu navegador no soporta la reproducción de audio.
+								</audio>
+							</div>
+
+							<!-- Información adicional -->
+							<div class="row mt-4 text-center position-relative">
+								<div class="col-4">
+									<i class="bi bi-clock"></i>
+									<small class="d-block">Duración: 4:06</small>
+								</div>
+								<div class="col-4">
+									<i class="bi bi-people"></i>
+									<small class="d-block">Comunidad</small>
+								</div>
+								<div class="col-4">
+									<i class="bi bi-heart"></i>
+									<small class="d-block">Tradición</small>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Columna derecha: letra del himno -->
+					<div class="col-lg-6 fade-in-up delay-1">
+						<div class="himno-letra-card bg-light p-4 rounded shadow">
+							<h4 class="text-center mb-4 text-primary">
+								<i class="bi bi-book"></i> Letra del Himno
+							</h4>
+
+							<!-- Letra organizada en secciones -->
+							<div class="himno-sections">
+
+								<!-- Coro -->
+								<div class="himno-section mb-4">
+									<h6 class="text-primary fw-bold mb-2">
+										<i class="bi bi-music-note"></i> CORO
+									</h6>
+									<div class="himno-text">
+										<p class="mb-2"><em>Adelante alcemos bien la frente<br>
+												Con orgullo, respeto y dignidad<br>
+												Proclamemos por siempre amor sincero<br>
+												Al Colplinio mi colegio nuestro segundo hogar (bis)</em></p>
+									</div>
+								</div>
+
+								<!-- Estrofa I -->
+								<div class="himno-section mb-4">
+									<h6 class="text-success fw-bold mb-2">
+										<i class="bi bi-mortarboard"></i> I
+									</h6>
+									<div class="himno-text">
+										<p class="mb-2"><em>Aquí todos nuestros estudiantes<br>
+												Desarrollan su creatividad<br>
+												Se transforman en líderes críticos<br>
+												Con autonomía, fe y honestidad<br>
+												En las aulas cultivamos las ciencias<br>
+												El deporte, las artes, la vida<br>
+												La amistad aumenta con las letras<br>
+												Y al mundo accedemos con tecnología</em></p>
+									</div>
+								</div>
+
+								<!-- Estrofa II -->
+								<div class="himno-section mb-4">
+									<h6 class="text-info fw-bold mb-2">
+										<i class="bi bi-person-workspace"></i> II
+									</h6>
+									<div class="himno-text">
+										<p class="mb-2"><em>Sus maestros educan y forman<br>
+												Orientan siempre con amor<br>
+												Son ejemplo, ternura y sapiencia<br>
+												Y en cada conciencia, siembran un valor<br>
+												En su diálogo inculcan respeto<br>
+												Fortalecen la paz y el perdón<br>
+												Solo esperan que sus estudiantes<br>
+												Lideren a Toca y a nuestra nación.</em></p>
+									</div>
+								</div>
+
+								<!-- Estrofa III -->
+								<div class="himno-section">
+									<h6 class="text-warning fw-bold mb-2">
+										<i class="bi bi-geo-alt"></i> III
+									</h6>
+									<div class="himno-text">
+										<p class="mb-0"><em>A los niños del campo albergamos<br>
+												En las sedes del sector rural<br>
+												San Antonio, Raiba, Paso Grande<br>
+												La del Centro Arriba y también Cunucá<br>
+												En el Centro está la Policarpa<br>
+												Una escuela de gran tradición<br>
+												Y en la sede central del Colplinio<br>
+												Nuestros bachilleres diseñan la nación.</em></p>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+
+		<div th:replace="~{index :: footer}"></div>
+
+		<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+				class="bi bi-arrow-up-short"></i></a>
+
+		<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+		<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+		<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+		<script th:src="@{/assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+		<script th:src="@{/assets/vendor/glightbox/js/glightbox.min.js}"></script>
+		<script th:src="@{/assets/js/main.js}"></script>
+
+		<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+		<script>
+			// Funcionalidad de la galería de cultura
+			document.addEventListener('DOMContentLoaded', function () {
+				const galleryButtons = document.querySelectorAll('[data-category]');
+				const galleryCategories = document.querySelectorAll('.gallery-category');
+
+				galleryButtons.forEach(button => {
+					button.addEventListener('click', function () {
+						const category = this.getAttribute('data-category');
+
+						// Remover clase active de todos los botones
+						galleryButtons.forEach(btn => btn.classList.remove('active'));
+						// Agregar clase active al botón clickeado
+						this.classList.add('active');
+
+						// Ocultar todas las categorías
+						galleryCategories.forEach(cat => cat.classList.add('d-none'));
+						// Mostrar la categoría seleccionada
+						document.querySelector(`[data-category="${category}"].gallery-category`).classList.remove('d-none');
+					});
+				});
+
+				// Efecto hover para las imágenes de la galería
+				const galleryItems = document.querySelectorAll('.gallery-item');
+				galleryItems.forEach(item => {
+					item.addEventListener('mouseenter', function () {
+						this.querySelector('.gallery-overlay').style.opacity = '1';
+					});
+
+					item.addEventListener('mouseleave', function () {
+						this.querySelector('.gallery-overlay').style.opacity = '0';
+					});
+				});
+
+				// Animaciones al hacer scroll
+				const observerOptions = {
+					threshold: 0.1,
+					rootMargin: '0px 0px -50px 0px'
+				};
+
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('fade-in-up');
+						}
+					});
+				}, observerOptions);
+
+				// Observar elementos con clase de animación
+				document.querySelectorAll('.fade-in-up').forEach(el => {
+					observer.observe(el);
+				});
+			});
+
+			document.addEventListener('DOMContentLoaded', function () {
+				const menuBtn = document.getElementById('menu-btn');
+				const navMenuMobile = document.getElementById('navmenu-mobile');
+				const overlay = document.getElementById('navmenu-overlay');
+
+				if (menuBtn && navMenuMobile && overlay) {
+					menuBtn.addEventListener('click', function () {
+						const isActive = !navMenuMobile.classList.contains('active');
+
+						if (isActive) {
+							navMenuMobile.classList.add('active');
+							overlay.classList.add('active');
+							menuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+							document.body.style.overflow = 'hidden';
+						} else {
+							navMenuMobile.classList.remove('active');
+							overlay.classList.remove('active');
+							menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+							document.body.style.overflow = '';
+						}
+					});
+
+					overlay.addEventListener('click', function () {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					});
+
+					document.querySelectorAll('#navmenu-mobile a').forEach(function (link) {
+						link.addEventListener('click', function () {
+							navMenuMobile.classList.remove('active');
+							overlay.classList.remove('active');
+							menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+							document.body.style.overflow = '';
+						});
+					});
+				}
+			});
+		</script>
+	</main>
+</body>
+
+</html>

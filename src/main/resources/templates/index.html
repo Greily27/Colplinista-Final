@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>ColPlinio Mendoza Neira</title>
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon" />
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect" />
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+	<!-- Vendor CSS Files -->
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet" />
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet" />
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+
+	<!-- Main CSS File -->
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+
+	<!-- =======================================================
+  * Template Name: MySchool
+  * Template URL: https://bootstrapmade.com/myschool-bootstrap-school-template/
+  * Updated: Jul 28 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+
+<body class="index-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a th:href="@{/usuario/contacto}" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a th:href="@{/}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<!-- BOTÓN HAMBURGUESA -->
+			<div class="header-right-icons d-flex align-items-center">
+				<button class="boton-hamburguesa d-lg-none" id="menu-btn" type="button">
+					<i class="bi bi-list"></i>
+				</button>
+			</div>
+
+			<!-- OVERLAY -->
+			<div id="navmenu-overlay"></div>
+
+			<!-- MENÚ MÓVIL -->
+			<nav id="navmenu-mobile">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/artes}">Artes</a></li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/contacto}">Contáctenos</a></li>
+					<li><a th:href="@{/usuario/sesion}">Iniciar Sesión</a></li>
+				</ul>
+			</nav>
+
+			<!-- MENÚ WEB PRINCIPAL -->
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/artes}">Artes</a></li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/contacto}">Contáctenos</a></li>
+
+					<!--SI HAY USUARIO LOGUEADO-->
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/perfil}" class="session-link">Perfil</a>
+					</li>
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/usuario/logout}" class="session-link">Cerrar Sesión</a>
+					</li>
+
+					<!-- Si NO hay usuario logueado -->
+					<li th:if="${session.usuarioLogueado == null}">
+						<a th:href="@{/usuario/sesion}" class="session-link">Iniciar Sesión</a>
+					</li>
+				</ul>
+
+				<!-- Línea de neón -->
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+
+
+	<!-- End Header -->
+	<main class="main">
+		<!-- Hero Section -->
+		<section id="hero" class="hero section">
+			<div class="hero-slider">
+
+				<!-- Primera imagen -->
+				<div class="slider-item slider-active"
+					th:style="'background-image: url(' + @{/assets/img/colegio.png} + ')'">
+					<div class="hero-container">
+						<div class="hero-content">
+							<h1>Institución Educativa Técnica</h1>
+							<h1>PLINIO MENDOZA NEIRA</h1>
+							<div class="cta-buttons">
+								<a th:href="@{/blog}" class="btn-tour">Ver más</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Segunda imagen -->
+				<div class="slider-item"
+					th:style="'background-image: url(' + @{/assets/img/mision_colplinista.png} + ')'">
+					<div class="hero-container">
+						<div class="hero-content">
+							<h1>Nuestra Misión</h1>
+							<h1>Formando líderes del mañana</h1>
+							<div class="cta-buttons">
+								<a th:href="@{/nosotros}" class="btn-tour">Descubre más</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Indicadores -->
+			<div class="slider-indicators">
+				<div class="slider-indicator active" data-slide="0"></div>
+				<div class="slider-indicator" data-slide="1"></div>
+			</div>
+
+			<!-- Contador -->
+			<div class="slide-counter">1 / 2</div>
+		</section>
+		<!-- End Hero Section -->
+
+
+		<!-- ================= SECCIÓN DE MATRÍCULAS ================= -->
+		<section id="matriculas" class="matriculas-section section bg-light">
+			<div class="container">
+				<!-- Encabezado de la sección -->
+				<div class="section-header text-center mb-5">
+					<span class="section-tag">🎓 Inscripciones Abiertas</span>
+					<h2 class="section-title fade-in-up">Matrículas 2025</h2>
+					<p class="section-description fade-in-up delay-1">
+						Forma parte de nuestra familia educativa. Inscripciones abiertas para todos los niveles
+					</p>
+				</div>
+
+				<div class="row align-items-center g-5">
+					<!-- Columna de información -->
+					<div class="col-lg-6">
+						<div class="matriculas-content">
+							<!-- Tarjeta de información principal -->
+							<div class="info-card bg-white rounded-4 shadow-sm p-4 p-lg-5 mb-4">
+								<div class="info-header mb-4">
+									<div class="info-icon mb-3">
+										<i class="bi bi-mortarboard-fill display-4 text-darkred"></i>
+									</div>
+									<h3 class="info-title text-darkred mb-3">¡Bienvenido al Colegio Plinio Mendoza
+										Neira!</h3>
+								</div>
+
+								<div class="info-text">
+									<p class="lead text-dark fw-semibold mb-4">
+										Estamos comprometidos con la formación integral de estudiantes competentes,
+										críticos y creativos, fundamentados en valores cristianos.
+									</p>
+
+									<div class="features-list mb-4">
+										<div class="feature-item d-flex align-items-center mb-3">
+											<i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+											<span>Educación con énfasis técnico del SENA</span>
+										</div>
+										<div class="feature-item d-flex align-items-center mb-3">
+											<i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+											<span>Formación en valores cristianos</span>
+										</div>
+										<div class="feature-item d-flex align-items-center mb-3">
+											<i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+											<span>Compromiso con el desarrollo rural y social</span>
+										</div>
+										<div class="feature-item d-flex align-items-center">
+											<i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+											<span>Instalaciones modernas y adecuadas</span>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Proceso de matrícula -->
+							<div class="process-card bg-darkred text-black rounded-4 p-4">
+								<h4 class="text-center mb-4">📋 Proceso de Matrícula</h4>
+								<div class="process-steps">
+									<div class="process-step d-flex align-items-center mb-3">
+										<div class="step-number bg-white text-darkred rounded-circle d-flex align-items-center justify-content-center me-3"
+											style="width: 40px; height: 40px;">
+											1
+										</div>
+										<span>Documentación requerida</span>
+									</div>
+									<div class="process-step d-flex align-items-center mb-3">
+										<div class="step-number bg-white text-darkred rounded-circle d-flex align-items-center justify-content-center me-3"
+											style="width: 40px; height: 40px;">
+											2
+										</div>
+										<span>Entrevista con coordinación</span>
+									</div>
+									<div class="process-step d-flex align-items-center">
+										<div class="step-number bg-white text-darkred rounded-circle d-flex align-items-center justify-content-center me-3"
+											style="width: 40px; height: 40px;">
+											3
+										</div>
+										<span>Formalización de matrícula</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Columna de imagen y botón -->
+					<div class="col-lg-6">
+						<div class="matriculas-visual text-center">
+							<!-- Imagen principal -->
+							<div class="main-image-container mb-4 position-relative">
+								<img th:src="@{/assets/img/education/students-8.webp}"
+									alt="Estudiantes del Colegio Plinio Mendoza Neira"
+									class="img-fluid rounded-4 shadow-lg">
+								<div
+									class="image-badge bg-warning text-dark rounded-pill px-3 py-2 position-absolute top-0 start-0 m-3">
+									<i class="bi bi-star-fill me-1"></i>
+									Excelencia Educativa
+								</div>
+							</div>
+
+							<!-- Botón de matrícula super llamativo -->
+							<div class="cta-section">
+								<div
+									class="cta-card bg-white rounded-4 shadow-lg p-4 p-lg-5 position-relative overflow-hidden">
+									<div class="position-absolute top-0 end-0 opacity-10">
+										<i class="bi bi-mortarboard display-1"></i>
+									</div>
+
+									<h4 class="text-darkred mb-3">¡No Pierdas Tu Cupo!</h4>
+									<p class="text-muted mb-4">
+										Cupos limitados disponibles para el año escolar 2025.
+										Asegura tu educación de calidad hoy mismo.
+									</p>
+
+									<!-- Botón super llamativo -->
+									<a href="#" class="btn-matriculate" id="btnMatriculate"
+										th:data-logueado="${session.usuarioLogueado != null}">
+										<span class="btn-content">
+											<i class="bi bi-pencil-fill"></i>
+											<span class="btn-text">¡MATRICÚLATE AHORA!</span>
+										</span>
+										<span class="btn-glow"></span>
+									</a>
+
+
+									<div class="cta-info mt-3">
+										<small class="text-muted">
+											<i class="bi bi-clock me-1"></i>
+											Proceso rápido y sencillo
+										</small>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Información adicional -->
+				<div class="additional-info mt-5">
+					<div class="row g-4">
+						<div class="col-md-4">
+							<div class="info-box text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="info-icon mb-3">
+									<i class="bi bi-telephone-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Información</h5>
+								<p class="text-muted mb-0">
+									Llámanos al <strong>311 2518 (1)</strong> para resolver todas tus dudas sobre el
+									proceso de matrícula.
+								</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="info-box text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="info-icon mb-3">
+									<i class="bi bi-calendar-check-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Horarios</h5>
+								<p class="text-muted mb-0">
+									Atención de lunes a viernes de 7:00 AM a 4:00 PM en nuestra sede principal.
+								</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="info-box text-center p-4 rounded-3 bg-white shadow-sm h-100">
+								<div class="info-icon mb-3">
+									<i class="bi bi-geo-alt-fill text-darkred display-6"></i>
+								</div>
+								<h5 class="text-darkred mb-3">Ubicación</h5>
+								<p class="text-muted mb-0">
+									Vereda Plinio Mendoza, Toca, Boyacá. Ven y conoce nuestras instalaciones.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<style>
+			/* Estilos específicos para la sección de matrículas */
+			.matriculas-section {
+				padding: 80px 0;
+			}
+
+			.info-card {
+				border: 1px solid rgba(139, 0, 0, 0.1);
+				transition: all 0.3s ease;
+				color: black;
+			}
+
+			.info-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1) !important;
+			}
+
+			.info-icon {
+				width: 80px;
+				height: 80px;
+				background: var(--pale-red);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0 auto;
+			}
+
+			.features-list .feature-item {
+				padding: 8px 0;
+			}
+
+			.process-card {
+				box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
+			}
+
+			.main-image-container {
+				position: relative;
+			}
+
+			.image-badge {
+				font-weight: 600;
+				box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+			}
+
+			.cta-card {
+				border: 2px solid var(--dark-red);
+				transition: all 0.3s ease;
+			}
+
+			.cta-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15) !important;
+			}
+
+			/* Botón super llamativo */
+			.btn-matriculate {
+				display: inline-block;
+				background: linear-gradient(135deg, var(--dark-red), var(--light-red));
+				color: rgb(0, 0, 0);
+				text-decoration: none;
+				padding: 20px 40px;
+				border-radius: 50px;
+				font-weight: 700;
+				font-size: 1.3rem;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+				position: relative;
+				overflow: hidden;
+				transition: all 0.4s ease;
+				box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4);
+				border: none;
+			}
+
+			.btn-matriculate:hover {
+				transform: translateY(-3px) scale(1.05);
+				box-shadow: 0 15px 40px rgba(139, 0, 0, 0.6);
+				color: rgb(128, 0, 0);
+			}
+
+			.btn-content {
+				position: relative;
+				z-index: 2;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+
+			.btn-glow {
+				position: absolute;
+				top: 0;
+				left: -100%;
+				width: 100%;
+				height: 100%;
+				background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+				transition: left 0.5s ease;
+			}
+
+			.btn-matriculate:hover .btn-glow {
+				left: 100%;
+			}
+
+			.info-box {
+				transition: all 0.3s ease;
+				border: 1px solid rgba(139, 0, 0, 0.1);
+			}
+
+			.info-box:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+				border-color: var(--dark-red);
+			}
+
+			/* Animaciones */
+			@keyframes pulse {
+				0% {
+					transform: scale(1);
+				}
+
+				50% {
+					transform: scale(1.05);
+				}
+
+				100% {
+					transform: scale(1);
+				}
+			}
+
+			.btn-matriculate {
+				animation: pulse 2s infinite;
+			}
+
+			/* Responsive */
+			@media (max-width: 991.98px) {
+				.matriculas-content {
+					margin-bottom: 30px;
+				}
+
+				.btn-matriculate {
+					padding: 18px 35px;
+					font-size: 1.2rem;
+				}
+			}
+
+			@media (max-width: 767.98px) {
+				.btn-matriculate {
+					padding: 16px 30px;
+					font-size: 1.1rem;
+				}
+
+				.info-card,
+				.cta-card {
+					padding: 25px !important;
+				}
+
+				.btn-content {
+					flex-direction: column;
+					gap: 5px;
+				}
+			}
+
+			@media (max-width: 480px) {
+				.btn-matriculate {
+					padding: 14px 25px;
+					font-size: 1rem;
+				}
+
+				.image-badge {
+					font-size: 0.8rem;
+					padding: 6px 12px;
+				}
+			}
+		</style>
+		<!--FOOTER-->
+		<footer th:fragment="footer" id="footer" class="footer-16 footer position-relative dark-background">
+			<div class="container">
+				<div class="footer-main">
+					<div class="row align-items-start">
+						<div class="col-lg-5">
+							<div class="brand-section">
+								<a th:href="@{/}" class="logo d-flex align-items-center mb-4">
+									<span class="sitename">IET Plinio Mendoza Neira</span>
+								</a>
+								<p class="brand-description">
+									Formando jóvenes competentes y éticos con énfasis en educación técnica,
+									comprometidos con el desarrollo rural y social de Toca.
+								</p>
+
+								<div class="contact-info mt-5">
+									<div class="contact-item">
+										<i class="bi bi-geo-alt"></i>
+										<span>Sede Principal: Vereda Plinio Mendoza, Toca, Boyacá.</span>
+									</div>
+									<div class="contact-item">
+										<i class="bi bi-telephone"></i>
+										<span>311 2518101</span>
+									</div>
+									<div class="contact-item">
+										<i class="bi bi-envelope"></i>
+										<span>tocapliniomendoza@sedboyaca.gov.co</span>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-lg-7">
+							<div class="footer-nav-wrapper">
+								<div class="row">
+									<div class="col-6 col-lg-3">
+										<div class="nav-column">
+											<h6>El Colegio</h6>
+											<nav class="footer-nav">
+												<a href="#">Misión y Visión</a>
+												<a href="#">PEI</a>
+												<a href="#">Manual de Convivencia</a>
+												<a href="#">Directivos</a>
+												<a href="#">Instalaciones</a>
+											</nav>
+										</div>
+									</div>
+
+									<div class="col-6 col-lg-3">
+										<div class="nav-column">
+											<h6>Académico</h6>
+											<nav class="footer-nav">
+												<a href="#">Matrículas</a>
+												<a href="#">Planes de Estudio</a>
+												<a href="#">Proyectos Técnicos</a>
+												<a href="#">Horarios</a>
+												<a href="#">Biblioteca</a>
+											</nav>
+										</div>
+									</div>
+
+									<div class="col-6 col-lg-3">
+										<div class="nav-column">
+											<h6>Comunidad</h6>
+											<nav class="footer-nav">
+												<a href="#">Ruta de Sedes</a>
+												<a href="#">Padres de Familia</a>
+												<a href="#">Egresados</a>
+												<a href="#">Noticias y Eventos</a>
+												<a href="#">Blog Educativo</a>
+											</nav>
+										</div>
+									</div>
+
+									<div class="col-6 col-lg-3">
+										<div class="nav-column">
+											<h6>Contacto</h6>
+											<nav class="footer-nav">
+												<a href="#">Teléfonos</a>
+												<a href="#">Ubicación de Sedes</a>
+												<a href="#">Preguntas Frecuentes</a>
+												<a href="#">PQRS</a>
+												<a href="#">Trabaja con Nosotros</a>
+											</nav>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="footer-social">
+					<div class="row align-items-center">
+						<div class="col-lg-6">
+							<div class="newsletter-section">
+								<h5>Mantente Informado</h5>
+								<p>
+									Suscríbete para recibir noticias, circulares y fechas importantes directamente en tu
+									correo.
+								</p>
+							</div>
+						</div>
+
+						<div class="col-lg-6">
+							<div class="social-section">
+								<div class="social-links">
+									<a href="https://www.facebook.com/share/17741rkw4D/?mibextid=wwXIfr"
+										aria-label="Facebook" class="social-link" target="_blank">
+										<i class="bi bi-facebook"></i>
+										<span>Facebook</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<div class="container">
+					<div class="bottom-content">
+						<div class="row align-items-center">
+							<div class="col-lg-6">
+								<div class="copyright">
+									<p>
+										© <span class="sitename">IET Plinio Mendoza Neira</span>. Todos los derechos
+										reservados.
+									</p>
+								</div>
+							</div>
+
+							<div class="col-lg-6">
+								<div class="legal-links">
+									<a href="#">Política de Privacidad</a>
+									<a href="#">Términos y Condiciones</a>
+									<div class="credits">
+										Diseñado con el tema de
+										<a href="https://bootstrapmade.com/">BootstrapMade</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<!--==================END FOOTER=====================-->
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				const btn = document.getElementById("btnMatriculate");
+
+				if (!btn) return;
+
+				btn.addEventListener("click", function (e) {
+					e.preventDefault();
+
+					const logueado = btn.getAttribute("data-logueado") === "true";
+
+					if (!logueado) {
+
+						Swal.fire({
+							title: '⚠️ Acceso restringido',
+							text: 'Debes iniciar sesión para realizar la matrícula.',
+							icon: 'warning',
+							confirmButtonText: 'Iniciar sesión',
+							showCancelButton: true,
+							cancelButtonText: 'Cancelar',
+							background: '#fff',
+							confirmButtonColor: '#8B0000',
+							cancelButtonColor: '#555',
+							customClass: {
+								popup: 'animate__animated animate__fadeInDown'
+							}
+						}).then((result) => {
+							if (result.isConfirmed) {
+								window.location.href = "/usuario/sesion";
+							}
+						});
+
+					} else {
+						// Si está logueado, lo envía al formulario de matrícula
+						window.location.href = "/matricula";
+					}
+				});
+			});
+
+			/* ============================================
+			   VARIABLES DE CONTROL
+			============================================ */
+			let pagoRealizado = false;
+			let selectedFilesNuevo = [];
+			let selectedFilesAntiguo = [];
+
+			/* ============================================
+			   FUNCIÓN PARA CAMBIAR ENTRE NUEVO Y ANTIGUO
+			============================================ */
+			function toggleTipoEstudiante() {
+				const switchTipo = document.getElementById("switchTipoEstudiante");
+				const listaNuevo = document.getElementById("listaNuevo");
+				const listaAntiguo = document.getElementById("listaAntiguo");
+				const formularioNuevo = document.getElementById("formularioCargaNuevo");
+				const formularioAntiguo = document.getElementById("formularioCargaAntiguo");
+
+				if (switchTipo.checked) {
+					// Estudiante Antiguo
+					listaNuevo.classList.add("d-none");
+					listaAntiguo.classList.remove("d-none");
+					formularioNuevo.classList.add("d-none");
+					formularioAntiguo.classList.remove("d-none");
+				} else {
+					// Estudiante Nuevo
+					listaNuevo.classList.remove("d-none");
+					listaAntiguo.classList.add("d-none");
+					formularioNuevo.classList.remove("d-none");
+					formularioAntiguo.classList.add("d-none");
+				}
+
+				validarHabilitarPago();
+			}
+
+			/* ============================================
+			   PROCESAR PAGO
+			============================================ */
+			function procesarPago() {
+				// Simulación de pago exitoso
+				pagoRealizado = true;
+
+				document.getElementById("pagoStatus").innerHTML = `
+					<div class="alert alert-success mt-3">
+						<i class="bi bi-check-circle-fill me-2"></i>
+						Pago realizado correctamente.
+					</div>`;
+
+				alert("✅ Pago procesado exitosamente");
+			}
+
+			/* ============================================
+			   ACTIVAR BOTÓN DE PAGO SOLO SI HAY ARCHIVOS
+			============================================ */
+			function validarHabilitarPago() {
+				const btn = document.getElementById("btnPagar");
+				const switchTipo = document.getElementById("switchTipoEstudiante");
+
+				let hayArchivos = false;
+
+				if (switchTipo.checked) {
+					// Estudiante Antiguo
+					hayArchivos = selectedFilesAntiguo.length > 0;
+				} else {
+					// Estudiante Nuevo
+					hayArchivos = selectedFilesNuevo.length > 0;
+				}
+
+				btn.disabled = !hayArchivos;
+			}
+
+			/* ============================================
+			   PREVENIR ENVÍO SIN PAGO
+			============================================ */
+			function enviarFormulario() {
+				if (!pagoRealizado) {
+					alert("⚠️ Debe realizar el pago antes de enviar la matrícula.");
+					return;
+				}
+
+				document.getElementById("matriculaForm").submit();
+			}
+
+			/* ============================================
+			   INICIALIZACIÓN
+			============================================ */
+			document.addEventListener("DOMContentLoaded", function () {
+				// Configurar el switch
+				const switchTipo = document.getElementById("switchTipoEstudiante");
+				switchTipo.addEventListener("change", toggleTipoEstudiante);
+
+				// Inicializar el estado
+				toggleTipoEstudiante();
+
+				const fileListAntiguo = document.getElementById("fileListAntiguo");
+				const fileListNuevo = document.getElementById("fileListNuevo");
+				const dropZoneAntiguo = document.getElementById('dropZoneAntiguo');
+				const fileInputAntiguo = document.getElementById('fileInputAntiguo');
+				const dropZoneNuevo = document.getElementById('dropZoneNuevo');
+				const fileInputNuevo = document.getElementById('fileInputNuevo');
+				const selectEliminarAntiguo = document.getElementById("selectEliminarAntiguo");
+				const selectEliminarNuevo = document.getElementById("selectEliminarNuevo");
+
+				/* ============================================
+				   RENDERIZAR LISTA DE ARCHIVOS
+				============================================= */
+				function renderFileList(fileListElement, lista) {
+					fileListElement.innerHTML = lista.map((f, index) => `
+						<div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+							<div>
+								<i class="bi bi-file-earmark-pdf text-danger"></i>
+								${f.name} — ${(f.size / 1024 / 1024).toFixed(2)} MB
+							</div>
+							<button class="btn btn-sm btn-outline-danger"
+									onclick="eliminarArchivo(${index}, '${fileListElement.id}')">
+								<i class="bi bi-x-circle"></i>
+							</button>
+						</div>
+					`).join('');
+				}
+
+				/* ============================================
+				   SELECT PARA ELIMINAR ARCHIVOS
+				============================================= */
+				function actualizarSelectEliminar(tipo) {
+					let select, lista;
+
+					if (tipo === "NUEVO") {
+						select = selectEliminarNuevo;
+						lista = selectedFilesNuevo;
+					} else {
+						select = selectEliminarAntiguo;
+						lista = selectedFilesAntiguo;
+					}
+
+					select.innerHTML = `<option value="">-- Seleccionar archivo a eliminar --</option>`;
+
+					lista.forEach((f, i) => {
+						select.innerHTML += `<option value="${i}">${f.name}</option>`;
+					});
+
+					select.classList.toggle("d-none", lista.length === 0);
+				}
+
+				window.eliminarDesdeSelect = function (tipo) {
+					let select, lista;
+
+					if (tipo === "NUEVO") {
+						select = selectEliminarNuevo;
+						lista = selectedFilesNuevo;
+					} else {
+						select = selectEliminarAntiguo;
+						lista = selectedFilesAntiguo;
+					}
+
+					const index = select.value;
+					if (index === "") return;
+
+					lista.splice(index, 1);
+
+					if (tipo === "NUEVO") {
+						renderFileList(fileListNuevo, lista);
+					} else {
+						renderFileList(fileListAntiguo, lista);
+					}
+
+					actualizarSelectEliminar(tipo);
+					validarHabilitarPago();
+				}
+
+				/* ============================================
+				   ELIMINAR CON BOTÓN ❌
+				============================================= */
+				window.eliminarArchivo = function (index, listaId) {
+					if (listaId === "fileListNuevo") {
+						selectedFilesNuevo.splice(index, 1);
+						renderFileList(fileListNuevo, selectedFilesNuevo);
+						actualizarSelectEliminar("NUEVO");
+					} else {
+						selectedFilesAntiguo.splice(index, 1);
+						renderFileList(fileListAntiguo, selectedFilesAntiguo);
+						actualizarSelectEliminar("ANTIGUO");
+					}
+
+					validarHabilitarPago();
+				};
+
+				/* ============================================
+				   VALIDACIÓN Y AÑADIR ARCHIVOS
+				============================================= */
+				function validarArchivos(files) {
+					const validFiles = [];
+
+					for (let f of files) {
+						if (!f.name.toLowerCase().endsWith(".pdf")) {
+							alert("⚠ Solo se permiten archivos PDF.");
+							continue;
+						}
+						if (f.size > 5 * 1024 * 1024) {
+							alert(`⚠ El archivo ${f.name} supera los 5 MB.`);
+							continue;
+						}
+						validFiles.push(f);
+					}
+
+					return validFiles;
+				}
+
+				function handleFiles(files, fileListElement) {
+					const validFiles = validarArchivos(files);
+
+					if (fileListElement.id === "fileListNuevo") {
+						selectedFilesNuevo = [...selectedFilesNuevo, ...validFiles];
+						renderFileList(fileListElement, selectedFilesNuevo);
+						actualizarSelectEliminar("NUEVO");
+					} else {
+						selectedFilesAntiguo = [...selectedFilesAntiguo, ...validFiles];
+						renderFileList(fileListElement, selectedFilesAntiguo);
+						actualizarSelectEliminar("ANTIGUO");
+					}
+
+					validarHabilitarPago();
+				}
+
+				/* ============================================
+				   EVENTOS DRAG & DROP
+				============================================= */
+				function setupFileUploadEvents(dropZone, fileInput, fileList) {
+					dropZone.addEventListener('click', () => fileInput.click());
+					dropZone.addEventListener('dragover', (e) => {
+						e.preventDefault();
+						dropZone.style.background = '#e3f2fd';
+					});
+					dropZone.addEventListener('dragleave', () => {
+						dropZone.style.background = '';
+					});
+					dropZone.addEventListener('drop', (e) => {
+						e.preventDefault();
+						dropZone.style.background = '';
+						handleFiles(e.dataTransfer.files, fileList);
+					});
+					fileInput.addEventListener('change', (e) => handleFiles(e.target.files, fileList));
+				}
+
+				setupFileUploadEvents(dropZoneAntiguo, fileInputAntiguo, fileListAntiguo);
+				setupFileUploadEvents(dropZoneNuevo, fileInputNuevo, fileListNuevo);
+			});
+		</script>
+
+
+		<!-- Scroll Top -->
+		<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+				class="bi bi-arrow-up-short"></i></a>
+
+
+		<!-- Vendor JS Files -->
+		<script th:src="@{assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+		<script th:src="@{assets/vendor/php-email-form/validate.js}"></script>
+		<script th:src="@{assets/vendor/swiper/swiper-bundle.min.js}"></script>
+		<script th:src="@{assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+		<script th:src="@{assets/vendor/glightbox/js/glightbox.min.js}"></script>
+
+
+		<!-- Main JS File -->
+		<script th:src="@{assets/js/main.js}"></script>
+		<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+		<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>-->
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<title>Portal del Docente - COLPLINISTA</title>
+	<meta name="description" content="Portal del docente - Institución Educativa Técnica Plinio Mendoza Neira">
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon">
+	<link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+		rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+
+	<!-- Vendor CSS Files -->
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+
+	<!-- Main CSS Files -->
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet">
+	<link th:href="@{/assets/css/docente.css}" rel="stylesheet">
+</head>
+
+<body class="docente-page">
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a href="contact.html" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+	<!-- Header -->
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a th:href="@{/}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo">
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/home}">Inicio</a></li>
+					<li>
+						<a data-bs-target="#perfilPanel" data-bs-toggle="offcanvas" href="#">
+							Mi perfil
+						</a>
+					</li>
+					<li><a th:href="@{/usuario/logout}" id="logoutBtn">Cerrar Sesión</a></li>
+				</ul>
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+
+	<div class="offcanvas offcanvas-end perfil-offcanvas" id="perfilPanel" tabindex="-1">
+		<!-- HEADER -->
+		<div class="perfil-header">
+			<h4 class="m-0">
+				<i class="bi bi-person-circle me-2">
+				</i>
+				Mi Perfil
+			</h4>
+			<button class="btn-close" data-bs-dismiss="offcanvas">
+			</button>
+		</div>
+		<!-- BODY (scrollable) -->
+		<div class="perfil-body">
+			<div id="perfil-view">
+				<img class="perfil-avatar"
+					th:src="@{|/images/${usuario.foto != null ? usuario.foto : 'default.jpg'}|}" />
+				<h3 class="perfil-nombre" th:text="${usuario.nombres + ' ' + usuario.apellidos}">
+				</h3>
+				<div class="perfil-divider">
+				</div>
+				<!-- DOCUMENTO -->
+				<div class="perfil-item">
+					<i class="bi bi-credit-card perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Documento
+						</div>
+						<div th:text="${usuario.documento}">
+						</div>
+					</div>
+				</div>
+				<!-- EMAIL -->
+				<div class="perfil-item">
+					<i class="bi bi-envelope perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Email
+						</div>
+						<div th:text="${usuario.email}">
+						</div>
+					</div>
+				</div>
+				<!-- CELULAR -->
+				<div class="perfil-item">
+					<i class="bi bi-phone perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Celular
+						</div>
+						<div th:text="${usuario.celular}">
+						</div>
+					</div>
+				</div>
+				<!-- DIRECCIÓN -->
+				<div class="perfil-item">
+					<i class="bi bi-geo-alt perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Dirección
+						</div>
+						<div th:text="${usuario.direccion}">
+						</div>
+					</div>
+				</div>
+				<!-- ROL -->
+				<div class="perfil-item">
+					<i class="bi bi-shield-lock perfil-icon">
+					</i>
+					<div>
+						<div class="perfil-label">
+							Rol
+						</div>
+						<div th:text="${usuario.rol.tipoRol}">
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- ========================================================= -->
+			<!-- MODO EDICIÓN OCULTO POR DEFECTO -->
+			<!-- ========================================================= -->
+			<div id="perfil-edit" style="display:none;">
+				<form enctype="multipart/form-data" id="perfilForm" method="post"
+					th:action="@{'/docente/actualizar-perfil/' + ${usuario.idUsuario}}">
+					<!-- FOTO -->
+					<div class="text-center mb-3">
+						<img class="perfil-avatar" id="previewFoto"
+							th:src="@{|/images/${usuario.foto != null ? usuario.foto : 'default.jpg'}|}" />
+					</div>
+					<div class="mb-3">
+						<label class="form-label">
+							Cambiar foto
+						</label>
+						<input accept="image/*" class="form-control" name="file" onchange="previewImage(event)"
+							type="file" />
+					</div>
+					<!-- NOMBRE -->
+					<div class="mb-3">
+						<label class="form-label">
+							Nombres
+						</label>
+						<input class="form-control" name="nombres" th:value="${usuario.nombres}" type="text" />
+					</div>
+					<!-- APELLIDOS -->
+					<div class="mb-3">
+						<label class="form-label">
+							Apellidos
+						</label>
+						<input class="form-control" name="apellidos" th:value="${usuario.apellidos}" type="text" />
+					</div>
+					<!-- EMAIL -->
+					<div class="mb-3">
+						<label class="form-label">
+							Email
+						</label>
+						<input class="form-control" name="email" th:value="${usuario.email}" type="email" />
+					</div>
+					<!-- CELULAR -->
+					<div class="mb-3">
+						<label class="form-label">
+							Celular
+						</label>
+						<input class="form-control" name="celular" th:value="${usuario.celular}" type="text" />
+					</div>
+					<!-- DIRECCIÓN -->
+					<div class="mb-3">
+						<label class="form-label">
+							Dirección
+						</label>
+						<input class="form-control" name="direccion" th:value="${usuario.direccion}" type="text" />
+					</div>
+					<button class="btn-guardar">
+						Guardar cambios
+					</button>
+				</form>
+			</div>
+		</div>
+		<!-- FOOTER FIJO -->
+		<div class="perfil-footer">
+			<button class="btn-editar-perfil" id="btnEditar">
+				<i class="bi bi-pencil-square me-2">
+				</i>
+				Editar mi información
+			</button>
+			<button class="btn-editar-perfil" id="btnCancelar" style="background:#ccc; display:none;">
+				Cancelar
+			</button>
+		</div>
+	</div>
+
+	<main class="main">
+		<!-- Page Title -->
+		<div class="page-title1">
+			<div class="heading">
+				<div class="container-fluid">
+					<div class="row d-flex justify-content-center text-center">
+						<div class="col-lg-8">
+							<h1 class="heading-title">Portal del Docente</h1>
+							<p class="mb-0"><strong> de gestión académica para docentes</strong></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<hr class="hr-full-page-final">
+
+		<!-- Teacher Dashboard -->
+		<section id="teacher-dashboard" class="teacher-dashboard section">
+			<div class="container">
+				<div class="row mb-5 stats-row">
+
+					<!-- Estudiantes -->
+					<div class="col-md-4">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-people-fill"></i>
+							</div>
+							<div class="stat-info">
+								<h3 th:text="${totalEstudiantes}">0</h3>
+								<p>Estudiantes</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="bi bi-building"></i>
+							</div>
+							<div class="stat-info">
+								<h3 th:text="${totalCursos}">0</h3>
+								<p>Cursos</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Navigation Tabs -->
+				<div class="row">
+					<div class="col-12">
+						<ul class="nav nav-tabs teacher-tabs" id="teacherTabs" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="observador-tab" data-bs-toggle="tab"
+									data-bs-target="#observador" type="button" role="tab">
+									<i class="bi bi-journal-plus"></i> Observador
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="asistencia-tab" data-bs-toggle="tab"
+									data-bs-target="#asistencia" type="button" role="tab">
+									<i class="bi bi-clipboard-check"></i> Asistencia
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="notas-tab" data-bs-toggle="tab" data-bs-target="#notas"
+									type="button" role="tab">
+									<i class="bi bi-file-earmark-text"></i> Notas
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="evaluaciones-tab" data-bs-toggle="tab"
+									data-bs-target="#evaluaciones" type="button" role="tab">
+									<i class="bi bi-clipboard-data"></i> Evaluaciones
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="horario-tab" data-bs-toggle="tab" data-bs-target="#horario"
+									type="button" role="tab">
+									<i class="bi bi-calendar-week"></i> Horario
+								</button>
+							</li>
+						</ul>
+
+						<div class="tab-content" id="teacherTabsContent">
+							<!-- Observador Tab -->
+							<!-- Observador Tab -->
+							<div class="tab-pane fade show active" id="observador" role="tabpanel">
+
+								<div class="tab-header">
+									<h3>Anotaciones al Observador</h3>
+									<br>
+								</div>
+
+								<br>
+
+								<!-- ======================================== -->
+								<!-- NUEVO BUSCADOR DE ESTUDIANTES POR CURSO -->
+								<!-- ======================================== -->
+								<div class="card p-3 mb-4 shadow-sm">
+
+									<h5 class="mb-3"><i class="bi bi-search"></i> Buscar Estudiantes</h5>
+
+									<div class="row g-3">
+
+										<!-- Seleccionar Curso -->
+										<div class="col-md-4">
+											<label class="form-label">Curso</label>
+											<select id="buscarCurso" class="form-select"
+												onchange="cargarListaEstudiantes()">
+												<option value="">Seleccione un curso</option>
+												<option th:each="c : ${cursosList}" th:value="${c.idCurso}"
+													th:text="${c.nombreDelCurso}">
+												</option>
+											</select>
+										</div>
+
+										<!-- Texto de búsqueda -->
+										<div class="col-md-8">
+											<label class="form-label">Buscar por nombre o documento</label>
+											<input type="text" id="buscarTexto" class="form-control"
+												placeholder="Ej: Juan, Pérez, 101234567"
+												onkeyup="filtrarListaEstudiantes()">
+										</div>
+									</div>
+
+									<!-- Resultados -->
+									<div id="resultadoEstudiantesCurso" class="list-group mt-3"
+										style="max-height: 250px; overflow-y: auto;">
+									</div>
+								</div>
+
+								<!-- ======================================== -->
+								<!-- LISTA DE OBSERVACIONES EXISTENTES -->
+								<!-- ======================================== -->
+								<div class="observador-list">
+
+									<div class="observador-item" th:each="obs : ${observaciones}">
+
+										<div class="observador-header">
+
+											<!-- Nombre y curso -->
+											<div class="student-info">
+												<h5
+													th:text="${obs.estudiante.nombres + ' ' + obs.estudiante.apellidos}">
+												</h5>
+												<span class="curso-badge" th:text="${obs.curso.nombreDelCurso}"></span>
+											</div>
+
+											<div class="anotacion-meta">
+												<span class="fecha" th:text="${obs.fecha}"></span>
+
+												<span class="tipo-badge" th:classappend="${obs.categoria.toLowerCase()}"
+													th:text="${obs.categoria}">
+												</span>
+
+												<!-- Botón Editar -->
+												<button class="btn btn-sm btn-outline-secondary"
+													th:onclick="'cargarObservacion(' + ${obs.idObservador} + ')'">
+													<i class="bi bi-pencil"></i>
+												</button>
+
+												<!-- Botón Eliminar -->
+												<button class="btn btn-sm btn-outline-danger"
+													th:onclick="'eliminarObservacion(' + ${obs.idObservador} + ')'">
+													<i class="bi bi-trash"></i>
+												</button>
+
+											</div>
+										</div>
+
+										<div class="observador-content">
+											<p th:text="${obs.descripcion}"></p>
+										</div>
+
+									</div>
+								</div>
+
+							</div>
+
+							<!-- Asistencia Tab -->
+							<div class="tab-pane fade" id="asistencia" role="tabpanel">
+								<div class="tab-header d-flex justify-content-between align-items-center mb-3">
+									<h3 class="fw-bold text-dark">Control de Asistencia</h3>
+									<div class="date-selector d-flex gap-2">
+										<input type="date" class="form-control" id="fechaAsistencia" value="2025-10-06">
+										<select class="form-select" id="cursoAsistencia">
+											<option value="">Seleccionar curso</option>
+											<option th:each="c : ${cursosList}" th:value="${c.idCurso}"
+												th:text="${c.nombreDelCurso}"></option>
+										</select>
+										<select class="form-select" id="materiaAsistencia">
+											<option value="">Seleccionar materia</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="asistencia-content">
+									<div class="table-responsive">
+										<table class="table table-bordered table-hover align-middle asistencia-table">
+											<thead class="table-header text-white">
+												<tr>
+													<th>Estudiante</th>
+													<th>Documento</th>
+													<th>Estado</th>
+													<th>Observaciones</th>
+													<th>Acciones</th>
+												</tr>
+											</thead>
+											<tbody id="tablaAsistencia">
+
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- Notas Tab -->
+							<div class="tab-pane fade" id="notas" role="tabpanel">
+								<div class="tab-header">
+									<h3>Gestión de Notas</h3>
+									<br>
+									<button class="btn btn-vino-tinto" data-bs-toggle="modal"
+										data-bs-target="#addNotaModal">
+										<i class="bi bi-plus-circle"></i> Cargar Notas
+									</button>
+								</div>
+								<br>
+								<div class="notas-filters mb-4">
+									<div class="row">
+										<div class="col-md-3">
+											<select class="form-select" id="cursoNotas">
+												<option value="">Seleccionar curso</option>
+												<option value="9A">9° A</option>
+												<option value="10B">10° B</option>
+												<option value="11A">11° A</option>
+											</select>
+										</div>
+										<div class="col-md-3">
+											<select class="form-select" id="periodoNotas">
+												<option value="">Seleccionar período</option>
+												<option value="1">Primer Período</option>
+												<option value="2">Segundo Período</option>
+												<option value="3">Tercer Período</option>
+												<option value="4">Cuarto Período</option>
+											</select>
+										</div>
+										<div class="col-md-3">
+											<select class="form-select" id="tipoNota">
+												<option value="">Tipo de evaluación</option>
+												<option value="quiz">Quiz</option>
+												<option value="parcial">Parcial</option>
+												<option value="proyecto">Proyecto</option>
+												<option value="taller">Taller</option>
+											</select>
+										</div>
+										<div class="col-md-3">
+											<button class="btn btn-outline-filtrar w-100" onclick="filtrarNotas()">
+												<i class="bi bi-funnel"></i> Filtrar
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<div class="notas-content">
+									<div class="table-responsive">
+										<table class="table table-hover notas-table">
+											<thead>
+												<tr>
+													<th>Estudiante</th>
+													<th>Quiz 1</th>
+													<th>Parcial 1</th>
+													<th>Proyecto</th>
+													<th>Promedio</th>
+													<th>Estado</th>
+													<th>Acciones</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>
+														<div class="student-cell">
+															<img th:src="@{/assets/img/person/person-m-7.webp}"
+																alt="Estudiante" class="student-thumb">
+															<span>Juan Carlos Pérez</span>
+														</div>
+													</td>
+													<td><span class="nota-badge excelente">4.8</span></td>
+													<td><span class="nota-badge excelente">4.5</span></td>
+													<td><span class="nota-badge bueno">4.2</span></td>
+													<td><span class="promedio-badge excelente">4.5</span></td>
+													<td><span class="estado-badge aprobado">Aprobado</span></td>
+													<td>
+														<button class="btn btn-sm btn-outline-primary"
+															onclick="editarNota('2024001234')">
+															<i class="bi bi-pencil"></i>
+														</button>
+													</td>
+												</tr>
+												<tr>
+													<td>
+														<div class="student-cell">
+															<img th:src="@{/assets/img/person/person-f-8.webp}"
+																alt="Estudiante" class="student-thumb">
+															<span>Ana María López</span>
+														</div>
+													</td>
+													<td><span class="nota-badge bueno">4.0</span></td>
+													<td><span class="nota-badge bueno">3.8</span></td>
+													<td><span class="nota-badge excelente">4.7</span></td>
+													<td><span class="promedio-badge bueno">4.2</span></td>
+													<td><span class="estado-badge aprobado">Aprobado</span></td>
+													<td>
+														<button class="btn btn-sm btn-outline-primary"
+															onclick="editarNota('2024001235')">
+															<i class="bi bi-pencil"></i>
+														</button>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- Evaluaciones Tab -->
+							<div class="tab-pane fade" id="evaluaciones" role="tabpanel">
+								<div class="tab-header">
+									<h3>Evaluaciones</h3>
+									<br>
+									<button class="btn btn-vino-tinto" data-bs-toggle="modal"
+										data-bs-target="#addEvaluacionModal">
+										<i class="bi bi-plus-circle"></i> Nueva Evaluación
+									</button>
+								</div>
+								<br>
+
+								<div class="evaluaciones-grid">
+									<div class="row">
+										<div class="col-md-6 col-lg-4 mb-4">
+											<div class="evaluacion-card">
+												<div class="evaluacion-header">
+													<h5>Quiz - Derivadas</h5>
+													<span class="curso-badge">11° A</span>
+												</div>
+												<div class="evaluacion-info">
+													<p><i class="bi bi-calendar"></i> 20 de Noviembre, 2024</p>
+													<p><i class="bi bi-clock"></i> 45 minutos</p>
+													<p><i class="bi bi-people"></i> 28 estudiantes</p>
+												</div>
+												<div class="evaluacion-actions">
+													<button class="btn btn-sm btn-primary"
+														onclick="verEvaluacion(1)">Ver</button>
+													<button class="btn btn-sm btn-outline-secondary"
+														onclick="editarEvaluacion(1)">Editar</button>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-6 col-lg-4 mb-4">
+											<div class="evaluacion-card">
+												<div class="evaluacion-header">
+													<h5>Parcial - Integrales</h5>
+													<span class="curso-badge">10° B</span>
+												</div>
+												<div class="evaluacion-info">
+													<p><i class="bi bi-calendar"></i> 25 de Noviembre, 2024</p>
+													<p><i class="bi bi-clock"></i> 90 minutos</p>
+													<p><i class="bi bi-people"></i> 32 estudiantes</p>
+												</div>
+												<div class="evaluacion-actions">
+													<button class="btn btn-sm btn-primary"
+														onclick="verEvaluacion(2)">Ver</button>
+													<button class="btn btn-sm btn-outline-secondary"
+														onclick="editarEvaluacion(2)">Editar</button>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Horario Tab -->
+							<div class="tab-pane fade" id="horario" role="tabpanel">
+								<div class="tab-header">
+									<h3>Horario y Recordatorios</h3>
+									<br>
+									<button class="btn btn-vino-tinto" data-bs-toggle="modal"
+										data-bs-target="#addRecordatorioModal">
+										<i class="bi bi-plus-circle"></i> Nuevo Recordatorio
+									</button>
+								</div>
+								<br>
+
+								<div class="row">
+									<div class="col-lg-8">
+										<div class="horario-section">
+											<h4>Mi Horario de Clases</h4>
+											<div class="table-responsive">
+												<table class="table table-bordered horario-table">
+													<thead>
+														<tr>
+															<th>Hora</th>
+															<th>Lunes</th>
+															<th>Martes</th>
+															<th>Miércoles</th>
+															<th>Jueves</th>
+															<th>Viernes</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td class="hora-cell">6:00 - 6:45</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>11° A - Aula 201</small>
+																</div>
+															</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>10° B - Aula 201</small>
+																</div>
+															</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>11° A - Aula 201</small>
+																</div>
+															</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>9° A - Aula 201</small>
+																</div>
+															</td>
+															<td class="libre-cell">Libre</td>
+														</tr>
+														<tr>
+															<td class="hora-cell">6:45 - 7:30</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>9° A - Aula 201</small>
+																</div>
+															</td>
+															<td class="libre-cell">Libre</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>10° B - Aula 201</small>
+																</div>
+															</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>11° A - Aula 201</small>
+																</div>
+															</td>
+															<td class="clase-cell">
+																<div class="clase-info">
+																	<strong>Matemáticas</strong>
+																	<small>9° A - Aula 201</small>
+																</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-lg-4">
+										<div class="recordatorios-section">
+											<h4>Recordatorios</h4>
+											<div class="recordatorios-list">
+												<div class="recordatorio-item urgente">
+													<div class="recordatorio-header">
+														<h6>Entrega de Notas</h6>
+														<span class="fecha">18/11/2024</span>
+													</div>
+													<p>Entregar notas del segundo período a coordinación</p>
+													<button class="btn btn-sm btn-outline-danger"
+														onclick="eliminarRecordatorio(1)">
+														<i class="bi bi-trash"></i>
+													</button>
+												</div>
+
+												<div class="recordatorio-item normal">
+													<div class="recordatorio-header">
+														<h6>Reunión de Área</h6>
+														<span class="fecha">20/11/2024</span>
+													</div>
+													<p>Reunión mensual del área de matemáticas</p>
+													<button class="btn btn-sm btn-outline-danger"
+														onclick="eliminarRecordatorio(2)">
+														<i class="bi bi-trash"></i>
+													</button>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Modals -->
+
+	<!-- Add Observador Modal -->
+	<!-- MODAL CREAR ANOTACIÓN -->
+	<div class="modal fade" id="addObservadorModal" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Nueva Anotación al Observador</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<form th:action="@{/docente/observador/crear}" method="post">
+
+					<div class="modal-body">
+
+						<div class="row g-3">
+
+							<!-- Documento Estudiante -->
+							<div class="col-md-6">
+								<div id="resultadoEstudiante" class="mt-2 text-success fw-bold" style="display:none;">
+								</div>
+
+								<!-- ID real -->
+								<input type="hidden" id="idEstudiante" name="idEstudiante">
+							</div>
+
+							<!-- Curso -->
+							<div class="col-md-6">
+								<label class="form-label">Curso</label>
+								<select class="form-select" name="idCurso" required>
+									<option value="">Seleccione curso</option>
+									<option th:each="c : ${cursos}" th:value="${c.idCurso}"
+										th:text="${c.nombreDelCurso}">
+									</option>
+								</select>
+							</div>
+
+							<!-- Fecha -->
+							<div class="col-md-6">
+								<label class="form-label">Fecha</label>
+								<input type="date" name="fecha" class="form-control" required>
+							</div>
+
+							<!-- Categoría -->
+							<div class="col-md-6">
+								<label class="form-label">Categoría</label>
+								<select name="categoria" class="form-select" required>
+									<option value="ACADEMICO">Académico</option>
+									<option value="DISCIPLINARIO">Disciplinario</option>
+									<option value="COMPORTAMIENTO">Comportamiento</option>
+								</select>
+							</div>
+
+							<!-- Descripción -->
+							<div class="col-12">
+								<label class="form-label">Descripción</label>
+								<textarea class="form-control" name="descripcion" rows="4" required></textarea>
+							</div>
+
+						</div>
+
+					</div>
+
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+						<button type="submit" class="btn btn-vino-tinto">Guardar</button>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Add Nota Modal -->
+	<div class="modal fade" id="addNotaModal" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Cargar Notas</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<form id="notaForm">
+						<div class="row">
+							<div class="col-md-4">
+								<label class="form-label">Curso</label>
+								<select class="form-select" id="cursoNota" required>
+									<option value="">Seleccionar curso</option>
+									<option value="9A">9° A</option>
+									<option value="10B">10° B</option>
+									<option value="11A">11° A</option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label class="form-label">Período</label>
+								<select class="form-select" id="periodoNota" required>
+									<option value="">Seleccionar período</option>
+									<option value="1">Primer Período</option>
+									<option value="2">Segundo Período</option>
+									<option value="3">Tercer Período</option>
+									<option value="4">Cuarto Período</option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label class="form-label">Tipo de Evaluación</label>
+								<select class="form-select" id="tipoEvaluacion" required>
+									<option value="">Seleccionar tipo</option>
+									<option value="quiz">Quiz</option>
+									<option value="parcial">Parcial</option>
+									<option value="proyecto">Proyecto</option>
+									<option value="taller">Taller</option>
+								</select>
+							</div>
+						</div>
+						<div class="mt-3">
+							<label class="form-label">Nombre de la Evaluación</label>
+							<input type="text" class="form-control" id="nombreEvaluacion" required>
+						</div>
+						<div class="mt-3">
+							<label class="form-label">Cargar Notas (CSV)</label>
+							<input type="file" class="form-control" id="archivoNotas" accept=".csv">
+							<div class="form-text">Formato: Código Estudiante, Nota (separado por comas)</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" onclick="cargarNotas()">Cargar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Add Evaluacion Modal -->
+	<div class="modal fade" id="addEvaluacionModal" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Nueva Evaluación</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<form id="evaluacionForm">
+						<div class="row">
+							<div class="col-md-6">
+								<label class="form-label">Título</label>
+								<input type="text" class="form-control" id="tituloEvaluacion" required>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Curso</label>
+								<select class="form-select" id="cursoEvaluacion" required>
+									<option value="">Seleccionar curso</option>
+									<option value="9A">9° A</option>
+									<option value="10B">10° B</option>
+									<option value="11A">11° A</option>
+								</select>
+							</div>
+						</div>
+						<div class="row mt-3">
+							<div class="col-md-6">
+								<label class="form-label">Fecha</label>
+								<input type="date" class="form-control" id="fechaEvaluacion" required>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Duración (minutos)</label>
+								<input type="number" class="form-control" id="duracionEvaluacion" required>
+							</div>
+						</div>
+						<div class="mt-3">
+							<label class="form-label">Descripción</label>
+							<textarea class="form-control" id="descripcionEvaluacion" rows="3"></textarea>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" onclick="crearEvaluacion()">Crear</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Add Recordatorio Modal -->
+	<div class="modal fade" id="addRecordatorioModal" tabindex="-1">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Nuevo Recordatorio</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<form id="recordatorioForm">
+						<div class="mb-3">
+							<label class="form-label">Título</label>
+							<input type="text" class="form-control" id="tituloRecordatorio" required>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Fecha</label>
+							<input type="date" class="form-control" id="fechaRecordatorio" required>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Prioridad</label>
+							<select class="form-select" id="prioridadRecordatorio" required>
+								<option value="normal">Normal</option>
+								<option value="urgente">Urgente</option>
+							</select>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Descripción</label>
+							<textarea class="form-control" id="descripcionRecordatorio" rows="3" required></textarea>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" onclick="crearRecordatorio()">Crear</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL EDITAR ANOTACIÓN -->
+	<div class="modal fade" id="editObservadorModal" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Editar Observación</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<form action="/docente/observador/actualizar" method="post">
+
+					<div class="modal-body">
+
+						<input type="hidden" id="edit-idObservador" name="idObservador">
+						<input type="hidden" id="edit-idEstudiante" name="idEstudiante">
+
+						<!-- Mostrar estudiante -->
+						<div class="mb-3">
+							<label class="form-label">Estudiante:</label>
+							<div id="nombreEstudianteEdit" class="form-control-plaintext text-primary fw-bold">
+							</div>
+						</div>
+						<!-- Fecha -->
+						<div class="mb-3">
+							<label class="form-label">Fecha:</label>
+							<input type="date" class="form-control" id="edit-fecha" name="fecha">
+						</div>
+
+						<!-- Categoría -->
+						<div class="mb-3">
+							<label class="form-label">Categoría:</label>
+							<select class="form-select" id="edit-categoria" name="categoria">
+								<option value="ACADEMICO">Académico</option>
+								<option value="DISCIPLINARIO">Disciplinario</option>
+							</select>
+						</div>
+						<!-- Curso (solo lectura) -->
+						<div class="mb-3">
+							<label class="form-label">Curso:</label>
+							<input type="text" class="form-control" id="edit-nombreCurso" readonly>
+						</div>
+
+						<!-- ID oculto para enviar al backend -->
+						<input type="hidden" id="edit-idCurso" name="idCurso">
+
+
+
+						<!-- Descripción -->
+						<div class="mb-3">
+							<label class="form-label">Descripción:</label>
+							<textarea class="form-control" id="edit-descripcion" name="descripcion" rows="4"></textarea>
+						</div>
+
+					</div>
+
+					<div class="modal-footer">
+						<button type="submit" class="btn btn-primary">Guardar Cambios</button>
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<div th:replace="~{index :: footer}"></div>
+
+
+	<!-- Scroll Top -->
+	<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+		<i class="bi bi-arrow-up-short"></i>
+	</a>
+
+
+	<!-- Vendor JS Files -->
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+
+	<!-- Main JS File -->
+	<script th:src="@{/assets/js/main.js}"></script>
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+	<!-- Teacher Portal JS -->
+	<script>
+		// ============================
+		// EDITAR PERFIL
+		// ============================
+		document.addEventListener("DOMContentLoaded", function () {
+			const btnEditar = document.getElementById("btnEditar");
+			const btnCancelar = document.getElementById("btnCancelar");
+
+			const perfilView = document.getElementById("perfil-view");
+			const perfilEdit = document.getElementById("perfil-edit");
+
+			btnEditar.addEventListener("click", function () {
+				perfilView.style.display = "none";
+				perfilEdit.style.display = "block";
+				btnEditar.style.display = "none";
+				btnCancelar.style.display = "block";
+			});
+
+			btnCancelar.addEventListener("click", function () {
+				perfilView.style.display = "block";
+				perfilEdit.style.display = "none";
+				btnEditar.style.display = "block";
+				btnCancelar.style.display = "none";
+			});
+		});
+
+		// ============================
+		// CARGAR OBSERVACIÓN PARA EDITAR
+		// ============================
+		function cargarObservacion(id) {
+			fetch(`/docente/observador/obtener/${id}`)
+				.then(r => r.json())
+				.then(obs => {
+					document.getElementById("edit-idObservador").value = obs.idObservador;
+					document.getElementById("edit-idEstudiante").value = obs.idEstudiante;
+					document.getElementById("edit-nombreCurso").value = obs.nombreCurso;
+					document.getElementById("edit-idCurso").value = obs.idCurso;
+					document.getElementById("edit-fecha").value = obs.fecha;
+					document.getElementById("edit-categoria").value = obs.categoria;
+					document.getElementById("edit-descripcion").value = obs.descripcion;
+					document.getElementById("nombreEstudianteEdit").innerText = obs.nombreEstudiante;
+
+					new bootstrap.Modal(document.getElementById("editObservadorModal")).show();
+				})
+				.catch(() => Swal.fire("Error", "No se pudo cargar la observación", "error"));
+		}
+
+		// ============================
+		// 🔥 BUSCADOR DE ESTUDIANTES POR CURSO
+		// ============================
+		let listaEstudiantesCurso = [];
+
+		function cargarListaEstudiantes() {
+			const idCurso = document.getElementById("buscarCurso").value;
+			const contenedor = document.getElementById("resultadoEstudiantesCurso");
+
+			contenedor.innerHTML = "";
+			listaEstudiantesCurso = [];
+
+			if (!idCurso) return;
+
+			fetch(`/docente/estudiantes-por-curso?idCurso=${idCurso}`)
+				.then(r => r.json())
+				.then(estudiantes => {
+					listaEstudiantesCurso = estudiantes;
+					estudiantes.forEach(e => crearItemEstudiante(e, idCurso));
+				})
+				.catch(err => console.error("Error cargando estudiantes:", err));
+		}
+
+		function filtrarListaEstudiantes() {
+			const texto = document.getElementById("buscarTexto").value.toLowerCase();
+			const idCurso = document.getElementById("buscarCurso").value;
+			const contenedor = document.getElementById("resultadoEstudiantesCurso");
+
+			contenedor.innerHTML = "";
+
+			listaEstudiantesCurso
+				.filter(e => e.nombre.toLowerCase().includes(texto) ||
+					(e.documento && e.documento.toLowerCase().includes(texto)))
+				.forEach(e => crearItemEstudiante(e, idCurso));
+		}
+
+		function crearItemEstudiante(e, idCurso) {
+			const contenedor = document.getElementById("resultadoEstudiantesCurso");
+
+			const div = document.createElement("div");
+			div.className = "list-group-item list-group-item-action";
+			div.style.cursor = "pointer";
+
+			div.innerHTML = `
+		        <strong>${e.nombre}</strong><br>
+		        <small>Documento: ${e.documento ?? "No registrado"}</small>
+		    `;
+
+			div.addEventListener("click", function () {
+				abrirModalObservacion(e.id, idCurso, e.nombre);
+			});
+
+			contenedor.appendChild(div);
+		}
+
+		function abrirModalObservacion(idEstudiante, idCurso, nombre) {
+			document.getElementById("idEstudiante").value = idEstudiante;
+
+			const selectCurso = document.querySelector("#addObservadorModal select[name='idCurso']");
+			if (selectCurso) selectCurso.value = idCurso;
+
+			document.getElementById("resultadoEstudiante").style.display = "block";
+			document.getElementById("resultadoEstudiante").innerText =
+				`Estudiante seleccionado: ${nombre}`;
+
+			new bootstrap.Modal(document.getElementById("addObservadorModal")).show();
+		}
+
+		// ============================
+		// ELIMINAR OBSERVACIÓN
+		// ============================
+		function eliminarObservacion(id) {
+			Swal.fire({
+				title: "¿Eliminar observación?",
+				text: "Esta acción no se puede revertir",
+				icon: "warning",
+				showCancelButton: true,
+				confirmButtonText: "Sí, eliminar",
+				cancelButtonText: "Cancelar"
+			}).then(result => {
+				if (result.isConfirmed) {
+					fetch(`/docente/observador/eliminar/${id}`)
+						.then(() => {
+							Swal.fire({
+								title: "Eliminado",
+								text: "La observación fue eliminada correctamente",
+								icon: "success",
+								timer: 1500,
+								showConfirmButton: false
+							}).then(() => location.reload());
+						})
+						.catch(() => Swal.fire("Error", "No se pudo eliminar la observación", "error"));
+				}
+			});
+		}
+
+		// ============================
+		// 📌 ASISTENCIA — CARGAR CURSO → ESTUDIANTES + MATERIAS
+		// ============================
+		document.getElementById("cursoAsistencia").addEventListener("change", function () {
+			const idCurso = this.value;
+
+			if (!idCurso) {
+				document.getElementById("tablaAsistencia").innerHTML = "";
+				document.getElementById("materiaAsistencia").innerHTML =
+					`<option value="">Seleccionar materia</option>`;
+				return;
+			}
+
+			// Cargar estudiantes
+			fetch(`/docente/estudiantes-por-curso?idCurso=${idCurso}`)
+				.then(r => r.json())
+				.then(data => renderTablaAsistencia(data));
+
+			// Cargar materias del docente
+			fetch(`/docente/asistencia/materias`)
+				.then(r => r.json())
+				.then(materias => {
+					const select = document.getElementById("materiaAsistencia");
+					select.innerHTML = `<option value="">Seleccionar materia</option>`;
+
+					materias
+						.filter(m => m.idCurso == idCurso)
+						.forEach(m => {
+							select.innerHTML += `<option value="${m.idMateria}">${m.nombreMateria}</option>`;
+						});
+				});
+		});
+
+		// ============================
+		// TABLA DE ASISTENCIA
+		// ============================
+		function renderTablaAsistencia(estudiantes) {
+			const tbody = document.getElementById("tablaAsistencia");
+			tbody.innerHTML = "";
+
+			estudiantes.forEach(e => {
+				const foto = e.foto && e.foto !== "default.jpg"
+					? `/images/${e.foto}?v=${Date.now()}`
+					: `/assets/img/person/default.webp`;
+
+				const fila = `
+		        <tr>
+		            <td>
+		                <div class="student-cell d-flex align-items-center gap-2">
+		                    <img src="${foto}" class="student-thumb">
+		                    <span>${e.nombre}</span>
+		                </div>
+		            </td>
+
+		            <td>${e.documento}</td>
+
+		            <td>
+		                <select class="form-select form-select-sm" data-id="${e.id}">
+		                    <option value="">Seleccionar</option>
+		                    <option value="ASISTE">Asistió</option>
+		                    <option value="RETARDO">Retardo</option>
+		                    <option value="JUSTIFICADO">Excusa</option>
+		                    <option value="NO_ASISTE">Injustificado</option>
+		                </select>
+		            </td>
+
+		            <td>
+		                <input type="text" class="form-control form-control-sm"
+		                    placeholder="Observaciones opcionales" data-id="${e.id}">
+		            </td>
+
+		            <td class="text-center">
+		                <button class="btn btn-sm btn-success" onclick="guardarAsistencia(${e.id})">
+		                    <i class="bi bi-check"></i>
+		                </button>
+		            </td>
+		        </tr>
+		        `;
+
+				tbody.innerHTML += fila;
+			});
+		}
+
+		// ============================
+		// 📌 GUARDAR ASISTENCIA — FUNCIONA 100%
+		// ============================
+		function guardarAsistencia(idEstudiante) {
+			const estado = document.querySelector(`select[data-id="${idEstudiante}"]`).value;
+			const observacion = document.querySelector(`input[data-id="${idEstudiante}"]`).value;
+			const fecha = document.getElementById("fechaAsistencia").value;
+			const idMateria = document.getElementById("materiaAsistencia").value;
+
+			if (!estado) {
+				return Swal.fire("Error", "Selecciona un estado de asistencia", "warning");
+			}
+
+			if (!idMateria) {
+				return Swal.fire("Error", "Selecciona la materia", "warning");
+			}
+
+			fetch("/docente/asistencia/registrar", {
+				method: "POST",
+				headers: {"Content-Type": "application/x-www-form-urlencoded"},
+				body: new URLSearchParams({
+					idEstudiante,
+					idMateria,
+					tipo: estado,
+					fecha
+				})
+			})
+				.then(r => r.text())
+				.then(() => Swal.fire("✔ Guardado", "Asistencia registrada correctamente", "success"))
+				.catch(() => Swal.fire("Error", "No se pudo guardar la asistencia", "error"));
+		}
+
+
+	</script>
+	<!-- SweetAlert mensajes flash -->
+	<script th:if="${success}">
+		Swal.fire({
+			icon: 'success',
+			title: '[[${success}]]',
+			timer: 1800,
+			showConfirmButton: false
+		});
+	</script>
+
+	<script th:if="${error}">
+		Swal.fire({
+			icon: 'error',
+			title: '[[${error}]]',
+			timer: 1800,
+			showConfirmButton: false
+		});
+	</script>
+
+
+
+</body>
+
+</html>

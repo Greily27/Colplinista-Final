@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<title>Contáctanos - Colplinista</title>
+	<meta name="description" content="">
+	<meta name="keywords" content="">
+
+	<!-- Favicons -->
+	<link th:href="@{/assets/img/colplinista.png}" rel="icon">
+	<link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+		rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+	<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet">
+	<link th:href="@{/assets/css/main.css}" rel="stylesheet" />
+
+	<!-- =======================================================
+  * Template Name: MySchool
+  * Template URL: https://bootstrapmade.com/myschool-bootstrap-school-template/
+  * Updated: Jul 28 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="contact-page">
+
+	<!--===============PRELOADER==================================-->
+	<div id="preloader">
+		<div class="preloader-container">
+			<dotlottie-wc src="https://lottie.host/b2f9ab1d-5711-4e53-b0b1-4971621ce780/zvo3gujdPu.lottie"
+				style="width: 350px; height: 350px;" autoplay loop></dotlottie-wc>
+			<img th:src="@{/assets/img/colplinista.png}" alt="Escudo del Colegio Plinio Mendoza Neira"
+				class="preloader-logo">
+		</div>
+	</div>
+	<!--END PRELOADER-->
+	<div class="floating-container" id="floatingContainer">
+		<div class="floating-menu" id="floatingMenu">
+			<button class="menu-item dark-mode-toggle" id="darkModeToggle">
+				<i class="bi bi-moon-fill"></i>
+				<span>Modo Oscuro</span>
+			</button>
+			<button class="menu-item font-size-increase" id="fontSizeIncrease">
+				<span>T+</span>
+			</button>
+			<button class="menu-item font-size-decrease" id="fontSizeDecrease">
+				<span>T-</span>
+			</button>
+			<a th:href="@{/Contacto}" class="menu-item help-link">
+				<i class="bi bi-question-circle-fill"></i>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		<button class="main-fab" id="mainFab">
+			<i class="bi bi-gear-fill"></i>
+		</button>
+	</div>
+	<header id="header" class="header d-flex align-items-center sticky-top">
+		<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+			<a th:href="@{/home}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/colplinista.png}" alt="logo" />
+				<h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;" class="sitename">COLPLINISTA</h1>
+			</a>
+
+			<nav id="navmenu" class="navmenu">
+				<ul>
+					<li><a th:href="@{/}">Inicio</a></li>
+					<li><a th:href="@{/nosotros}">Nosotros</a></li>
+					<li><a th:href="@{/artes}">Artes</a></li>
+					<li><a th:href="@{/blog}">Blog</a></li>
+					<li><a th:href="@{/usuario/contacto}">Contáctenos</a></li>
+
+					<!--SI HAY UN USUARIO LOGUEADO-->
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/perfil}">Perfil</a>
+					</li>
+					<li th:if="${session.usuarioLogueado != null}">
+						<a th:href="@{/usuario/logout}">Cerrar Sesión</a>
+					</li>
+
+					<!-- Si NO hay usuario logueado -->
+					<li th:if="${session.usuarioLogueado == null}">
+						<a th:href="@{/usuario/sesion}">Iniciar Sesión</a>
+					</li>
+
+				</ul>
+				<!-- Línea de neón -->
+				<span class="line" aria-hidden="true"></span>
+			</nav>
+		</div>
+	</header>
+
+	<main class="main">
+		<!-- Page Title -->
+		<div class="page-title">
+			<div class="heading">
+				<div class="container">
+					<div class="row d-flex justify-content-center text-center">
+						<div class="col-lg-8">
+							<h1 class="heading-title">Contáctanos</h1>
+							<p class="mb-0">
+								Estamos listos para atender tus inquietudes, resolver tus dudas o recibir tus
+								sugerencias.
+								Utiliza el mapa interactivo y el listado para encontrar la sede educativa más cercana a
+								ti,
+								o simplemente comunícate con nosotros para iniciar el proceso de matrícula o solicitar
+								información.
+								¡Tu educación y la de tu hijo es nuestra prioridad!
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<nav class="breadcrumbs">
+				<div class="container">
+					<ol>
+						<li><a th:href="@{/}">Inicio</a></li>
+						<li class="current">Contacto</li>
+					</ol>
+				</div>
+			</nav>
+		</div><!-- End Page Title -->
+
+		<!-- Contact Section -->
+		<section id="contact" class="contact section">
+
+			<div class="container">
+
+				<div class="row gy-4 mb-8">
+					<div class="col-lg-4">
+						<div class="info-card">
+							<div class="icon-box">
+								<i class="bi bi-geo-alt"></i>
+							</div>
+							<h3>Ubicación Principal</h3>
+							<p>Km 1 via Paipa</p>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="info-card">
+							<div class="icon-box">
+								<i class="bi bi-telephone"></i>
+							</div>
+							<h3>Numero de contacto</h3>
+							<p>Telefono: 3123204076 - 3125508922<br>
+								Email: camargogreily07@gmail.com</p>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="info-card">
+							<div class="icon-box">
+								<i class="bi bi-clock"></i>
+							</div>
+							<h3>Abierto</h3>
+							<p>Lunes - Viernes: 7:00 am - 1:00 pm</p>
+						</div>
+					</div>
+				</div>
+
+				<br>
+
+				<div style="width: 100%; box-sizing: border-box; padding: 0 10px; overflow-x: hidden; margin: 0;">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!4v1696081200000!6m8!1m7!1ssQJaQGeYThLdLjN1S1TwBA!2m2!1d5.5717373!2d-73.1837508!3f272.9!4f0!5f0.7820865974627469"
+						height="450" width="100%"
+						style="border:0; display: block; max-width: 100%; box-sizing: border-box;" allowfullscreen=""
+						loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+					</iframe>
+
+					<!-- Page Title -->
+					<div class="page-title" style="position: relative;">
+						<br>
+						<nav class="breadcrumbs" style="
+					        position: absolute;
+					        left: 0;
+					        right: 0;
+					        width: 2000px;
+					        margin: 0;
+					        padding: 0;
+					        /* Aquí puedes poner el color de fondo, por ejemplo: */
+					        background-color: #f5f5f5;
+					    ">
+							<div class="container" style="
+					            /* Este estilo se asegura de que el texto no toque el borde del navegador */
+					            padding-left: 15px;
+					            padding-right: 15px;
+					            margin: auto;
+					            width: 100%;
+					            max-width: 1200px; /* Ajusta este valor si tienes un ancho máximo de contenido */
+					        ">
+								<ol>
+									<h1>Conoce Nuestras Sedes</h1>
+								</ol>
+							</div>
+						</nav>
+					</div><!-- End Page Title -->
+
+					<br>
+
+					<br>
+
+					<br>
+
+					<section style="
+					    /* CONTENEDOR FLEX PRINCIPAL PARA 3 COLUMNAS */
+					    display: flex;
+					    flex-wrap: wrap;
+					    justify-content: space-between;
+					    align-items: stretch; 
+					    gap: 20px;
+					    padding: 20px;
+					    max-width: 1400px; 
+					    margin: 0 auto;
+					">
+
+						<div style="
+					        flex: 1; 
+					        min-width: 250px;
+					        max-width: 33%; 
+					        padding: 0; 
+					        margin-top: 0; 
+					    ">
+							<a href="@{/assets/img/ubicacion.jpg}" target="_blank"
+								style="height: 100%; display: block;">
+								<img th:src="@{/assets/img/ubicacion.jpg}" alt="Mapa de Sucursales" style="
+					                    width: 100%;
+					                    height: 100%; 
+					                    object-fit: contain; 
+					                    display: block;
+					                    box-sizing: border-box;
+					                    margin-top: 0; 
+					                    cursor: pointer;
+					                ">
+							</a>
+						</div>
+
+						<div style="
+					        flex: 1; 
+					        min-width: 250px;
+					        max-width: 33%;
+					        padding: 20px;
+					        margin-top: 0; 
+					        /* CAMBIO CLAVE 1: Centra el título y prepara el contenedor para centrar la lista */
+					        text-align: center; 
+					    ">
+							<h2 style="color: #333; margin-bottom: 15px;">NuestrasSedes</h2>
+
+							<ul style="
+					            list-style: none; 
+					            padding: 0; 
+					            margin-top: 10px;
+					            /* Estos 3 estilos centran la lista como un bloque */
+					            display: inline-block;
+					            text-align: left; /* Mantenemos el texto alineado a la izquierda DENTRO de la lista para mejor lectura */
+					            margin: 10px auto 0;
+					        ">
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>CP:
+									</strong>
+									Institución Educativa Técnica Plinio Mendoza Neira
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>PL:
+									</strong>Escuela Sede
+									Policarpa Salavarrieta
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>CA:
+									</strong>Sede Centro
+									Arriba
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>CN:
+									</strong>Sede Cunucá
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>PG:
+									</strong>Sede Paso Grande
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>RB:
+									</strong>Sede Raiba
+								</li>
+								<li style="margin-bottom: 8px; color: #555;">
+									<i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i><strong>SA:
+									</strong>Sede San Antonio
+								</li>
+							</ul>
+						</div>
+
+						<div style="
+						    flex: 1; 
+						    min-width: 200px;
+						    max-width: 33%;
+						    text-align: center; 
+						    padding: 20px;
+						    margin-top: 0; 
+						    display: flex;
+						    align-items: center; 
+						    justify-content: center;
+						">
+							<div class="smart-image-container">
+								<img th:src="@{/assets/img/niña.png}" alt="Niña estudiante con gafas"
+									class="smart-image">
+							</div>
+						</div>
+
+					</section>
+				</div>
+
+				<br>
+
+
+
+
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="form-wrapper">
+							<form action="forms/contact.php" method="post" role="form" class="php-email-form">
+								<form th:action="@{/contact}" method="post" role="form" class="php-email-form">
+									<div class="row">
+										<h1 style="text-align: center;">Comunícate con Nosotros</h1>
+										<hr>
+										<div class="col-md-6 form-group">
+											<div class="input-group">
+												<span class="input-group-text"><i class="bi bi-person"></i></span>
+												<input type="text" name="name" class="form-control"
+													placeholder="Your name*" required="">
+											</div>
+										</div>
+										<div class="col-md-6 form-group">
+											<div class="input-group">
+												<span class="input-group-text"><i class="bi bi-envelope"></i></span>
+												<input type="email" class="form-control" name="email"
+													placeholder="Email address*" required="">
+											</div>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<div class="col-md-6 form-group">
+											<div class="input-group">
+												<span class="input-group-text"><i class="bi bi-phone"></i></span>
+												<input type="text" class="form-control" name="phone"
+													placeholder="Phone number*" required="">
+											</div>
+										</div>
+										<div class="col-md-6 form-group">
+											<div class="input-group">
+												<span class="input-group-text"><i class="bi bi-list"></i></span>
+												<select name="subject" class="form-control" required="">
+													<option value="">Select service*</option>
+													<option value="Service 1">Consulting</option>
+													<option value="Service 2">Development</option>
+													<option value="Service 3">Marketing</option>
+													<option value="Service 4">Support</option>
+												</select>
+											</div>
+										</div>
+										<div class="form-group mt-3">
+											<div class="input-group">
+												<span class="input-group-text"><i class="bi bi-chat-dots"></i></span>
+												<textarea class="form-control" name="message" rows="6"
+													placeholder="Write a message*" required=""></textarea>
+											</div>
+										</div>
+										<div class="my-3">
+											<div class="loading">Loading</div>
+											<div class="error-message"></div>
+											<div class="sent-message">Your message has been sent. Thank you!</div>
+										</div>
+										<div class="text-center">
+											<button type="submit">Submit Message</button>
+										</div>
+
+									</div>
+								</form>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</section><!-- /Contact Section -->
+
+	</main>
+
+	<div th:replace="~{index :: footer}"></div>
+
+
+	<!-- Scroll Top -->
+	<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+			class="bi bi-arrow-up-short"></i></a>
+
+
+
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/vendor/swiper/swiper-bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/purecounter/purecounter_vanilla.js}"></script>
+	<script th:src="@{/assets/vendor/glightbox/js/glightbox.min.js}"></script>
+	<script th:src="@{/assets/js/main.js}"></script>
+
+	<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			const menuBtn = document.getElementById('menu-btn');
+			const navMenuMobile = document.getElementById('navmenu-mobile');
+			const overlay = document.getElementById('navmenu-overlay');
+
+			if (menuBtn && navMenuMobile && overlay) {
+				menuBtn.addEventListener('click', function () {
+					const isActive = !navMenuMobile.classList.contains('active');
+
+					if (isActive) {
+						navMenuMobile.classList.add('active');
+						overlay.classList.add('active');
+						menuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+						document.body.style.overflow = 'hidden';
+					} else {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					}
+				});
+
+				overlay.addEventListener('click', function () {
+					navMenuMobile.classList.remove('active');
+					overlay.classList.remove('active');
+					menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+					document.body.style.overflow = '';
+				});
+
+				document.querySelectorAll('#navmenu-mobile a').forEach(function (link) {
+					link.addEventListener('click', function () {
+						navMenuMobile.classList.remove('active');
+						overlay.classList.remove('active');
+						menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+						document.body.style.overflow = '';
+					});
+				});
+			}
+		});
+	</script>
+</body>
+
+</html>
